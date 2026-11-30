@@ -1,8 +1,21 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ComposableMap, Geographies, Geography } from "react-simple-maps";
-import { Download, Eraser, RotateCcw, Upload } from "lucide-react";
+import {
+  ComposableMap,
+  Geographies,
+  Geography,
+  Marker,
+  ZoomableGroup,
+} from "react-simple-maps";
+import { Crosshair, Download, Eraser, Minus, Plus, RotateCcw, Upload } from "lucide-react";
+import {
+  type BBox,
+  centerOfBBox,
+  featureBBox,
+  titleCaseName,
+  unionBBox,
+} from "@/lib/kabupaten";
 import { getRegionalLabel } from "@/lib/regions";
 
 type Mode = "kota" | "provinsi" | "regional";
@@ -16,7 +29,7 @@ interface FeatureProps {
 interface MapFeature {
   type: "Feature";
   properties: FeatureProps;
-  geometry: unknown;
+  geometry: { type: string; coordinates: unknown };
 }
 
 interface MapCollection {
@@ -42,6 +55,39 @@ const PALETTE = [
 const NO_COLOR = "#e2e8f0";
 
 const STORAGE_KEY = "pupuk-monitor-peta-manual-v1";
+const LABEL_STORAGE_KEY = "pupuk-monitor-peta-label-v1";
+
+/** Ukuran font label dalam satuan SVG (ikut menyesuaikan lebar kanvas). */
+const LABEL_SIZES = [
+  { value: 3, label: "Sangat kecil" },
+  { value: 4.5, label: "Kecil" },
+  { value: 6, label: "Sedang" },
+  { value: 8, label: "Besar" },
+  { value: 11, label: "Sangat besar" },
+] as const;
+
+const UKURAN_LABEL_DEFAULT = 4.5;
+
+/** Titik awal peta dan batas zoom. */
+const MAP_CENTER: [number, number] = [118, -2];
+const ZOOM_MIN = 1;
+const ZOOM_MAX = 12;
+const ZOOM_STEP = 1.6;
+
+interface TitikLabel {
+  key: string;
+  coordinates: [number, number];
+  teks: string;
+}
+
+/** "KAB. BANDUNG" / "KOTA BANDUNG" → "Bandung" agar ringkas di peta. */
+const namaKota = (kab: string) =>
+  titleCaseName(
+    kab
+      .replace(/^KAB\.\s*/i, "")
+      .replace(/^KABUPATEN\s*/i, "")
+      .replace(/^KOTA\s+(ADM\.\s*|ADMINISTRASI\s*)?/i, "")
+  );
 
 const MODE_LABEL: Record<Mode, string> = {
   kota: "Per Kota",
@@ -63,6 +109,12 @@ export function ColorMapEditor() {
   const [assignments, setAssignments] = useState<Record<string, string>>({});
   const [hovered, setHovered] = useState<{ nama: string; warna: string | null } | null>(null);
   const [selectedUnit, setSelectedUnit] = useState<string>("");
+  const [showLabels, setShowLabels] = useState(false);
+  const [labelSize, setLabelSize] = useState<number>(UKURAN_LABEL_DEFAULT);
+  const [posisi, setPosisi] = useState<{ coordinates: [number, number]; zoom: number }>({
+    coordinates: MAP_CENTER,
+    zoom: 1,
+  });
 
   useEffect(() => {
     let active = true;
@@ -86,6 +138,18 @@ export function ColorMapEditor() {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) setAssignments(JSON.parse(raw));
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(LABEL_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as { show?: boolean; size?: number };
+      if (typeof parsed.show === "boolean") setShowLabels(parsed.show);
+      if (typeof parsed.size === "number" && parsed.size > 0) setLabelSize(parsed.size);
     } catch {
       /* ignore */
     }
@@ -134,6 +198,96 @@ export function ColorMapEditor() {
     }
     return regionals.map((r) => ({ value: `regional|${r}`, label: r }));
   }, [mode, cities, provinces, regionals]);
+
+  const ubahLabel = useCallback(
+    (next: { show?: boolean; size?: number }) => {
+      const show = next.show ?? showLabels;
+      const size = next.size ?? labelSize;
+      setShowLabels(show);
+      setLabelSize(size);
+      try {
+        window.localStorage.setItem(
+          LABEL_STORAGE_KEY,
+          JSON.stringify({ show, size })
+        );
+      } catch {
+        /* ignore */
+      }
+    },
+    [showLabels, labelSize]
+  );
+
+  const perbesar = useCallback(() => {
+    setPosisi((prev) => ({
+      ...prev,
+      zoom: Math.min(ZOOM_MAX, prev.zoom * ZOOM_STEP),
+    }));
+  }, []);
+
+  const perkecil = useCallback(() => {
+    setPosisi((prev) => ({
+      ...prev,
+      zoom: Math.max(ZOOM_MIN, prev.zoom / ZOOM_STEP),
+    }));
+  }, []);
+
+  const resetPeta = useCallback(() => {
+    setPosisi({ coordinates: MAP_CENTER, zoom: 1 });
+  }, []);
+
+  /**
+   * Font label dibagi skala zoom supaya ukuran di layar tetap sama saat
+   * diperbesar — kalau tidak, label ikut membesar dan menutupi peta.
+   */
+  const ukuranLabel = Math.max(0.2, labelSize / posisi.zoom);
+
+  /**
+   * Titik dan teks label mengikuti mode:
+   * - "kota"     : seluruh kabupaten/kota (507 titik)
+   * - "provinsi" : satu label per provinsi, di tengah gabungan wilayahnya
+   * - "regional" : satu label per regional
+   * Semua wilayah diberi label; ukuran font diatur pengguna.
+   */
+  const labelPoints = useMemo<TitikLabel[]>(() => {
+    if (!geo) return [];
+
+    if (mode === "kota") {
+      return geo.features.flatMap((feature, index) => {
+        const box = featureBBox(feature);
+        const nama = String(feature.properties.WADMKK ?? "").trim();
+        if (!box || !nama) return [];
+        return [
+          {
+            key: `kota-${index}-${nama}`,
+            coordinates: centerOfBBox(box),
+            teks: namaKota(nama),
+          },
+        ];
+      });
+    }
+
+    const grup = new Map<string, Array<BBox | null>>();
+    geo.features.forEach((feature) => {
+      const provinsi = String(feature.properties.WADMPR ?? "").trim();
+      if (!provinsi) return;
+      const kunci = mode === "provinsi" ? provinsi : getRegionalLabel(provinsi);
+      const daftar = grup.get(kunci) ?? [];
+      daftar.push(featureBBox(feature));
+      grup.set(kunci, daftar);
+    });
+
+    return Array.from(grup.entries()).flatMap(([kunci, daftar]) => {
+      const gabung = unionBBox(daftar);
+      if (!gabung) return [];
+      return [
+        {
+          key: `${mode}-${kunci}`,
+          coordinates: centerOfBBox(gabung),
+          teks: mode === "provinsi" ? titleCaseName(kunci) : kunci,
+        },
+      ];
+    });
+  }, [geo, mode]);
 
   const applyColor = useCallback(
     (key: string, color: string | null) => {
@@ -196,37 +350,81 @@ export function ColorMapEditor() {
             <h2 className="text-sm font-semibold text-slate-800">Peta:Warna Manual</h2>
             <p className="mt-0.5 text-xs text-slate-400">
               Klik wilayah pada peta untuk memberi warna. Klik lagi pada warna yang sama untuk menghapus.
+              Gulir untuk zoom, geser untuk menggeser peta. Nama wilayah dan ukuran font diatur di kanan.
             </p>
           </div>
-          <div
-            role="group"
-            aria-label="Tingkat pewamaan"
-            className="inline-flex flex-wrap gap-1 rounded-full border border-slate-200 bg-slate-50 p-1"
-          >
-            {(Object.keys(MODE_LABEL) as Mode[]).map((m) => (
-              <button
-                key={m}
-                type="button"
-                aria-pressed={mode === m}
-                onClick={() => setMode(m)}
-                className={`rounded-full px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pupuk-darkBlue/40 ${
-                  mode === m ? "bg-pupuk-darkBlue text-white" : "text-slate-600 hover:text-slate-900"
-                }`}
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              role="group"
+              aria-label="Tingkat pewamaan"
+              className="inline-flex flex-wrap gap-1 rounded-full border border-slate-200 bg-slate-50 p-1"
+            >
+              {(Object.keys(MODE_LABEL) as Mode[]).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  aria-pressed={mode === m}
+                  onClick={() => setMode(m)}
+                  className={`rounded-full px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pupuk-darkBlue/40 ${
+                    mode === m ? "bg-pupuk-darkBlue text-white" : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  {MODE_LABEL[m]}
+                </button>
+              ))}
+            </div>
+
+            <label
+              htmlFor="toggle-label-peta"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600"
+            >
+              <input
+                id="toggle-label-peta"
+                type="checkbox"
+                checked={showLabels}
+                onChange={(e) => ubahLabel({ show: e.target.checked })}
+                className="h-3.5 w-3.5 rounded border-slate-300"
+              />
+              Nama wilayah
+            </label>
+
+            <label className="inline-flex items-center gap-2 text-xs text-slate-600">
+              <span className="text-slate-400">Font</span>
+              <select
+                value={labelSize}
+                onChange={(e) => ubahLabel({ size: Number(e.target.value) })}
+                disabled={!showLabels}
+                aria-label="Ukuran font label wilayah"
+                className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs text-slate-700 transition-colors focus:border-pupuk-darkBlue focus:outline-none disabled:opacity-40"
               >
-                {MODE_LABEL[m]}
-              </button>
-            ))}
+                {LABEL_SIZES.map((opsi) => (
+                  <option key={opsi.value} value={opsi.value}>
+                    {opsi.label}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
         </div>
 
         <div className="relative h-[420px] w-full bg-map-bg sm:h-[520px] md:h-[620px]">
           {geo ? (
+            <>
             <ComposableMap
               projection="geoMercator"
               projectionConfig={{ scale: 1200, center: [118, -2] }}
               className="h-full w-full outline-none"
             >
-              <Geographies geography={geo}>
+              <ZoomableGroup
+                center={posisi.coordinates}
+                zoom={posisi.zoom}
+                minZoom={ZOOM_MIN}
+                maxZoom={ZOOM_MAX}
+                onMoveEnd={(pos) =>
+                  setPosisi({ coordinates: pos.coordinates, zoom: pos.zoom })
+                }
+              >
+                <Geographies geography={geo}>
                 {({ geographies }) =>
                   geographies.map((g) => {
                     const prov = String(g.properties.WADMPR ?? "");
@@ -262,7 +460,68 @@ export function ColorMapEditor() {
                   })
                 }
               </Geographies>
+
+              {showLabels &&
+                labelPoints.map((titik) => (
+                  <Marker key={titik.key} coordinates={titik.coordinates}>
+                    <text
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                      aria-hidden="true"
+                      style={{
+                        fontFamily: "inherit",
+                        fontSize: ukuranLabel,
+                        fontWeight: 600,
+                        fill: "#0f172a",
+                        stroke: "#ffffff",
+                        strokeWidth: ukuranLabel * 0.32,
+                        paintOrder: "stroke",
+                        pointerEvents: "none",
+                        userSelect: "none",
+                      }}
+                    >
+                      {titik.teks}
+                    </text>
+                  </Marker>
+                ))}
+              </ZoomableGroup>
             </ComposableMap>
+
+            <div className="absolute right-3 top-3 flex flex-col items-center gap-1 rounded-md border border-slate-200 bg-white/95 p-1 shadow-sm">
+              <button
+                type="button"
+                onClick={perbesar}
+                disabled={posisi.zoom >= ZOOM_MAX}
+                aria-label="Perbesar peta"
+                title="Perbesar"
+                className="rounded p-1 text-slate-600 transition-colors hover:bg-slate-100 hover:text-pupuk-darkBlue disabled:opacity-30"
+              >
+                <Plus className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={perkecil}
+                disabled={posisi.zoom <= ZOOM_MIN}
+                aria-label="Perkecil peta"
+                title="Perkecil"
+                className="rounded p-1 text-slate-600 transition-colors hover:bg-slate-100 hover:text-pupuk-darkBlue disabled:opacity-30"
+              >
+                <Minus className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={resetPeta}
+                aria-label="Kembalikan tampilan peta"
+                title="Kembalikan tampilan"
+                className="rounded p-1 text-slate-600 transition-colors hover:bg-slate-100 hover:text-pupuk-darkBlue"
+              >
+                <Crosshair className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <span className="px-0.5 text-[10px] tabular-nums text-slate-400">
+                {posisi.zoom.toFixed(1)}×
+              </span>
+            </div>
+            </>
           ) : (
             <div className="flex h-full items-center justify-center text-sm text-slate-400">
               {loadError ?? "Memuat peta..."}

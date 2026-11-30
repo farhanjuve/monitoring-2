@@ -107,8 +107,10 @@ export function featureKey(feature: GeoFeature): string {
   return kabupatenKey(feature.properties.WADMKK);
 }
 
-/** Titik tengah kotak pembatas geometri — cukup untuk zoom ke kabupaten. */
-export function featureCenter(feature: GeoFeature): [number, number] | null {
+/** Kotak pembatas [lonMin, latMin, lonMax, latMax] dari sebuah geometri. */
+export type BBox = [number, number, number, number];
+
+export function featureBBox(feature: GeoFeature): BBox | null {
   const acc = [Infinity, Infinity, -Infinity, -Infinity];
 
   const walk = (coords: unknown) => {
@@ -128,7 +130,35 @@ export function featureCenter(feature: GeoFeature): [number, number] | null {
 
   walk(feature.geometry?.coordinates);
   if (!Number.isFinite(acc[0])) return null;
-  return [(acc[0] + acc[2]) / 2, (acc[1] + acc[3]) / 2];
+  return [acc[0], acc[1], acc[2], acc[3]];
+}
+
+export function unionBBox(boxes: Array<BBox | null>): BBox | null {
+  let hasil: BBox | null = null;
+  boxes.forEach((box) => {
+    if (!box) return;
+    if (!hasil) {
+      hasil = [box[0], box[1], box[2], box[3]];
+      return;
+    }
+    hasil = [
+      Math.min(hasil[0], box[0]),
+      Math.min(hasil[1], box[1]),
+      Math.max(hasil[2], box[2]),
+      Math.max(hasil[3], box[3]),
+    ];
+  });
+  return hasil;
+}
+
+export function centerOfBBox(box: BBox): [number, number] {
+  return [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2];
+}
+
+/** Titik tengah kotak pembatas geometri — cukup untuk zoom ke kabupaten. */
+export function featureCenter(feature: GeoFeature): [number, number] | null {
+  const box = featureBBox(feature);
+  return box ? centerOfBBox(box) : null;
 }
 
 /**
