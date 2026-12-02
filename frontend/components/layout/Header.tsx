@@ -1,12 +1,21 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Bell, Menu, UserCircle } from "lucide-react";
+import { getSessionUser } from "@/lib/auth";
 
 interface HeaderProps {
   onMenuClick: () => void;
 }
 
 export function Header({ onMenuClick }: HeaderProps) {
+  const [label, setLabel] = useState("Admin");
+
+  useEffect(() => {
+    const user = getSessionUser();
+    setLabel(user?.nama || user?.email || "Admin");
+  }, []);
+
   return (
     <header className="flex h-16 items-center justify-between gap-3 border-b border-gray-200 bg-white px-4 shadow-sm sm:px-8">
       <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4">
@@ -31,7 +40,7 @@ export function Header({ onMenuClick }: HeaderProps) {
         </button>
         <div className="flex cursor-pointer items-center gap-2 rounded-md border border-transparent px-2 py-1.5 hover:border-gray-200 hover:bg-gray-50 sm:px-3">
           <UserCircle className="h-6 w-6 text-pupuk-darkBlue" />
-          <span className="hidden text-sm font-medium sm:inline">Admin Pusat</span>
+          <span className="hidden max-w-[180px] truncate text-sm font-medium sm:inline">{label}</span>
         </div>
       </div>
     </header>

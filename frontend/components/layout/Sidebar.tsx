@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { LayoutDashboard, Upload, History, Truck, Presentation, Warehouse, Radar, Map as MapIcon, MapPin, Globe2, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { LayoutDashboard, Upload, History, Truck, Presentation, Warehouse, Radar, Map as MapIcon, MapPin, Globe2, LogOut, X } from "lucide-react";
+import { clearToken } from "@/lib/auth";
 
 interface SidebarProps {
   open: boolean;
@@ -11,6 +12,11 @@ interface SidebarProps {
 
 export function Sidebar({ open, onClose }: SidebarProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const handleLogout = () => {
+    clearToken();
+    router.replace("/login");
+  };
   const menus = [
     { name: "Dashboard", icon: LayoutDashboard, href: "/" },
     { name: "Intransit", icon: Truck, href: "/intransit" },
@@ -71,8 +77,18 @@ export function Sidebar({ open, onClose }: SidebarProps) {
             );
           })}
         </nav>
-        <div className="border-t border-white/10 p-4 text-center text-xs text-white/50">
-          &copy; 2026 Pupuk Monitor
+        <div className="space-y-2 border-t border-white/10 p-4">
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="flex w-full items-center justify-center gap-2 rounded-md border border-white/15 px-3 py-2 text-sm text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pupuk-turquoise"
+          >
+            <LogOut className="h-4 w-4" aria-hidden="true" />
+            Keluar
+          </button>
+          <p className="text-center text-xs text-white/50">
+            &copy; 2026 Pupuk Monitor
+          </p>
         </div>
       </aside>
     </>
