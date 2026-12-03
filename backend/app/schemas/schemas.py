@@ -33,6 +33,10 @@ class FcmTokenCreate(BaseModel):
     token: str
     device_info: str | None = None
 
+class PasswordChange(BaseModel):
+    current_password: str
+    new_password: str = Field(min_length=8)
+
 # ==================== Stock Schemas ====================
 
 class StockCalculationOut(BaseModel):

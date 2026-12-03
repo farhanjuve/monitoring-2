@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Bell, Menu, UserCircle } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 
@@ -38,10 +39,14 @@ export function Header({ onMenuClick }: HeaderProps) {
           <Bell className="h-5 w-5" />
           <span className="absolute right-1 top-1 h-2 w-2 rounded-full border border-white bg-red-500" />
         </button>
-        <div className="flex cursor-pointer items-center gap-2 rounded-md border border-transparent px-2 py-1.5 hover:border-gray-200 hover:bg-gray-50 sm:px-3">
+        <Link
+          href="/akun"
+          title="Ubah password"
+          className="flex items-center gap-2 rounded-md border border-transparent px-2 py-1.5 hover:border-gray-200 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pupuk-blue sm:px-3"
+        >
           <UserCircle className="h-6 w-6 text-pupuk-darkBlue" />
           <span className="hidden max-w-[180px] truncate text-sm font-medium sm:inline">{label}</span>
-        </div>
+        </Link>
       </div>
     </header>
   );

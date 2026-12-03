@@ -3,10 +3,11 @@ from datetime import timedelta
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
+from app.core.audit import catat_audit
 from app.core.database import get_db
 from app.core.security import verify_password, get_password_hash, create_access_token
 from app.models.models import User, FCMToken
-from app.schemas.schemas import Token, UserCreate, UserOut, FcmTokenCreate
+from app.schemas.schemas import Token, UserCreate, UserOut, FcmTokenCreate, PasswordChange
 from jose import JWTError, jwt
 from app.core.config import settings
 
@@ -53,6 +54,41 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
         expires_delta=timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES),
     )
     return {"access_token": access_token, "token_type": "bearer"}
+
+@router.post("/change-password")
+def change_password(
+    req: PasswordChange,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Ubah password user yang sedang login. Token lama tetap berlaku sampai kedaluwarsa."""
+    if not verify_password(req.current_password, current_user.hashed_pw):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password saat ini salah.",
+        )
+    if len(req.new_password.encode("utf-8")) > 72:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password baru maksimal 72 byte.",
+        )
+    if verify_password(req.new_password, current_user.hashed_pw):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password baru harus berbeda dari password lama.",
+        )
+
+    current_user.hashed_pw = get_password_hash(req.new_password)
+    catat_audit(
+        db,
+        aksi="ubah_password",
+        entitas="user",
+        entitas_id=str(current_user.id),
+        aktor=current_user.email,
+        detail={"email": current_user.email},
+    )
+    db.commit()
+    return {"message": "Password berhasil diubah."}
 
 @router.post("/register", response_model=UserOut)
 def register(user_in: UserCreate, db: Session = Depends(get_db), current_user: User = Depends(get_current_admin)):
