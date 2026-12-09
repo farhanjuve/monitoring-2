@@ -127,6 +127,39 @@ export interface PetaAggregate {
   tanggal: string;
 }
 
+export interface PetaTrendPoint {
+  tanggal: string;
+  stok_admin: number;
+  stok_fisik: number;
+  intransit: number;
+  outstanding_so: number;
+  keterisian_admin: number | null;
+  keterisian_fisik: number | null;
+  keterisian_total: number | null;
+}
+
+export interface PetaTrend {
+  level: "nasional" | "kabupaten";
+  label: string;
+  provinsi: string | null;
+  kota: string | null;
+  kapasitas: number;
+  produk: string[];
+  subsidi: SubsidiPeta;
+  points: PetaTrendPoint[];
+}
+
+export interface PetaTrendParams {
+  level: "nasional" | "kabupaten";
+  provinsi?: string | null;
+  kota?: string | null;
+  tanggalAkhir?: string;
+  produk: string[];
+  subsidi: SubsidiPeta;
+  anper: string[];
+  limit?: number;
+}
+
 /** Satu wilayah di peta setelah diberi warna & label indikator aktif. */
 export interface PetaMapView {
   key: string;
@@ -270,6 +303,41 @@ export async function fetchPetaAggregate(
     throw new Error(pesan);
   }
   return (await res.json()) as PetaAggregate;
+}
+
+export async function fetchPetaTrend(
+  params: PetaTrendParams,
+  signal?: AbortSignal,
+): Promise<PetaTrend> {
+  const query = new URLSearchParams();
+  query.set("level", params.level);
+  if (params.provinsi) query.set("provinsi", params.provinsi);
+  if (params.kota) query.set("kota", params.kota);
+  if (params.tanggalAkhir) query.set("tanggal_akhir", params.tanggalAkhir);
+  if (params.produk.length) {
+    query.set("produk", [...params.produk].sort().join(","));
+  }
+  if (params.subsidi !== "SEMUA") query.set("subsidi", params.subsidi);
+  if (params.anper.length) {
+    query.set("anper", [...params.anper].sort().join(","));
+  }
+  query.set("limit", String(params.limit ?? 14));
+
+  const res = await fetch(`${API_BASE_URL}/api/peta/trend?${query}`, {
+    signal,
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    let pesan = `Gagal memuat tren (${res.status}).`;
+    try {
+      const body = (await res.json()) as { detail?: string };
+      if (body?.detail) pesan = body.detail;
+    } catch {
+      /* biarkan pesan default */
+    }
+    throw new Error(pesan);
+  }
+  return (await res.json()) as PetaTrend;
 }
 
 export async function fetchPetaScopeOptions(

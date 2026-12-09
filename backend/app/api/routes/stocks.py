@@ -610,6 +610,28 @@ def get_upload_status(
     }
 
 
+@router.get("/updates")
+def get_latest_update(db: Session = Depends(get_db)):
+    """Upload MB52 sukses terbaru, dipakai frontend untuk polling notifikasi."""
+    upload = (
+        db.query(SAPUpload)
+        .filter(
+            SAPUpload.status == "success",
+            SAPUpload.jenis_file == "MB52",
+        )
+        .order_by(SAPUpload.id.desc())
+        .first()
+    )
+    if not upload:
+        return {"id": None, "tanggal": None, "jenis_file": None, "at": None}
+    return {
+        "id": upload.id,
+        "tanggal": upload.tanggal_data.isoformat(),
+        "jenis_file": upload.jenis_file,
+        "at": to_utc_iso(upload.created_at) if upload.created_at else None,
+    }
+
+
 @router.get("/uploads", response_model=List[SAPUploadOut])
 def get_upload_history(
     db: Session = Depends(get_db),

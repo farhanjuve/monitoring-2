@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -57,11 +57,14 @@ import {
   type PetaMapView,
   type PetaNode,
   type PetaRankingItem,
+  type PetaTrend,
+  type PetaTrendPoint,
   PABRIK_BUCKET_LABEL,
   PABRIK_BUCKET_ORDER,
   computeQuantiles,
   fetchPetaAggregate,
   fetchPetaScopeOptions,
+  fetchPetaTrend,
   formatIndicatorValue,
   formatPercentOrNA,
   formatTonOrNA,
@@ -111,6 +114,13 @@ interface MapScale {
   quantiles: [number, number, number] | null;
   inverted: boolean;
   legends: LegendItem[];
+}
+
+interface UploadUpdate {
+  id: number;
+  tanggal: string;
+  jenis_file: string;
+  at: string | null;
 }
 
 function bucketTon(
@@ -209,6 +219,263 @@ function buildMapScale(
   };
 }
 
+function TrendSparkline({
+  points,
+  metric,
+}: {
+  points: PetaTrendPoint[];
+  metric: "keterisian_admin" | "keterisian_fisik" | "keterisian_total";
+}) {
+  const [hoverIndex, setHoverIndex] = useState<number | null>(null);
+  const valid = points
+    .map((point, index) => ({ value: point[metric], index }))
+    .filter(
+      (item): item is { value: number; index: number } =>
+        item.value != null && Number.isFinite(item.value),
+    );
+
+  if (valid.length === 0) return null;
+
+  const width = 100;
+  const height = 34;
+  const min = Math.min(...valid.map((item) => item.value));
+  const max = Math.max(...valid.map((item) => item.value));
+  const span = max - min || 1;
+  const coords = valid.map((item) => ({
+    index: item.index,
+    x:
+      points.length === 1
+        ? width / 2
+        : (item.index / Math.max(points.length - 1, 1)) * width,
+    y: height - 2 - ((item.value - min) / span) * (height - 4),
+  }));
+  const line = coords
+    .map((coord) => `${coord.x.toFixed(2)},${coord.y.toFixed(2)}`)
+    .join(" ");
+  const area = `M0,${height} L${coords
+    .map((coord) => `${coord.x.toFixed(2)},${coord.y.toFixed(2)}`)
+    .join(" L")} L${width},${height} Z`;
+  const last = coords[coords.length - 1];
+  const hovered = hoverIndex != null ? points[hoverIndex] : null;
+  const hoverCoord =
+    hoverIndex != null ? coords.find((coord) => coord.index === hoverIndex) : null;
+  const stockLabel =
+    metric === "keterisian_fisik"
+      ? "Stok fisik"
+      : metric === "keterisian_total"
+        ? "Total stok"
+        : "Stok admin";
+  const stockValue = hovered
+    ? metric === "keterisian_fisik"
+      ? hovered.stok_fisik
+      : metric === "keterisian_total"
+        ? hovered.stok_fisik + hovered.intransit
+        : hovered.stok_admin
+    : 0;
+  const tooltipLeft = hoverCoord
+    ? Math.min(88, Math.max(12, (hoverCoord.x / width) * 100))
+    : 50;
+
+  return (
+    <div className="relative mt-2">
+      {hovered && (
+        <div
+          className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md border border-[var(--peta-border-strong)] bg-[var(--peta-surface)] px-2 py-1.5 text-[9px] leading-relaxed shadow-lg"
+          style={{ left: `${tooltipLeft}%`, top: "-4px" }}
+        >
+          <p className="font-semibold text-[var(--peta-text)]">
+            {formatTanggal(hovered.tanggal)}
+          </p>
+          <p className="text-[var(--peta-dim)]">
+            {stockLabel} {formatTonOrNA(stockValue)} t
+          </p>
+          <p className="text-[var(--peta-mute)]">
+            Keterisian {formatPercentOrNA(hovered[metric])}
+          </p>
+        </div>
+      )}
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        className="h-16 w-full cursor-crosshair"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        onMouseMove={(event) => {
+          const rect = event.currentTarget.getBoundingClientRect();
+          const ratio = Math.min(
+            1,
+            Math.max(0, (event.clientX - rect.left) / rect.width),
+          );
+          setHoverIndex(
+            Math.round(ratio * Math.max(points.length - 1, 0)),
+          );
+        }}
+        onMouseLeave={() => setHoverIndex(null)}
+      >
+        <defs>
+          <linearGradient id="trend-area" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#40e0d0" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="#40e0d0" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d={area} fill="url(#trend-area)" />
+        <polyline
+          points={line}
+          fill="none"
+          stroke="#40e0d0"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx={last.x} cy={last.y} r="2" fill="#40e0d0" />
+        {hoverCoord && (
+          <>
+            <line
+              x1={hoverCoord.x}
+              x2={hoverCoord.x}
+              y1={0}
+              y2={height}
+              stroke="#40e0d0"
+              strokeWidth="0.6"
+              strokeDasharray="2 2"
+              opacity="0.7"
+            />
+            <circle
+              cx={hoverCoord.x}
+              cy={hoverCoord.y}
+              r="2.6"
+              fill="#40e0d0"
+              stroke="#0b1220"
+              strokeWidth="0.8"
+            />
+          </>
+        )}
+      </svg>
+    </div>
+  );
+}
+
+function TrendCard({
+  trend,
+  loading,
+  error,
+  indikator,
+  filterLabel,
+  onReset,
+}: {
+  trend: PetaTrend | null;
+  loading: boolean;
+  error: string | null;
+  indikator: DashboardConfig["indikator"];
+  filterLabel: string;
+  onReset: () => void;
+}) {
+  const metric: "keterisian_admin" | "keterisian_fisik" | "keterisian_total" =
+    indikator === "keterisian_fisik"
+      ? "keterisian_fisik"
+      : indikator === "keterisian_total"
+        ? "keterisian_total"
+        : "keterisian_admin";
+  const values = (trend?.points ?? [])
+    .map((point) => point[metric])
+    .filter((value): value is number => value != null && Number.isFinite(value));
+  const current = values.length ? values[values.length - 1] : null;
+  const previous = values.length > 1 ? values[values.length - 2] : null;
+  const deltaPp =
+    current != null && previous != null ? (current - previous) * 100 : null;
+  const areaLabel =
+    trend?.level === "kabupaten"
+      ? displayKabupaten(trend.label ?? trend.kota ?? "")
+      : "Nasional";
+  const metricLabel =
+    metric === "keterisian_fisik"
+      ? "Fisik"
+      : metric === "keterisian_total"
+        ? "Total"
+        : "Admin";
+
+  return (
+    <div className="mt-4 border-t border-[var(--peta-border)] pt-3">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--peta-mute)]">
+          Tren Keterisian
+        </h3>
+        {trend?.level === "kabupaten" && (
+          <button
+            type="button"
+            onClick={onReset}
+            className="peta-focus text-[9px] text-[var(--peta-mute)] underline-offset-2 hover:text-[var(--peta-text)] hover:underline"
+          >
+            Nasional
+          </button>
+        )}
+      </div>
+      <div className="mt-1 flex items-baseline justify-between gap-2">
+        <p
+          className="truncate text-[11px] font-medium text-[var(--peta-text)]"
+          title={areaLabel}
+        >
+          {areaLabel}
+        </p>
+        <span className="shrink-0 text-[9px] text-[var(--peta-mute)]">
+          {metricLabel}
+        </span>
+      </div>
+
+      {loading ? (
+        <p className="mt-3 text-[10px] text-[var(--peta-mute)]">Memuat tren…</p>
+      ) : error ? (
+        <p className="mt-3 text-[10px] leading-relaxed text-[var(--st-warn)]">
+          {error}
+        </p>
+      ) : !trend || current == null ? (
+        <p className="mt-3 text-[10px] text-[var(--peta-mute)]">
+          Belum ada data tren untuk area ini.
+        </p>
+      ) : (
+        <>
+          <div className="mt-1 flex items-end justify-between gap-2">
+            <span className="font-display text-2xl font-semibold leading-none tracking-tight text-[var(--peta-text)] tabular-nums">
+              {formatPercentOrNA(current)}
+            </span>
+            {deltaPp != null && (
+              <span
+                className="text-[10px] font-medium tabular-nums"
+                style={{
+                  color:
+                    deltaPp > 0
+                      ? "var(--st-warn)"
+                      : deltaPp < 0
+                        ? "var(--st-ok)"
+                        : "var(--peta-mute)",
+                }}
+              >
+                {deltaPp > 0 ? "▲" : deltaPp < 0 ? "▼" : "■"}{" "}
+                {Math.abs(deltaPp).toLocaleString("id-ID", {
+                  maximumFractionDigits: 1,
+                })}{" "}
+                pp
+              </span>
+            )}
+          </div>
+          <TrendSparkline points={trend.points} metric={metric} />
+          <div className="flex justify-between text-[9px] text-[var(--peta-mute)]">
+            <span>{formatTanggal(trend.points[0].tanggal)}</span>
+            <span>
+              {formatTanggal(trend.points[trend.points.length - 1].tanggal)}
+            </span>
+          </div>
+          <p
+            className="mt-1 truncate text-[9px] leading-relaxed text-[var(--peta-mute)]"
+            title={`${filterLabel} · kapasitas saat ini`}
+          >
+            {filterLabel} · kapasitas saat ini
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
+
 export default function PetaKabupatenPage() {
   const [geo, setGeo] = useState<GeoCollection | null>(null);
   const [data, setData] = useState<PetaAggregate | null>(null);
@@ -228,7 +495,28 @@ export default function PetaKabupatenPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [reloadKey, setReloadKey] = useState(0);
+  const [newUpload, setNewUpload] = useState<UploadUpdate | null>(null);
+  const [trend, setTrend] = useState<PetaTrend | null>(null);
+  const [trendLoading, setTrendLoading] = useState(false);
+  const [trendError, setTrendError] = useState<string | null>(null);
   const searchRef = useRef<HTMLDivElement | null>(null);
+  const currentDateRef = useRef("");
+  const dismissedDateRef = useRef<string | null>(null);
+
+  const refreshDates = useCallback(async (): Promise<string[]> => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/stocks/dates`, {
+        cache: "no-store",
+      });
+      if (!res.ok) return [];
+      const dates = (await res.json()) as string[];
+      const list = Array.isArray(dates) ? dates : [];
+      setAvailableDates(list);
+      return list;
+    } catch {
+      return [];
+    }
+  }, []);
 
   // Konfigurasi awal: URL menang atas localStorage supaya tautan bisa dibagikan.
   useEffect(() => {
@@ -390,6 +678,84 @@ export default function PetaKabupatenPage() {
   }, []);
 
   const tanggalAktif = config.tanggal || data?.tanggal || "";
+
+  useEffect(() => {
+    currentDateRef.current = tanggalAktif;
+  }, [tanggalAktif]);
+
+  // Polling ringan: kalau user lain mengunggah MB52 untuk tanggal yang lebih
+  // baru, tawarkan pindah tanpa mengubah tanggal yang sedang dibuka.
+  useEffect(() => {
+    let active = true;
+    let timer: number | undefined;
+    let lastId: number | null = null;
+
+    const check = async () => {
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") {
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/stocks/updates`, {
+          cache: "no-store",
+        });
+        if (!res.ok) return;
+        const update = (await res.json()) as UploadUpdate | null;
+        if (!active || !update?.id) return;
+        if (lastId === null) {
+          lastId = update.id;
+          return;
+        }
+        if (update.id <= lastId) return;
+        lastId = update.id;
+        const current = currentDateRef.current;
+        if (!current || update.tanggal <= current) return;
+        if (dismissedDateRef.current === update.tanggal) return;
+        const dates = await refreshDates();
+        if (!active) return;
+        if (!dates.includes(update.tanggal)) return;
+        setNewUpload(update);
+      } catch {
+        /* polling bersifat best-effort */
+      }
+    };
+
+    check();
+    timer = window.setInterval(check, 20000);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") check();
+    };
+    const onFocus = () => check();
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", onFocus);
+
+    return () => {
+      active = false;
+      if (timer) window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", onFocus);
+    };
+  }, [refreshDates]);
+
+  useEffect(() => {
+    if (newUpload && newUpload.tanggal === tanggalAktif) {
+      setNewUpload(null);
+    }
+  }, [newUpload, tanggalAktif]);
+
+  const lihatDataBaru = async () => {
+    if (!newUpload) return;
+    const target = newUpload.tanggal;
+    await refreshDates();
+    setConfig((current) => ({ ...current, tanggal: target }));
+    setNewUpload(null);
+    dismissedDateRef.current = null;
+  };
+
+  const tetapDiTanggal = () => {
+    if (newUpload) dismissedDateRef.current = newUpload.tanggal;
+    setNewUpload(null);
+  };
+
   const indikator = config.indikator;
   const indikatorLabel = INDIKATOR_LABEL[indikator];
   const activeFilterCount = countActiveFilters(config);
@@ -484,6 +850,58 @@ export default function PetaKabupatenPage() {
 
   const selectedMetric = selectedNode ? nodeMetricValue(selectedNode, indikator) : null;
   const selectedRatio = selectedNode ? nodeRatioValue(selectedNode, indikator) : null;
+
+  useEffect(() => {
+    if (!tanggalAktif) return;
+    const controller = new AbortController();
+    const isArea = Boolean(selectedNode?.provinsi && selectedNode?.kota);
+    setTrendLoading(true);
+    setTrendError(null);
+
+    fetchPetaTrend(
+      {
+        level: isArea ? "kabupaten" : "nasional",
+        provinsi: isArea ? selectedNode?.provinsi : undefined,
+        kota: isArea ? selectedNode?.kota : undefined,
+        tanggalAkhir: tanggalAktif,
+        produk: config.produk,
+        subsidi: config.subsidi,
+        anper: config.anper,
+        limit: 14,
+      },
+      controller.signal,
+    )
+      .then((hasil) => {
+        if (!controller.signal.aborted) setTrend(hasil);
+      })
+      .catch((err: Error) => {
+        if (controller.signal.aborted) return;
+        setTrend(null);
+        setTrendError(err.message);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setTrendLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [
+    selectedNode?.key,
+    selectedNode?.provinsi,
+    selectedNode?.kota,
+    tanggalAktif,
+    config.produk,
+    config.subsidi,
+    config.anper,
+  ]);
+
+  const trendFilterLabel = useMemo(() => {
+    const parts: string[] = [];
+    if (config.produk.length) parts.push(config.produk.join(", "));
+    if (config.subsidi === "SUBSIDI") parts.push("Subsidi");
+    else if (config.subsidi === "NON_SUBSIDI") parts.push("Non subsidi");
+    if (config.anper.length) parts.push(`Anper ${config.anper.join(", ")}`);
+    return parts.length ? parts.join(" · ") : "Semua produk";
+  }, [config.produk, config.subsidi, config.anper]);
 
   const gudangList = useMemo(() => {
     if (!selectedNode || !data) return [];
@@ -854,6 +1272,45 @@ export default function PetaKabupatenPage() {
         </div>
       )}
 
+      {newUpload && newUpload.tanggal !== tanggalAktif && (
+        <div className="relative z-20 flex flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-[var(--peta-border)] bg-[var(--peta-accent)]/[0.08] px-4 py-2 text-[11px] sm:px-6">
+          <span className="relative flex h-2 w-2 shrink-0">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--peta-accent)] opacity-60" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--peta-accent)]" />
+          </span>
+          <span className="font-semibold text-[var(--peta-text)]">
+            Data baru tersedia
+          </span>
+          <span className="text-[var(--peta-dim)]">
+            Snapshot {formatTanggal(newUpload.tanggal)} baru diunggah.
+          </span>
+          <div className="ml-auto flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={lihatDataBaru}
+              className="peta-focus rounded-md bg-[var(--peta-accent)] px-3 py-1 text-[11px] font-semibold text-[var(--peta-accent-ink)] transition-opacity hover:opacity-90"
+            >
+              Lihat tanggal {formatTanggal(newUpload.tanggal)}
+            </button>
+            <button
+              type="button"
+              onClick={tetapDiTanggal}
+              className="peta-focus rounded-md border border-[var(--peta-border-strong)] px-3 py-1 text-[11px] font-medium text-[var(--peta-dim)] transition-colors hover:text-[var(--peta-text)]"
+            >
+              Tetap di tanggal ini
+            </button>
+            <button
+              type="button"
+              onClick={tetapDiTanggal}
+              aria-label="Tutup notifikasi data baru"
+              className="peta-focus rounded p-1 text-[var(--peta-mute)] transition-colors hover:text-[var(--peta-text)]"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
       <div className="relative flex min-h-0 flex-1 flex-col lg:flex-row">
         <aside
           className={`peta-panel absolute left-3 top-3 z-20 w-[300px] max-w-[calc(100%-1.5rem)] rounded-xl border border-[var(--peta-border)] bg-[var(--peta-panel)] p-4 backdrop-blur-md sm:left-4 sm:top-4 lg:static lg:w-[320px] lg:max-w-none lg:shrink-0 lg:rounded-none lg:border-0 lg:border-r lg:border-[var(--peta-border)] lg:bg-[var(--peta-surface)]/40 lg:p-5 lg:backdrop-blur-none ${
@@ -966,6 +1423,15 @@ export default function PetaKabupatenPage() {
               )}
             </>
           )}
+
+          <TrendCard
+            trend={trend}
+            loading={trendLoading}
+            error={trendError}
+            indikator={config.indikator}
+            filterLabel={trendFilterLabel}
+            onReset={() => setSelectedKey(null)}
+          />
 
           <div className="mt-4 border-t border-[var(--peta-border)] pt-3">
             <h3 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--peta-mute)]">
