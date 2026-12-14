@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, LogIn } from "lucide-react";
+import { LogIn } from "lucide-react";
+import { MorphButton, type MorphButtonState } from "@/components/ui/MorphButton";
 import { API_BASE_URL } from "@/lib/api";
 import { getToken, isTokenValid, setToken } from "@/lib/auth";
 
 const labelClass =
   "mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500";
 const inputClass =
-  "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 outline-none transition-colors focus:border-pupuk-darkBlue focus:ring-2 focus:ring-pupuk-darkBlue/15";
+  "h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-700 outline-none transition-colors focus:border-pupuk-darkBlue focus:ring-2 focus:ring-pupuk-darkBlue/15";
 
 /** Ambil tujuan setelah login dari ?next=, dengan validasi supaya tidak open redirect. */
 function nextPath(): string {
@@ -25,8 +26,10 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<MorphButtonState>("idle");
   const [lambat, setLambat] = useState(false);
+  const loading = status === "loading";
+  const redirectTimer = useRef<number | null>(null);
 
   // Kalau sudah punya token valid, langsung lanjut.
   useEffect(() => {
@@ -34,6 +37,12 @@ export default function LoginPage() {
       router.replace(nextPath());
     }
   }, [router]);
+
+  useEffect(() => {
+    return () => {
+      if (redirectTimer.current) window.clearTimeout(redirectTimer.current);
+    };
+  }, []);
 
   // Login pertama bisa membangunkan backend yang tidur.
   useEffect(() => {
@@ -48,7 +57,7 @@ export default function LoginPage() {
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError(null);
-    setLoading(true);
+    setStatus("loading");
     try {
       const body = new URLSearchParams({
         username: email.trim(),
@@ -70,11 +79,17 @@ export default function LoginPage() {
       const data = (await res.json()) as { access_token?: string };
       if (!data.access_token) throw new Error("Respons login tidak valid.");
       setToken(data.access_token);
-      router.replace(nextPath());
+      setStatus("success");
+      redirectTimer.current = window.setTimeout(() => {
+        router.replace(nextPath());
+      }, 800);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Gagal masuk. Coba lagi.");
-    } finally {
-      setLoading(false);
+      if (e instanceof TypeError) {
+        setError("Tidak dapat terhubung ke server. Periksa koneksi lalu coba lagi.");
+      } else {
+        setError(e instanceof Error ? e.message : "Gagal masuk. Coba lagi.");
+      }
+      setStatus("idle");
     }
   };
 
@@ -126,29 +141,32 @@ export default function LoginPage() {
           </div>
 
           {error && (
-            <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+            <p
+              role="alert"
+              className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+            >
               {error}
             </p>
           )}
 
           {!error && lambat && (
-            <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-700">
+            <p
+              role="status"
+              className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-700"
+            >
               Server mungkin baru dibangunkan, mohon tunggu…
             </p>
           )}
 
-          <button
+          <MorphButton
             type="submit"
-            disabled={loading}
-            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-pupuk-darkBlue px-4 text-sm font-medium text-white transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pupuk-darkBlue/40 disabled:opacity-60"
-          >
-            {loading ? (
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-            ) : (
-              <LogIn className="h-4 w-4" aria-hidden="true" />
-            )}
-            {loading ? "Memproses…" : "Masuk"}
-          </button>
+            state={status}
+            fullWidth
+            idleLabel="Masuk"
+            idleIcon={<LogIn className="h-4 w-4" aria-hidden="true" />}
+            loadingLabel="Memproses…"
+            successLabel="Berhasil"
+          />
         </form>
 
         <p className="mt-6 text-center text-[11px] text-slate-400">

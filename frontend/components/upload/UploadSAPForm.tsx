@@ -2,8 +2,10 @@
 
 import { useState, useRef, useEffect, type Dispatch, type SetStateAction } from "react";
 import { UploadCloud, FileSpreadsheet, CheckCircle, XCircle, Loader2, CalendarDays } from "lucide-react";
+import { MorphButton } from "@/components/ui/MorphButton";
 import { API_BASE_URL } from "@/lib/api";
 import { todayJakarta } from "@/lib/time";
+import { useSuccessFlash } from "@/lib/useSuccessFlash";
 
 interface UploadResult {
   message: string;
@@ -142,6 +144,11 @@ export function UploadSAPForm() {
   const [zsdDryRunLoading, setZsdDryRunLoading] = useState(false);
   const zsdRef = useRef<HTMLInputElement>(null);
 
+  const mb52Flash = useSuccessFlash();
+  const zsdFlash = useSuccessFlash();
+  const photoFlash = useSuccessFlash();
+  const bulkFlash = useSuccessFlash();
+
   // Master Gudang state removed — moved to /data-gudang page
 
   // Photo Upload state
@@ -179,6 +186,7 @@ export function UploadSAPForm() {
     setResult: (v: UploadResult | null) => void,
     setError: (v: string | null) => void,
     setProgress: SetProgress,
+    onSuccess?: () => void,
   ) => {
     setLoading(true);
     setResult(null);
@@ -198,6 +206,7 @@ export function UploadSAPForm() {
       );
       progress.finish();
       setResult(data);
+      onSuccess?.();
     } catch (err: unknown) {
       setError((err as Error).message || "Terjadi kesalahan saat mengupload file.");
       progress.reset();
@@ -283,6 +292,7 @@ export function UploadSAPForm() {
       progress.finish();
       setPhotoResult(data);
       setPhotoFile(null);
+      photoFlash.flash();
     } catch (err: unknown) {
       setPhotoError((err as Error).message || "Terjadi kesalahan saat mengupload foto.");
       progress.reset();
@@ -366,6 +376,7 @@ export function UploadSAPForm() {
       progress.finish();
       setBulkResults(data.results);
       setBulkFiles([]);
+      bulkFlash.flash();
     } catch (err: unknown) {
       setBulkError((err as Error).message || "Terjadi kesalahan saat mengunggah foto secara massal.");
       progress.reset();
@@ -409,6 +420,7 @@ export function UploadSAPForm() {
               setMb52DryRun(null);
               setMb52Error(null);
               setMb52Progress(0);
+              mb52Flash.reset();
             }
           }}
         />
@@ -420,6 +432,7 @@ export function UploadSAPForm() {
             setMb52DryRun(null);
             setMb52Error(null);
             setMb52Progress(0);
+            mb52Flash.reset();
           })}
           className={`border-2 border-dashed rounded-lg p-8 flex flex-col items-center justify-center text-center transition-all cursor-pointer
             ${mb52File ? "border-pupuk-turquoise bg-emerald-50" : "border-gray-300 hover:bg-gray-50 hover:border-gray-400"}`}
@@ -444,19 +457,20 @@ export function UploadSAPForm() {
             <button
               onClick={() => handleDryRun("mb52", mb52File, setMb52DryRunLoading, setMb52DryRun, setMb52Error, setMb52Progress)}
               disabled={mb52Loading || mb52DryRunLoading}
-              className="bg-white border border-pupuk-darkBlue text-pupuk-darkBlue px-4 py-2.5 rounded-md font-medium hover:bg-blue-50 transition-colors disabled:opacity-50 flex items-center gap-2"
+              className="bg-white border border-pupuk-darkBlue text-pupuk-darkBlue h-11 px-4 rounded-md text-sm font-medium hover:bg-blue-50 transition-colors disabled:opacity-50 flex items-center gap-2"
             >
               {mb52DryRunLoading && <Loader2 className="w-4 h-4 animate-spin" />}
               {mb52DryRunLoading ? "Memvalidasi..." : "Preview Validasi MB52"}
             </button>
-            <button
-              onClick={() => handleUpload("mb52", mb52File, setMb52Loading, setMb52Result, setMb52Error, setMb52Progress)}
-              disabled={mb52Loading || mb52DryRunLoading}
-              className="bg-pupuk-darkBlue text-white px-6 py-2.5 rounded-md font-medium hover:bg-pupuk-darkBlue/90 transition-colors disabled:opacity-50 flex items-center gap-2"
-            >
-              {mb52Loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <UploadCloud className="w-4 h-4" />}
-              {mb52Loading ? "Memproses..." : "Upload & Proses MB52"}
-            </button>
+            <MorphButton
+              onClick={() => handleUpload("mb52", mb52File, setMb52Loading, setMb52Result, setMb52Error, setMb52Progress, mb52Flash.flash)}
+              disabled={mb52DryRunLoading}
+              state={mb52Loading ? "loading" : mb52Flash.success ? "success" : "idle"}
+              idleIcon={<UploadCloud className="h-4 w-4" aria-hidden="true" />}
+              idleLabel="Upload & Proses MB52"
+              loadingLabel="Memproses..."
+              successLabel="Berhasil"
+            />
           </div>
         )}
 
@@ -482,6 +496,7 @@ export function UploadSAPForm() {
               setZsdDryRun(null);
               setZsdError(null);
               setZsdProgress(0);
+              zsdFlash.reset();
             }
           }}
         />
@@ -493,6 +508,7 @@ export function UploadSAPForm() {
             setZsdDryRun(null);
             setZsdError(null);
             setZsdProgress(0);
+            zsdFlash.reset();
           })}
           className={`border-2 border-dashed rounded-lg p-8 flex flex-col items-center justify-center text-center transition-all cursor-pointer
             ${zsdFile ? "border-pupuk-turquoise bg-emerald-50" : "border-gray-300 hover:bg-gray-50 hover:border-gray-400"}`}
@@ -517,19 +533,20 @@ export function UploadSAPForm() {
             <button
               onClick={() => handleDryRun("zsd-sodo", zsdFile, setZsdDryRunLoading, setZsdDryRun, setZsdError, setZsdProgress)}
               disabled={zsdLoading || zsdDryRunLoading}
-              className="bg-white border border-pupuk-darkBlue text-pupuk-darkBlue px-4 py-2.5 rounded-md font-medium hover:bg-blue-50 transition-colors disabled:opacity-50 flex items-center gap-2"
+              className="bg-white border border-pupuk-darkBlue text-pupuk-darkBlue h-11 px-4 rounded-md text-sm font-medium hover:bg-blue-50 transition-colors disabled:opacity-50 flex items-center gap-2"
             >
               {zsdDryRunLoading && <Loader2 className="w-4 h-4 animate-spin" />}
               {zsdDryRunLoading ? "Memvalidasi..." : "Preview Validasi ZSD_SODO"}
             </button>
-            <button
-              onClick={() => handleUpload("zsd-sodo", zsdFile, setZsdLoading, setZsdResult, setZsdError, setZsdProgress)}
-              disabled={zsdLoading || zsdDryRunLoading}
-              className="bg-pupuk-darkBlue text-white px-6 py-2.5 rounded-md font-medium hover:bg-pupuk-darkBlue/90 transition-colors disabled:opacity-50 flex items-center gap-2"
-            >
-              {zsdLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <UploadCloud className="w-4 h-4" />}
-              {zsdLoading ? "Memproses..." : "Upload & Proses ZSD_SODO"}
-            </button>
+            <MorphButton
+              onClick={() => handleUpload("zsd-sodo", zsdFile, setZsdLoading, setZsdResult, setZsdError, setZsdProgress, zsdFlash.flash)}
+              disabled={zsdDryRunLoading}
+              state={zsdLoading ? "loading" : zsdFlash.success ? "success" : "idle"}
+              idleIcon={<UploadCloud className="h-4 w-4" aria-hidden="true" />}
+              idleLabel="Upload & Proses ZSD_SODO"
+              loadingLabel="Memproses..."
+              successLabel="Berhasil"
+            />
           </div>
         )}
 
@@ -582,6 +599,7 @@ export function UploadSAPForm() {
               setPhotoError(null);
               setPhotoResult(null);
               setPhotoProgress(0);
+              photoFlash.reset();
             }
           }}
         />
@@ -597,6 +615,7 @@ export function UploadSAPForm() {
               setPhotoError(null);
               setPhotoResult(null);
               setPhotoProgress(0);
+              photoFlash.reset();
             }
           }}
           className={`border-2 border-dashed rounded-lg p-8 flex flex-col items-center justify-center text-center transition-all cursor-pointer
@@ -616,14 +635,16 @@ export function UploadSAPForm() {
           )}
         </div>
 
-        <button
+        <MorphButton
           onClick={handleUploadPhoto}
-          disabled={photoLoading || !photoFile || !photoGudangId}
-          className="mt-4 bg-pupuk-darkBlue text-white px-6 py-2.5 rounded-md font-medium hover:bg-pupuk-darkBlue/90 transition-colors disabled:opacity-50 flex items-center gap-2"
-        >
-          {photoLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <UploadCloud className="w-4 h-4" />}
-          {photoLoading ? "Mengunggah..." : "Upload Foto"}
-        </button>
+          disabled={!photoFile || !photoGudangId}
+          state={photoLoading ? "loading" : photoFlash.success ? "success" : "idle"}
+          idleIcon={<UploadCloud className="h-4 w-4" aria-hidden="true" />}
+          idleLabel="Upload Foto"
+          loadingLabel="Mengunggah..."
+          successLabel="Berhasil"
+          className="mt-4"
+        />
 
         <UploadProgressBar progress={photoProgress} loading={photoLoading} />
         {photoResult && (
@@ -671,6 +692,7 @@ export function UploadSAPForm() {
               setBulkError(null);
               setBulkResults(null);
               setBulkProgress(0);
+              bulkFlash.reset();
             }
           }}
         />
@@ -686,6 +708,7 @@ export function UploadSAPForm() {
               setBulkError(null);
               setBulkResults(null);
               setBulkProgress(0);
+              bulkFlash.reset();
             }
           }}
           className="border-2 border-dashed border-gray-300 hover:border-pupuk-turquoise hover:bg-gray-50/50 rounded-lg p-8 flex flex-col items-center justify-center text-center transition-all cursor-pointer mb-4"
@@ -701,7 +724,10 @@ export function UploadSAPForm() {
             <div className="bg-gray-50 px-4 py-2 border-b border-gray-200 flex justify-between items-center">
               <span className="text-xs font-semibold text-gray-700">Daftar Foto yang akan Diunggah ({bulkFiles.length})</span>
               <button
-                onClick={() => setBulkFiles([])}
+                onClick={() => {
+                  setBulkFiles([]);
+                  bulkFlash.reset();
+                }}
                 className="text-[10px] text-red-600 hover:underline font-medium"
               >
                 Hapus Semua
@@ -738,14 +764,15 @@ export function UploadSAPForm() {
         )}
 
         {/* Upload Button */}
-        <button
+        <MorphButton
           onClick={handleBulkUpload}
-          disabled={bulkLoading || bulkFiles.length === 0}
-          className="bg-pupuk-turquoise hover:bg-pupuk-turquoise/90 text-white px-6 py-2.5 rounded-md font-medium transition-colors disabled:opacity-50 flex items-center gap-2"
-        >
-          {bulkLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <UploadCloud className="w-4 h-4" />}
-          {bulkLoading ? "Mengunggah..." : `Upload ${bulkFiles.length} Foto Massal`}
-        </button>
+          disabled={bulkFiles.length === 0}
+          state={bulkLoading ? "loading" : bulkFlash.success ? "success" : "idle"}
+          idleIcon={<UploadCloud className="h-4 w-4" aria-hidden="true" />}
+          idleLabel={`Upload ${bulkFiles.length} Foto Massal`}
+          loadingLabel="Mengunggah..."
+          successLabel="Berhasil"
+        />
 
         <UploadProgressBar progress={bulkProgress} loading={bulkLoading} />
         {/* Bulk Upload Results Report */}

@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
-import { UploadCloud, FileSpreadsheet, CheckCircle, XCircle, Loader2, Plus } from "lucide-react";
+import { UploadCloud, FileSpreadsheet, CheckCircle, XCircle, Plus } from "lucide-react";
+import { MorphButton } from "@/components/ui/MorphButton";
 import { API_BASE_URL } from "@/lib/api";
+import { useSuccessFlash } from "@/lib/useSuccessFlash";
 
 interface MasterUploadResult {
   message: string;
@@ -28,6 +30,7 @@ export function UploadMasterCSV({ onSuccess, onAddNew }: Props) {
   const [masterError, setMasterError] = useState<string | null>(null);
   const [masterProgress, setMasterProgress] = useState(0);
   const masterRef = useRef<HTMLInputElement>(null);
+  const masterFlash = useSuccessFlash();
 
   const handleDrop = useCallback((e: React.DragEvent, fileSetter: (f: File | null) => void) => {
     e.preventDefault();
@@ -37,8 +40,9 @@ export function UploadMasterCSV({ onSuccess, onAddNew }: Props) {
       setMasterError(null);
       setMasterResult(null);
       setMasterProgress(0);
+      masterFlash.reset();
     }
-  }, []);
+  }, [masterFlash.reset]);
 
   const handleUploadMaster = useCallback(async () => {
     if (!masterFile) return;
@@ -60,6 +64,7 @@ export function UploadMasterCSV({ onSuccess, onAddNew }: Props) {
       if (res.ok) {
         setMasterResult(data);
         onSuccess();
+        masterFlash.flash();
       } else {
         setMasterError(data.detail || "Gagal upload master data.");
       }
@@ -69,7 +74,7 @@ export function UploadMasterCSV({ onSuccess, onAddNew }: Props) {
       setMasterLoading(false);
       setTimeout(() => setMasterProgress(0), 1000);
     }
-  }, [masterFile, onSuccess]);
+  }, [masterFile, onSuccess, masterFlash.flash]);
 
   return (
     <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
@@ -103,6 +108,7 @@ export function UploadMasterCSV({ onSuccess, onAddNew }: Props) {
               setMasterError(null);
               setMasterResult(null);
               setMasterProgress(0);
+              masterFlash.reset();
             }
           }}
         />
@@ -130,14 +136,15 @@ export function UploadMasterCSV({ onSuccess, onAddNew }: Props) {
         </div>
 
         {masterFile && (
-          <button
+          <MorphButton
             onClick={handleUploadMaster}
-            disabled={masterLoading}
-            className="mt-4 bg-pupuk-darkBlue text-white px-6 py-2.5 rounded-md font-medium hover:bg-pupuk-darkBlue/90 transition-colors disabled:opacity-50 flex items-center gap-2"
-          >
-            {masterLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <UploadCloud className="w-4 h-4" />}
-            {masterLoading ? "Memproses..." : "Upload Master Gudang"}
-          </button>
+            state={masterLoading ? "loading" : masterFlash.success ? "success" : "idle"}
+            idleIcon={<UploadCloud className="h-4 w-4" aria-hidden="true" />}
+            idleLabel="Upload Master Gudang"
+            loadingLabel="Memproses..."
+            successLabel="Berhasil"
+            className="mt-4"
+          />
         )}
 
         {masterLoading && (
