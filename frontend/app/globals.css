@@ -71,3 +71,33 @@
     font-family: var(--font-display);
   }
 }
+
+/* Tooltip peta Cakupan Wilayah (react-tooltip dirender di portal body). */
+.react-tooltip.cakupan-tooltip {
+  z-index: 60;
+  max-width: 18rem;
+  border-radius: 0.5rem;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.25);
+}
+.react-tooltip.cakupan-tooltip b {
+  font-weight: 600;
+}
+.react-tooltip.cakupan-tooltip .sub {
+  display: block;
+  margin-top: 1px;
+  color: #94a3b8;
+}
+.react-tooltip.cakupan-tooltip .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 4px;
+}
+.react-tooltip.cakupan-tooltip .row > span:first-child {
+  color: #cbd5e1;
+}

@@ -7,8 +7,8 @@ Parser disesuaikan dengan format file nyata yang diterima dari SAP:
 
 import pandas as pd
 from io import BytesIO
-from datetime import date
-from typing import List, Dict, Any, Optional
+from datetime import date, datetime
+from typing import List, Dict, Any, Optional, Tuple
 
 from app.core.material_master import (
     FALLBACK_KEYWORDS,
@@ -55,6 +55,50 @@ def _normalisasi_satuan(raw) -> str:
 def _ke_ton(nilai: float, satuan: str) -> float:
     """Satuan file -> ton. Hanya KG yang perlu dikonversi (1 KG = 0,001 t)."""
     return nilai / 1000.0 if satuan == "KG" else nilai
+
+
+def parse_kecamatan_so(value: Any) -> Tuple[Optional[str], Optional[int]]:
+    """Kode kecamatan SO -> (kode kecamatan, kode kabupaten 4 digit).
+
+    Ada dua format di file SAP:
+    - 6 digit BPS, mis. ``170216`` (kabupaten 1702);
+    - kode internal 10 karakter ``0000`` + kode kabupaten + suffix,
+      mis. ``00003573B0`` (kabupaten 3573). Kode mentahnya disimpan agar
+      tetap bisa ditelusuri.
+    """
+    if value is None:
+        return None, None
+    raw = str(value).strip()
+    if not raw or raw.lower() == "nan":
+        return None, None
+    if raw.endswith(".0"):
+        raw = raw[:-2]
+    if raw.startswith("0000") and len(raw) >= 8 and raw[4:8].isdigit():
+        return raw, int(raw[4:8])
+    digits = "".join(char for char in raw if char.isdigit())
+    if len(digits) >= 6:
+        return digits[:6], int(digits[:4])
+    if len(digits) >= 4:
+        return None, int(digits[:4])
+    return None, None
+
+
+def parse_tanggal_so(value: Any) -> Optional[date]:
+    """Tanggal SO dari Excel (Timestamp/date/string) -> date."""
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    try:
+        if pd.isna(value):
+            return None
+    except (TypeError, ValueError):
+        pass
+    parsed = pd.to_datetime(value, errors="coerce")
+    return parsed.date() if pd.notna(parsed) else None
+
 
 MB52_REQUIRED_COLUMNS = {"Plant", "Material", "Material Description", "Unrestricted"}
 MB52_EXPECTED_MIN_COLUMNS = 5
@@ -284,7 +328,12 @@ def parse_zsd_sodo(
       - Nomor Sales Order      → nomor_so
       - Outstanding SO         → outstanding_qty (qty yang belum terpenuhi)
       - Status SO              → status_so
-      - Quantity SO            → qty order awal (opsional)
+      - Quantity SO            → qty_so (qty order awal, opsional)
+      - Kecamatan SO           → kecamatan_tujuan + kode_kab_tujuan
+                                 (4 digit pertama = kabupaten/kota)
+      - Kode Gudang            → kode_supply_point
+      - Gudang SO Deskripsi    → nama_supply_point
+      - Tanggal SO Dibuat      → tanggal_so
     """
     df = _read_excel_and_normalize(file_bytes)
     actual_cols = df.columns.tolist()
@@ -305,6 +354,17 @@ def parse_zsd_sodo(
         material_desc = str(row.get("Deskripsi Material", "")).strip()
         nomor_so = str(row.get("Nomor Sales Order", "")).strip()
         status_so = str(row.get("Status SO", "")).strip()
+
+        kecamatan_tujuan, kode_kab_tujuan = parse_kecamatan_so(
+            row.get("Kecamatan SO")
+        )
+        kode_supply_point = str(row.get("Kode Gudang", "")).strip()
+        if not kode_supply_point or kode_supply_point.lower() == "nan":
+            kode_supply_point = None
+        nama_supply_point = str(row.get("Gudang SO Deskripsi", "")).strip()
+        if not nama_supply_point or nama_supply_point.lower() == "nan":
+            nama_supply_point = None
+        tanggal_so = parse_tanggal_so(row.get("Tanggal SO Dibuat"))
 
         jenis_pupuk = grup_material(material_code, material_desc)
         if jenis_pupuk is None:
@@ -345,6 +405,12 @@ def parse_zsd_sodo(
             "nomor_so": nomor_so if nomor_so.lower() != "nan" else None,
             "outstanding_qty": outstanding_qty,
             "status_so": status_so if status_so.lower() != "nan" else None,
+            "kode_kab_tujuan": kode_kab_tujuan,
+            "kecamatan_tujuan": kecamatan_tujuan,
+            "kode_supply_point": kode_supply_point,
+            "nama_supply_point": nama_supply_point,
+            "tanggal_so": tanggal_so,
+            "qty_so": qty_so,
         })
 
     if diabaikan:

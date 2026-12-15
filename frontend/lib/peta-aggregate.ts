@@ -103,6 +103,26 @@ export interface PetaMeta {
   warnings: string[];
 }
 
+export interface PetaMirrorEntry {
+  kode_kab_tujuan: number;
+  gudang_id: number;
+  nama_gudang: string;
+  kota: string;
+  provinsi: string;
+  qty_so: number;
+  outstanding: number;
+  /** Pangsa supplier utama terhadap total alokasi tujuan (0..1). */
+  share: number;
+  suppliers: number;
+}
+
+export interface PetaMirror {
+  tanggal_so: string | null;
+  by_kode_kab: Record<string, PetaMirrorEntry>;
+  total_kabupaten: number;
+  total_outstanding: number;
+}
+
 export interface PetaAggregate {
   filters: {
     produk: string[];
@@ -123,6 +143,8 @@ export interface PetaAggregate {
   };
   ranking: PetaRanking;
   pabrik: PetaPabrik;
+  /** Wilayah tujuan tanpa gudang + gudang penyuplai utamanya. */
+  mirror?: PetaMirror;
   meta: PetaMeta;
   tanggal: string;
 }
@@ -168,6 +190,16 @@ export interface PetaMapView {
   statusLabel: string;
   metricLabel: string;
   metricText: string;
+  /** Ada bila wilayah tujuan tidak punya gudang dan meminjam data supplier. */
+  mirror?: {
+    nama: string;
+    kota: string;
+    provinsi: string;
+    outstanding: number;
+    share: number;
+    suppliers: number;
+    tanggal_so: string | null;
+  };
 }
 
 export const PABRIK_BUCKET_LABEL = {

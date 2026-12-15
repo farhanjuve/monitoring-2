@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.kapasitas import load_kapasitas
 from app.models.models import (
+    SAPOutstandingDO,
     SAPStock,
     StockCalculation,
     Warehouse,
@@ -28,6 +29,7 @@ from app.services.peta_aggregate import (
     load_peta_data,
     normalize_subsidi,
 )
+from app.services.supply_mirror import build_supply_mirror
 
 router = APIRouter()
 
@@ -80,6 +82,18 @@ def get_aggregate(
         filt,
         produk_tersedia=produk_tersedia,
         anper_tersedia=anper_tersedia,
+    )
+    tanggal_so = (
+        db.query(func.max(SAPOutstandingDO.tanggal))
+        .filter(SAPOutstandingDO.tanggal <= tanggal)
+        .scalar()
+    )
+    hasil["mirror"] = build_supply_mirror(
+        db,
+        tanggal_so,
+        filt.produk,
+        filt.subsidi,
+        {gudang.id for gudang in gudangs},
     )
     hasil["tanggal"] = tanggal.isoformat()
     return hasil

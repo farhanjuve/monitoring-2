@@ -34,6 +34,7 @@ import {
   kabupatenKey,
   titleCaseName,
 } from "@/lib/kabupaten";
+import { WILAYAH_BY_KODE } from "@/lib/wilayah-kemendagri";
 import {
   DEFAULT_CONFIG,
   INDIKATOR_LABEL,
@@ -819,6 +820,65 @@ export default function PetaKabupatenPage() {
     return map;
   }, [data, indikator, indikatorLabel, mapScale]);
 
+  const mirrorViews = useMemo(() => {
+    const result = new Map<string, PetaMapView>();
+    const mirror = data?.mirror;
+    if (!mirror) return result;
+
+    for (const entry of Object.values(mirror.by_kode_kab)) {
+      const ref = WILAYAH_BY_KODE.get(entry.kode_kab_tujuan);
+      if (!ref) continue;
+      const destKey = kabupatenKey(ref.nama);
+      if (geoViews.has(destKey)) continue;
+
+      const supplierView = geoViews.get(kabupatenKey(entry.kota));
+      if (!supplierView) continue;
+
+      const node: PetaNode = {
+        ...supplierView.node,
+        key: destKey,
+        nama: ref.nama,
+        kota: ref.nama,
+        provinsi: ref.provinsi,
+        gudang_id: null,
+        gudang_count: 0,
+        plants: [],
+        anper: [],
+      };
+
+      result.set(destKey, {
+        key: destKey,
+        node,
+        status: supplierView.status,
+        statusLabel: supplierView.statusLabel,
+        metricLabel: supplierView.metricLabel,
+        metricText: supplierView.metricText,
+        mirror: {
+          nama: entry.nama_gudang,
+          kota: entry.kota,
+          provinsi: entry.provinsi,
+          outstanding: entry.outstanding,
+          share: entry.share,
+          suppliers: entry.suppliers,
+          tanggal_so: mirror.tanggal_so,
+        },
+      });
+    }
+    return result;
+  }, [data, geoViews]);
+
+  const displayViews = useMemo(() => {
+    if (mirrorViews.size === 0) return geoViews;
+    const map = new Map(geoViews);
+    mirrorViews.forEach((view, key) => map.set(key, view));
+    return map;
+  }, [geoViews, mirrorViews]);
+
+  const mirrorCount = useMemo(
+    () => Array.from(mirrorViews.values()).length,
+    [mirrorViews],
+  );
+
   const statusCounts = useMemo(() => {
     const counts: Record<KabupatenStatus, number> = {
       ok: 0,
@@ -830,18 +890,18 @@ export default function PetaKabupatenPage() {
     };
     const features = geo?.features ?? [];
     features.forEach((feature) => {
-      const view = geoViews.get(featureKey(feature));
+      const view = displayViews.get(featureKey(feature));
       counts[view?.status ?? "none"] += 1;
     });
     return counts;
-  }, [geo, geoViews]);
+  }, [geo, displayViews]);
 
   const geoKeys = useMemo(
     () => new Set((geo?.features ?? []).map((feature) => featureKey(feature))),
     [geo],
   );
 
-  const selectedView = selectedKey ? geoViews.get(selectedKey) ?? null : null;
+  const selectedView = selectedKey ? displayViews.get(selectedKey) ?? null : null;
   const selectedNode = selectedView?.node ?? null;
   const selectedFeature = useMemo(() => {
     if (!selectedKey || !geo) return null;
@@ -853,6 +913,12 @@ export default function PetaKabupatenPage() {
 
   useEffect(() => {
     if (!tanggalAktif) return;
+    if (selectedView?.mirror) {
+      setTrend(null);
+      setTrendError(null);
+      setTrendLoading(false);
+      return;
+    }
     const controller = new AbortController();
     const isArea = Boolean(selectedNode?.provinsi && selectedNode?.kota);
     setTrendLoading(true);
@@ -888,6 +954,7 @@ export default function PetaKabupatenPage() {
     selectedNode?.key,
     selectedNode?.provinsi,
     selectedNode?.kota,
+    selectedView?.mirror?.nama,
     tanggalAktif,
     config.produk,
     config.subsidi,
@@ -934,11 +1001,11 @@ export default function PetaKabupatenPage() {
           key,
           name: feature.properties.WADMKK ?? "Tanpa nama",
           provinsi: feature.properties.WADMPR ?? "",
-          view: geoViews.get(key) ?? null,
+          view: displayViews.get(key) ?? null,
           feature,
         };
       });
-  }, [geo, query, geoViews]);
+  }, [geo, query, displayViews]);
 
   const kpi = data?.kpi ?? null;
   const kpiMetric = kpi ? nodeMetricValue(kpi, indikator) : null;
@@ -1455,6 +1522,12 @@ export default function PetaKabupatenPage() {
                 ),
               )}
             </ul>
+            {mirrorCount > 0 && (
+              <p className="mt-2 text-[10px] leading-relaxed text-[var(--peta-mute)]">
+                {mirrorCount} wilayah menampilkan mirror dari gudang penyuplai
+                (garis putus-putus).
+              </p>
+            )}
           </div>
 
           {ranking && (
@@ -1623,7 +1696,7 @@ export default function PetaKabupatenPage() {
 
           <p className="mt-2 border-t border-[var(--peta-border)] pt-2 text-[9px] leading-relaxed text-[var(--peta-mute)]">
             {data
-              ? `${statusCounts.none} dari ${(geo?.features ?? []).length} kabupaten/kota belum punya gudang. ${data.meta.gudang_tanpa_kapasitas} gudang tanpa kapasitas; ${formatTonOrNA(data.meta.liter_dikecualikan)} liter tidak dihitung ke ton. Gudang nonaktif / di luar Lingkup Nasional dikecualikan.`
+              ? `${statusCounts.none} dari ${(geo?.features ?? []).length} kabupaten/kota belum punya gudang.${mirrorCount > 0 ? ` ${mirrorCount} di antaranya mirror dari gudang penyuplai.` : ""} ${data.meta.gudang_tanpa_kapasitas} gudang tanpa kapasitas; ${formatTonOrNA(data.meta.liter_dikecualikan)} liter tidak dihitung ke ton. Gudang nonaktif / di luar Lingkup Nasional dikecualikan.`
               : "Memuat cakupan gudang…"}
           </p>
         </aside>
@@ -1631,7 +1704,7 @@ export default function PetaKabupatenPage() {
         <div className="relative min-h-0 flex-1">
           <KabupatenMap
             geo={geo}
-            views={geoViews}
+            views={displayViews}
             selectedKey={selectedKey}
             onSelect={handleSelect}
             center={center}
@@ -1709,6 +1782,15 @@ export default function PetaKabupatenPage() {
                   {item.label}
                 </li>
               ))}
+              {mirrorCount > 0 && (
+                <li className="flex items-center gap-1.5">
+                  <span
+                    className="inline-block h-2.5 w-2.5 rounded-sm border border-dashed border-[var(--peta-mute)]"
+                    aria-hidden="true"
+                  />
+                  Mirror penyuplai
+                </li>
+              )}
               <li className="flex items-center gap-1.5">
                 <span className="peta-dot peta-fill-none" aria-hidden="true" />
                 Belum ada data
@@ -1774,6 +1856,27 @@ export default function PetaKabupatenPage() {
 
                 {selectedNode ? (
                   <div className="peta-scroll mt-3 max-h-[calc(70dvh-4.5rem)] overflow-y-auto pr-1 sm:max-h-[calc(100dvh-7rem)]">
+                    {selectedView?.mirror && (
+                      <div className="mb-3 rounded-md border border-[var(--peta-border)] bg-white/[0.03] p-2.5 text-[10px] leading-relaxed text-[var(--peta-mute)]">
+                        <p className="font-semibold text-[var(--peta-text)]">
+                          Mirror dari {selectedView.mirror.nama}
+                        </p>
+                        <p className="mt-1">
+                          Wilayah ini tidak punya gudang. Angka stok mengikuti
+                          gudang penyuplai ({selectedView.mirror.kota}).
+                        </p>
+                        <p className="mt-1 text-[var(--peta-dim)]">
+                          Outstanding tujuan{" "}
+                          {formatTonOrNA(selectedView.mirror.outstanding)} t ·
+                          pangsa {formatPercentOrNA(selectedView.mirror.share)}{" "}
+                          · {selectedView.mirror.suppliers} supplier
+                          {selectedView.mirror.tanggal_so
+                            ? ` · SO ${formatTanggal(selectedView.mirror.tanggal_so)}`
+                            : ""}
+                        </p>
+                      </div>
+                    )}
+
                     <div className="flex items-start gap-2">
                       <span
                         className={`peta-dot mt-1 peta-fill-${selectedView?.status ?? "none"}`}
@@ -1858,7 +1961,7 @@ export default function PetaKabupatenPage() {
                       </div>
                     )}
 
-                    {selectedNode.kapasitas <= 0 && (
+                    {selectedNode.kapasitas <= 0 && !selectedView?.mirror && (
                       <p className="mt-2 rounded-md border border-[var(--peta-border)] bg-white/[0.02] px-2.5 py-2 text-[10px] leading-relaxed text-[var(--peta-mute)]">
                         Kapasitas gudang di wilayah ini belum ada di master, jadi rasio tidak
                         dihitung. Nilai stok tetap ditampilkan.
@@ -1934,7 +2037,9 @@ export default function PetaKabupatenPage() {
                         })}
                         {gudangList.length === 0 && (
                           <li className="px-1.5 py-1 text-[11px] text-[var(--peta-mute)]">
-                            Belum ada gudang terdata.
+                            {selectedView?.mirror
+                              ? `Wilayah tujuan tidak punya gudang. Pasokan dari ${selectedView.mirror.nama}.`
+                              : "Belum ada gudang terdata."}
                           </li>
                         )}
                       </ul>

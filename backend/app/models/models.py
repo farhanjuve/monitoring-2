@@ -141,7 +141,11 @@ class SAPStock(Base):
 
 class SAPOutstandingDO(Base):
     __tablename__ = "sap_outstanding_do"
-    __table_args__ = (Index('ix_sap_do_tanggal_plant_jenis', 'tanggal', 'kode_plant', 'jenis_pupuk'),)
+    __table_args__ = (
+        Index('ix_sap_do_tanggal_plant_jenis', 'tanggal', 'kode_plant', 'jenis_pupuk'),
+        Index('ix_sap_do_tanggal_kab_tujuan', 'tanggal', 'kode_kab_tujuan'),
+        Index('ix_sap_do_kab_tujuan', 'kode_kab_tujuan'),
+    )
     
     id = Column(Integer, primary_key=True, index=True)
     tanggal = Column(Date, index=True, nullable=False)
@@ -153,6 +157,16 @@ class SAPOutstandingDO(Base):
     nomor_so = Column(String(30), nullable=True)
     outstanding_qty = Column(Float, default=0.0)
     status_so = Column(String(50), nullable=True)
+
+    # Tujuan SO dari kolom "Kecamatan SO" (kode 6 digit; 4 digit pertama
+    # adalah kabupaten/kota) dan supply point dari "Kode Gudang"/"Gudang SO".
+    # Null pada data lama yang belum dibackfill.
+    kode_kab_tujuan = Column(Integer, nullable=True)
+    kecamatan_tujuan = Column(String(10), nullable=True)
+    kode_supply_point = Column(String(20), nullable=True)
+    nama_supply_point = Column(String(200), nullable=True)
+    tanggal_so = Column(Date, nullable=True)
+    qty_so = Column(Float, nullable=True)
 
 class SAPUpload(Base):
     __tablename__ = "sap_uploads"

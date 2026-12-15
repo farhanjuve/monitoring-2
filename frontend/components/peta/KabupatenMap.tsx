@@ -103,6 +103,19 @@ export function KabupatenMap({
         `<span class="peta-tip-row"><span>Sisa ruang admin</span><b>${formatTonOrNA(node.sisa_ruang)} ton</b></span>`,
         `<span class="peta-tip-row"><span>Keterisian admin</span><b>${formatPercentOrNA(node.keterisian_admin)}</b></span>`,
       ];
+      if (view.mirror) {
+        rows.splice(
+          2,
+          0,
+          `<span class="peta-tip-row peta-tip-mirror"><span>Mirror dari</span><b>${escapeHtml(view.mirror.nama)}</b></span>`,
+        );
+        rows.push(
+          `<span class="peta-tip-row"><span>Outstanding tujuan</span><b>${formatTonOrNA(view.mirror.outstanding)} ton</b></span>`,
+        );
+        rows.push(
+          `<span class="peta-tip-row"><span>Pangsa supplier</span><b>${formatPercentOrNA(view.mirror.share)}</b></span>`,
+        );
+      }
       if ((node.anper?.length ?? 0) > 0) {
         rows.push(
           `<span class="peta-tip-row"><span>Anper</span><b>${escapeHtml(node.anper!.join(", "))}</b></span>`,
@@ -148,8 +161,9 @@ export function KabupatenMap({
                     const view = views.get(key);
                     const status = view?.status ?? "none";
                     const isSelected = key === selectedKey;
+                    const mirrored = Boolean(view?.mirror);
                     const label = view
-                      ? `${displayKabupaten(view.node.kota ?? view.node.nama)}, ${titleCaseName(view.node.provinsi)} — ${view.statusLabel}, ${view.metricLabel} ${view.metricText}`
+                      ? `${displayKabupaten(view.node.kota ?? view.node.nama)}, ${titleCaseName(view.node.provinsi)} — ${view.statusLabel}, ${view.metricLabel} ${view.metricText}${view.mirror ? `, mirror dari ${view.mirror.nama}` : ""}`
                       : `${feature.properties.WADMKK ?? "Kabupaten"} — belum ada data`;
 
                     return (
@@ -168,17 +182,20 @@ export function KabupatenMap({
                             stroke: isSelected
                               ? "var(--peta-accent)"
                               : "var(--peta-stroke)",
-                            strokeWidth: isSelected ? 1.6 : 0.35,
+                            strokeWidth: isSelected ? 1.6 : mirrored ? 0.9 : 0.35,
+                            strokeDasharray: mirrored ? "1.4 1.1" : undefined,
                           },
                           hover: {
                             fill: STATUS_FILL[status],
                             outline: "none",
                             stroke: "var(--peta-accent)",
-                            strokeWidth: isSelected ? 1.6 : 1,
+                            strokeWidth: isSelected ? 1.6 : mirrored ? 1.2 : 1,
+                            strokeDasharray: mirrored ? "1.4 1.1" : undefined,
                           },
                           pressed: {
                             fill: STATUS_FILL[status],
                             outline: "none",
+                            strokeDasharray: mirrored ? "1.4 1.1" : undefined,
                           },
                         }}
                         data-tooltip-id="peta-kab-tooltip"

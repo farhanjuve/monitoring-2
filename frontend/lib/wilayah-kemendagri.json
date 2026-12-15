@@ -1,0 +1,2572 @@
+[
+  {
+    "kode": 1101,
+    "nama": "Kabupaten Aceh Selatan",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1102,
+    "nama": "Kabupaten Aceh Tenggara",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1103,
+    "nama": "Kabupaten Aceh Timur",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1104,
+    "nama": "Kabupaten Aceh Tengah",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1105,
+    "nama": "Kabupaten Aceh Barat",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1106,
+    "nama": "Kabupaten Aceh Besar",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1107,
+    "nama": "Kabupaten Pidie",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1108,
+    "nama": "Kabupaten Aceh Utara",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1109,
+    "nama": "Kabupaten Simeulue",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1110,
+    "nama": "Kabupaten Aceh Singkil",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1111,
+    "nama": "Kabupaten Bireuen",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1112,
+    "nama": "Kabupaten Aceh Barat Daya",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1113,
+    "nama": "Kabupaten Gayo Lues",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1114,
+    "nama": "Kabupaten Aceh Jaya",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1115,
+    "nama": "Kabupaten Nagan Raya",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1116,
+    "nama": "Kabupaten Aceh Tamiang",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1117,
+    "nama": "Kabupaten Bener Meriah",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1118,
+    "nama": "Kabupaten Pidie Jaya",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1171,
+    "nama": "Kota Banda Aceh",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1172,
+    "nama": "Kota Sabang",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1173,
+    "nama": "Kota Lhokseumawe",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1174,
+    "nama": "Kota Langsa",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1175,
+    "nama": "Kota Subulussalam",
+    "provinsi": "Aceh"
+  },
+  {
+    "kode": 1201,
+    "nama": "Kabupaten Tapanuli Tengah",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1202,
+    "nama": "Kabupaten Tapanuli Utara",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1203,
+    "nama": "Kabupaten Tapanuli Selatan",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1204,
+    "nama": "Kabupaten Nias",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1205,
+    "nama": "Kabupaten Langkat",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1206,
+    "nama": "Kabupaten Karo",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1207,
+    "nama": "Kabupaten Deli Serdang",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1208,
+    "nama": "Kabupaten Simalungun",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1209,
+    "nama": "Kabupaten Asahan",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1210,
+    "nama": "Kabupaten Labuhanbatu",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1211,
+    "nama": "Kabupaten Dairi",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1212,
+    "nama": "Kabupaten Toba",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1213,
+    "nama": "Kabupaten Mandailing Natal",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1214,
+    "nama": "Kabupaten Nias Selatan",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1215,
+    "nama": "Kabupaten Pakpak Bharat",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1216,
+    "nama": "Kabupaten Humbang Hasundutan",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1217,
+    "nama": "Kabupaten Samosir",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1218,
+    "nama": "Kabupaten Serdang Bedagai",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1219,
+    "nama": "Kabupaten Batu Bara",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1220,
+    "nama": "Kabupaten Padang Lawas Utara",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1221,
+    "nama": "Kabupaten Padang Lawas",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1222,
+    "nama": "Kabupaten Labuhanbatu Selatan",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1223,
+    "nama": "Kabupaten Labuhanbatu Utara",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1224,
+    "nama": "Kabupaten Nias Utara",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1225,
+    "nama": "Kabupaten Nias Barat",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1271,
+    "nama": "Kota Medan",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1272,
+    "nama": "Kota Pematangsiantar",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1273,
+    "nama": "Kota Sibolga",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1274,
+    "nama": "Kota Tanjungbalai",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1275,
+    "nama": "Kota Binjai",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1276,
+    "nama": "Kota Tebing Tinggi",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1277,
+    "nama": "Kota Padangsidimpuan",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1278,
+    "nama": "Kota Gunungsitoli",
+    "provinsi": "Sumatera Utara"
+  },
+  {
+    "kode": 1301,
+    "nama": "Kabupaten Pesisir Selatan",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1302,
+    "nama": "Kabupaten Solok",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1303,
+    "nama": "Kabupaten Sijunjung",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1304,
+    "nama": "Kabupaten Tanah Datar",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1305,
+    "nama": "Kabupaten Padang Pariaman",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1306,
+    "nama": "Kabupaten Agam",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1307,
+    "nama": "Kabupaten Lima Puluh Kota",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1308,
+    "nama": "Kabupaten Pasaman",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1309,
+    "nama": "Kabupaten Kepulauan Mentawai",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1310,
+    "nama": "Kabupaten Dharmasraya",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1311,
+    "nama": "Kabupaten Solok Selatan",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1312,
+    "nama": "Kabupaten Pasaman Barat",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1371,
+    "nama": "Kota Padang",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1372,
+    "nama": "Kota Solok",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1373,
+    "nama": "Kota Sawahlunto",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1374,
+    "nama": "Kota Padang Panjang",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1375,
+    "nama": "Kota Bukittinggi",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1376,
+    "nama": "Kota Payakumbuh",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1377,
+    "nama": "Kota Pariaman",
+    "provinsi": "Sumatera Barat"
+  },
+  {
+    "kode": 1401,
+    "nama": "Kabupaten Kampar",
+    "provinsi": "Riau"
+  },
+  {
+    "kode": 1402,
+    "nama": "Kabupaten Indragiri Hulu",
+    "provinsi": "Riau"
+  },
+  {
+    "kode": 1403,
+    "nama": "Kabupaten Bengkalis",
+    "provinsi": "Riau"
+  },
+  {
+    "kode": 1404,
+    "nama": "Kabupaten Indragiri Hilir",
+    "provinsi": "Riau"
+  },
+  {
+    "kode": 1405,
+    "nama": "Kabupaten Pelalawan",
+    "provinsi": "Riau"
+  },
+  {
+    "kode": 1406,
+    "nama": "Kabupaten Rokan Hulu",
+    "provinsi": "Riau"
+  },
+  {
+    "kode": 1407,
+    "nama": "Kabupaten Rokan Hilir",
+    "provinsi": "Riau"
+  },
+  {
+    "kode": 1408,
+    "nama": "Kabupaten Siak",
+    "provinsi": "Riau"
+  },
+  {
+    "kode": 1409,
+    "nama": "Kabupaten Kuantan Singingi",
+    "provinsi": "Riau"
+  },
+  {
+    "kode": 1410,
+    "nama": "Kabupaten Kepulauan Meranti",
+    "provinsi": "Riau"
+  },
+  {
+    "kode": 1471,
+    "nama": "Kota Pekanbaru",
+    "provinsi": "Riau"
+  },
+  {
+    "kode": 1472,
+    "nama": "Kota Dumai",
+    "provinsi": "Riau"
+  },
+  {
+    "kode": 1501,
+    "nama": "Kabupaten Kerinci",
+    "provinsi": "Jambi"
+  },
+  {
+    "kode": 1502,
+    "nama": "Kabupaten Merangin",
+    "provinsi": "Jambi"
+  },
+  {
+    "kode": 1503,
+    "nama": "Kabupaten Sarolangun",
+    "provinsi": "Jambi"
+  },
+  {
+    "kode": 1504,
+    "nama": "Kabupaten Batanghari",
+    "provinsi": "Jambi"
+  },
+  {
+    "kode": 1505,
+    "nama": "Kabupaten Muaro Jambi",
+    "provinsi": "Jambi"
+  },
+  {
+    "kode": 1506,
+    "nama": "Kabupaten Tanjung Jabung Barat",
+    "provinsi": "Jambi"
+  },
+  {
+    "kode": 1507,
+    "nama": "Kabupaten Tanjung Jabung Timur",
+    "provinsi": "Jambi"
+  },
+  {
+    "kode": 1508,
+    "nama": "Kabupaten Bungo",
+    "provinsi": "Jambi"
+  },
+  {
+    "kode": 1509,
+    "nama": "Kabupaten Tebo",
+    "provinsi": "Jambi"
+  },
+  {
+    "kode": 1571,
+    "nama": "Kota Jambi",
+    "provinsi": "Jambi"
+  },
+  {
+    "kode": 1572,
+    "nama": "Kota Sungai Penuh",
+    "provinsi": "Jambi"
+  },
+  {
+    "kode": 1601,
+    "nama": "Kabupaten Ogan Komering Ulu",
+    "provinsi": "Sumatera Selatan"
+  },
+  {
+    "kode": 1602,
+    "nama": "Kabupaten Ogan Komering Ilir",
+    "provinsi": "Sumatera Selatan"
+  },
+  {
+    "kode": 1603,
+    "nama": "Kabupaten Muara Enim",
+    "provinsi": "Sumatera Selatan"
+  },
+  {
+    "kode": 1604,
+    "nama": "Kabupaten Lahat",
+    "provinsi": "Sumatera Selatan"
+  },
+  {
+    "kode": 1605,
+    "nama": "Kabupaten Musi Rawas",
+    "provinsi": "Sumatera Selatan"
+  },
+  {
+    "kode": 1606,
+    "nama": "Kabupaten Musi Banyuasin",
+    "provinsi": "Sumatera Selatan"
+  },
+  {
+    "kode": 1607,
+    "nama": "Kabupaten Banyuasin",
+    "provinsi": "Sumatera Selatan"
+  },
+  {
+    "kode": 1608,
+    "nama": "Kabupaten Ogan Komering Ulu Timur",
+    "provinsi": "Sumatera Selatan"
+  },
+  {
+    "kode": 1609,
+    "nama": "Kabupaten Ogan Komering Ulu Selatan",
+    "provinsi": "Sumatera Selatan"
+  },
+  {
+    "kode": 1610,
+    "nama": "Kabupaten Ogan Ilir",
+    "provinsi": "Sumatera Selatan"
+  },
+  {
+    "kode": 1611,
+    "nama": "Kabupaten Empat Lawang",
+    "provinsi": "Sumatera Selatan"
+  },
+  {
+    "kode": 1612,
+    "nama": "Kabupaten Penukal Abab Lematang Ilir",
+    "provinsi": "Sumatera Selatan"
+  },
+  {
+    "kode": 1613,
+    "nama": "Kabupaten Musi Rawas Utara",
+    "provinsi": "Sumatera Selatan"
+  },
+  {
+    "kode": 1671,
+    "nama": "Kota Palembang",
+    "provinsi": "Sumatera Selatan"
+  },
+  {
+    "kode": 1672,
+    "nama": "Kota Pagar Alam",
+    "provinsi": "Sumatera Selatan"
+  },
+  {
+    "kode": 1673,
+    "nama": "Kota Lubuk Linggau",
+    "provinsi": "Sumatera Selatan"
+  },
+  {
+    "kode": 1674,
+    "nama": "Kota Prabumulih",
+    "provinsi": "Sumatera Selatan"
+  },
+  {
+    "kode": 1701,
+    "nama": "Kabupaten Bengkulu Selatan",
+    "provinsi": "Bengkulu"
+  },
+  {
+    "kode": 1702,
+    "nama": "Kabupaten Rejang Lebong",
+    "provinsi": "Bengkulu"
+  },
+  {
+    "kode": 1703,
+    "nama": "Kabupaten Bengkulu Utara",
+    "provinsi": "Bengkulu"
+  },
+  {
+    "kode": 1704,
+    "nama": "Kabupaten Kaur",
+    "provinsi": "Bengkulu"
+  },
+  {
+    "kode": 1705,
+    "nama": "Kabupaten Seluma",
+    "provinsi": "Bengkulu"
+  },
+  {
+    "kode": 1706,
+    "nama": "Kabupaten Mukomuko",
+    "provinsi": "Bengkulu"
+  },
+  {
+    "kode": 1707,
+    "nama": "Kabupaten Lebong",
+    "provinsi": "Bengkulu"
+  },
+  {
+    "kode": 1708,
+    "nama": "Kabupaten Kepahiang",
+    "provinsi": "Bengkulu"
+  },
+  {
+    "kode": 1709,
+    "nama": "Kabupaten Bengkulu Tengah",
+    "provinsi": "Bengkulu"
+  },
+  {
+    "kode": 1771,
+    "nama": "Kota Bengkulu",
+    "provinsi": "Bengkulu"
+  },
+  {
+    "kode": 1801,
+    "nama": "Kabupaten Lampung Selatan",
+    "provinsi": "Lampung"
+  },
+  {
+    "kode": 1802,
+    "nama": "Kabupaten Lampung Tengah",
+    "provinsi": "Lampung"
+  },
+  {
+    "kode": 1803,
+    "nama": "Kabupaten Lampung Utara",
+    "provinsi": "Lampung"
+  },
+  {
+    "kode": 1804,
+    "nama": "Kabupaten Lampung Barat",
+    "provinsi": "Lampung"
+  },
+  {
+    "kode": 1805,
+    "nama": "Kabupaten Tulang Bawang",
+    "provinsi": "Lampung"
+  },
+  {
+    "kode": 1806,
+    "nama": "Kabupaten Tanggamus",
+    "provinsi": "Lampung"
+  },
+  {
+    "kode": 1807,
+    "nama": "Kabupaten Lampung Timur",
+    "provinsi": "Lampung"
+  },
+  {
+    "kode": 1808,
+    "nama": "Kabupaten Way Kanan",
+    "provinsi": "Lampung"
+  },
+  {
+    "kode": 1809,
+    "nama": "Kabupaten Pesawaran",
+    "provinsi": "Lampung"
+  },
+  {
+    "kode": 1810,
+    "nama": "Kabupaten Pringsewu",
+    "provinsi": "Lampung"
+  },
+  {
+    "kode": 1811,
+    "nama": "Kabupaten Mesuji",
+    "provinsi": "Lampung"
+  },
+  {
+    "kode": 1812,
+    "nama": "Kabupaten Tulang Bawang Barat",
+    "provinsi": "Lampung"
+  },
+  {
+    "kode": 1813,
+    "nama": "Kabupaten Pesisir Barat",
+    "provinsi": "Lampung"
+  },
+  {
+    "kode": 1871,
+    "nama": "Kota Bandar Lampung",
+    "provinsi": "Lampung"
+  },
+  {
+    "kode": 1872,
+    "nama": "Kota Metro",
+    "provinsi": "Lampung"
+  },
+  {
+    "kode": 1901,
+    "nama": "Kabupaten Bangka",
+    "provinsi": "Kepulauan Bangka Belitung"
+  },
+  {
+    "kode": 1902,
+    "nama": "Kabupaten Belitung",
+    "provinsi": "Kepulauan Bangka Belitung"
+  },
+  {
+    "kode": 1903,
+    "nama": "Kabupaten Bangka Selatan",
+    "provinsi": "Kepulauan Bangka Belitung"
+  },
+  {
+    "kode": 1904,
+    "nama": "Kabupaten Bangka Tengah",
+    "provinsi": "Kepulauan Bangka Belitung"
+  },
+  {
+    "kode": 1905,
+    "nama": "Kabupaten Bangka Barat",
+    "provinsi": "Kepulauan Bangka Belitung"
+  },
+  {
+    "kode": 1906,
+    "nama": "Kabupaten Belitung Timur",
+    "provinsi": "Kepulauan Bangka Belitung"
+  },
+  {
+    "kode": 1971,
+    "nama": "Kota Pangkal Pinang",
+    "provinsi": "Kepulauan Bangka Belitung"
+  },
+  {
+    "kode": 2101,
+    "nama": "Kabupaten Bintan",
+    "provinsi": "Kepulauan Riau"
+  },
+  {
+    "kode": 2102,
+    "nama": "Kabupaten Karimun",
+    "provinsi": "Kepulauan Riau"
+  },
+  {
+    "kode": 2103,
+    "nama": "Kabupaten Natuna",
+    "provinsi": "Kepulauan Riau"
+  },
+  {
+    "kode": 2104,
+    "nama": "Kabupaten Lingga",
+    "provinsi": "Kepulauan Riau"
+  },
+  {
+    "kode": 2105,
+    "nama": "Kabupaten Kepulauan Anambas",
+    "provinsi": "Kepulauan Riau"
+  },
+  {
+    "kode": 2171,
+    "nama": "Kota Batam",
+    "provinsi": "Kepulauan Riau"
+  },
+  {
+    "kode": 2172,
+    "nama": "Kota Tanjung Pinang",
+    "provinsi": "Kepulauan Riau"
+  },
+  {
+    "kode": 3101,
+    "nama": "Kabupaten Administrasi Kepulauan Seribu",
+    "provinsi": "DKI Jakarta"
+  },
+  {
+    "kode": 3171,
+    "nama": "Kota Administrasi Jakarta Pusat",
+    "provinsi": "DKI Jakarta"
+  },
+  {
+    "kode": 3172,
+    "nama": "Kota Administrasi Jakarta Utara ",
+    "provinsi": "DKI Jakarta"
+  },
+  {
+    "kode": 3173,
+    "nama": "Kota Administrasi Jakarta Barat",
+    "provinsi": "DKI Jakarta"
+  },
+  {
+    "kode": 3174,
+    "nama": "Kota Administrasi Jakarta Selatan",
+    "provinsi": "DKI Jakarta"
+  },
+  {
+    "kode": 3175,
+    "nama": "Kota Administrasi Jakarta Timur",
+    "provinsi": "DKI Jakarta"
+  },
+  {
+    "kode": 3201,
+    "nama": "Kabupaten Bogor",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3202,
+    "nama": "Kabupaten Sukabumi",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3203,
+    "nama": "Kabupaten Cianjur",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3204,
+    "nama": "Kabupaten Bandung",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3205,
+    "nama": "Kabupaten Garut",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3206,
+    "nama": "Kabupaten Tasikmalaya",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3207,
+    "nama": "Kabupaten Ciamis",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3208,
+    "nama": "Kabupaten Kuningan",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3209,
+    "nama": "Kabupaten Cirebon",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3210,
+    "nama": "Kabupaten Majalengka",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3211,
+    "nama": "Kabupaten Sumedang",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3212,
+    "nama": "Kabupaten Indramayu",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3213,
+    "nama": "Kabupaten Subang",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3214,
+    "nama": "Kabupaten Purwakarta",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3215,
+    "nama": "Kabupaten Karawang",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3216,
+    "nama": "Kabupaten Bekasi",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3217,
+    "nama": "Kabupaten Bandung Barat",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3218,
+    "nama": "Kabupaten Pangandaran",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3271,
+    "nama": "Kota Bogor",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3272,
+    "nama": "Kota Sukabumi",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3273,
+    "nama": "Kota Bandung",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3274,
+    "nama": "Kota Cirebon",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3275,
+    "nama": "Kota Bekasi",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3276,
+    "nama": "Kota Depok",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3277,
+    "nama": "Kota Cimahi",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3278,
+    "nama": "Kota Tasikmalaya",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3279,
+    "nama": "Kota Banjar",
+    "provinsi": "Jawa Barat"
+  },
+  {
+    "kode": 3301,
+    "nama": "Kabupaten Cilacap",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3302,
+    "nama": "Kabupaten Banyumas",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3303,
+    "nama": "Kabupaten Purbalingga",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3304,
+    "nama": "Kabupaten Banjarnegara",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3305,
+    "nama": "Kabupaten Kebumen",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3306,
+    "nama": "Kabupaten Purworejo",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3307,
+    "nama": "Kabupaten Wonosobo",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3308,
+    "nama": "Kabupaten Magelang",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3309,
+    "nama": "Kabupaten Boyolali",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3310,
+    "nama": "Kabupaten Klaten",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3311,
+    "nama": "Kabupaten Sukoharjo",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3312,
+    "nama": "Kabupaten Wonogiri",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3313,
+    "nama": "Kabupaten Karanganyar",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3314,
+    "nama": "Kabupaten Sragen",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3315,
+    "nama": "Kabupaten Grobogan",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3316,
+    "nama": "Kabupaten Blora",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3317,
+    "nama": "Kabupaten Rembang",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3318,
+    "nama": "Kabupaten Pati",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3319,
+    "nama": "Kabupaten Kudus",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3320,
+    "nama": "Kabupaten Jepara",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3321,
+    "nama": "Kabupaten Demak",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3322,
+    "nama": "Kabupaten Semarang",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3323,
+    "nama": "Kabupaten Temanggung",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3324,
+    "nama": "Kabupaten Kendal",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3325,
+    "nama": "Kabupaten Batang",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3326,
+    "nama": "Kabupaten Pekalongan",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3327,
+    "nama": "Kabupaten Pemalang",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3328,
+    "nama": "Kabupaten Tegal",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3329,
+    "nama": "Kabupaten Brebes",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3371,
+    "nama": "Kota Magelang",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3372,
+    "nama": "Kota Surakarta",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3373,
+    "nama": "Kota Salatiga",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3374,
+    "nama": "Kota Semarang",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3375,
+    "nama": "Kota Pekalongan",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3376,
+    "nama": "Kota Tegal",
+    "provinsi": "Jawa Tengah"
+  },
+  {
+    "kode": 3401,
+    "nama": "Kabupaten Kulon Progo",
+    "provinsi": "Daerah Istimewa Yogyakarta"
+  },
+  {
+    "kode": 3402,
+    "nama": "Kabupaten Bantul",
+    "provinsi": "Daerah Istimewa Yogyakarta"
+  },
+  {
+    "kode": 3403,
+    "nama": "Kabupaten Gunungkidul",
+    "provinsi": "Daerah Istimewa Yogyakarta"
+  },
+  {
+    "kode": 3404,
+    "nama": "Kabupaten Sleman",
+    "provinsi": "Daerah Istimewa Yogyakarta"
+  },
+  {
+    "kode": 3471,
+    "nama": "Kota Yogyakarta",
+    "provinsi": "Daerah Istimewa Yogyakarta"
+  },
+  {
+    "kode": 3501,
+    "nama": "Kabupaten Pacitan",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3502,
+    "nama": "Kabupaten Ponorogo",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3503,
+    "nama": "Kabupaten Trenggalek",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3504,
+    "nama": "Kabupaten Tulungagung",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3505,
+    "nama": "Kabupaten Blitar",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3506,
+    "nama": "Kabupaten Kediri",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3507,
+    "nama": "Kabupaten Malang",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3508,
+    "nama": "Kabupaten Lumajang",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3509,
+    "nama": "Kabupaten Jember",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3510,
+    "nama": "Kabupaten Banyuwangi",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3511,
+    "nama": "Kabupaten Bondowoso",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3512,
+    "nama": "Kabupaten Situbondo",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3513,
+    "nama": "Kabupaten Probolinggo",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3514,
+    "nama": "Kabupaten Pasuruan",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3515,
+    "nama": "Kabupaten Sidoarjo",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3516,
+    "nama": "Kabupaten Mojokerto",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3517,
+    "nama": "Kabupaten Jombang",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3518,
+    "nama": "Kabupaten Nganjuk",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3519,
+    "nama": "Kabupaten Madiun",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3520,
+    "nama": "Kabupaten Magetan",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3521,
+    "nama": "Kabupaten Ngawi",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3522,
+    "nama": "Kabupaten Bojonegoro",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3523,
+    "nama": "Kabupaten Tuban",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3524,
+    "nama": "Kabupaten Lamongan",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3525,
+    "nama": "Kabupaten Gresik",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3526,
+    "nama": "Kabupaten Bangkalan",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3527,
+    "nama": "Kabupaten Sampang",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3528,
+    "nama": "Kabupaten Pamekasan",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3529,
+    "nama": "Kabupaten Sumenep",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3571,
+    "nama": "Kota Kediri",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3572,
+    "nama": "Kota Blitar",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3573,
+    "nama": "Kota Malang",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3574,
+    "nama": "Kota Probolinggo",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3575,
+    "nama": "Kota Pasuruan",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3576,
+    "nama": "Kota Mojokerto",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3577,
+    "nama": "Kota Madiun",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3578,
+    "nama": "Kota Surabaya",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3579,
+    "nama": "Kota Batu",
+    "provinsi": "Jawa Timur"
+  },
+  {
+    "kode": 3601,
+    "nama": "Kabupaten Pandeglang",
+    "provinsi": "Banten"
+  },
+  {
+    "kode": 3602,
+    "nama": "Kabupaten Lebak",
+    "provinsi": "Banten"
+  },
+  {
+    "kode": 3603,
+    "nama": "Kabupaten Tangerang",
+    "provinsi": "Banten"
+  },
+  {
+    "kode": 3604,
+    "nama": "Kabupaten Serang",
+    "provinsi": "Banten"
+  },
+  {
+    "kode": 3671,
+    "nama": "Kota Tangerang",
+    "provinsi": "Banten"
+  },
+  {
+    "kode": 3672,
+    "nama": "Kota Cilegon",
+    "provinsi": "Banten"
+  },
+  {
+    "kode": 3673,
+    "nama": "Kota Serang",
+    "provinsi": "Banten"
+  },
+  {
+    "kode": 3674,
+    "nama": "Kota Tangerang Selatan",
+    "provinsi": "Banten"
+  },
+  {
+    "kode": 5101,
+    "nama": "Kabupaten Jembrana",
+    "provinsi": "Bali"
+  },
+  {
+    "kode": 5102,
+    "nama": "Kabupaten Tabanan",
+    "provinsi": "Bali"
+  },
+  {
+    "kode": 5103,
+    "nama": "Kabupaten Badung",
+    "provinsi": "Bali"
+  },
+  {
+    "kode": 5104,
+    "nama": "Kabupaten Gianyar",
+    "provinsi": "Bali"
+  },
+  {
+    "kode": 5105,
+    "nama": "Kabupaten Klungkung",
+    "provinsi": "Bali"
+  },
+  {
+    "kode": 5106,
+    "nama": "Kabupaten Bangli",
+    "provinsi": "Bali"
+  },
+  {
+    "kode": 5107,
+    "nama": "Kabupaten Karangasem",
+    "provinsi": "Bali"
+  },
+  {
+    "kode": 5108,
+    "nama": "Kabupaten Buleleng",
+    "provinsi": "Bali"
+  },
+  {
+    "kode": 5171,
+    "nama": "Kota Denpasar",
+    "provinsi": "Bali"
+  },
+  {
+    "kode": 5201,
+    "nama": "Kabupaten Lombok Barat",
+    "provinsi": "Nusa Tenggara Barat"
+  },
+  {
+    "kode": 5202,
+    "nama": "Kabupaten Lombok Tengah",
+    "provinsi": "Nusa Tenggara Barat"
+  },
+  {
+    "kode": 5203,
+    "nama": "Kabupaten Lombok Timur",
+    "provinsi": "Nusa Tenggara Barat"
+  },
+  {
+    "kode": 5204,
+    "nama": "Kabupaten Sumbawa",
+    "provinsi": "Nusa Tenggara Barat"
+  },
+  {
+    "kode": 5205,
+    "nama": "Kabupaten Dompu",
+    "provinsi": "Nusa Tenggara Barat"
+  },
+  {
+    "kode": 5206,
+    "nama": "Kabupaten Bima",
+    "provinsi": "Nusa Tenggara Barat"
+  },
+  {
+    "kode": 5207,
+    "nama": "Kabupaten Sumbawa Barat",
+    "provinsi": "Nusa Tenggara Barat"
+  },
+  {
+    "kode": 5208,
+    "nama": "Kabupaten Lombok Utara",
+    "provinsi": "Nusa Tenggara Barat"
+  },
+  {
+    "kode": 5271,
+    "nama": "Kota Mataram",
+    "provinsi": "Nusa Tenggara Barat"
+  },
+  {
+    "kode": 5272,
+    "nama": "Kota Bima",
+    "provinsi": "Nusa Tenggara Barat"
+  },
+  {
+    "kode": 5301,
+    "nama": "Kabupaten Kupang",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5302,
+    "nama": "Kabupaten Timor Tengah Selatan",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5303,
+    "nama": "Kabupaten Timor Tengah Utara",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5304,
+    "nama": "Kabupaten Belu",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5305,
+    "nama": "Kabupaten Alor",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5306,
+    "nama": "Kabupaten Flores Timur",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5307,
+    "nama": "Kabupaten Sikka",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5308,
+    "nama": "Kabupaten Ende",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5309,
+    "nama": "Kabupaten Ngada",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5310,
+    "nama": "Kabupaten Manggarai",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5311,
+    "nama": "Kabupaten Sumba Timur",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5312,
+    "nama": "Kabupaten Sumba Barat",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5313,
+    "nama": "Kabupaten Lembata",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5314,
+    "nama": "Kabupaten Rote Ndao",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5315,
+    "nama": "Kabupaten Manggarai Barat",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5316,
+    "nama": "Kabupaten Nagekeo",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5317,
+    "nama": "Kabupaten Sumba Tengah",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5318,
+    "nama": "Kabupaten Sumba Barat Daya",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5319,
+    "nama": "Kabupaten Manggarai Timur",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5320,
+    "nama": "Kabupaten Sabu Raijua",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5321,
+    "nama": "Kabupaten Malaka",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 5371,
+    "nama": "Kota Kupang",
+    "provinsi": "Nusa Tenggara Timur"
+  },
+  {
+    "kode": 6101,
+    "nama": "Kabupaten Sambas",
+    "provinsi": "Kalimantan Barat"
+  },
+  {
+    "kode": 6102,
+    "nama": "Kabupaten Mempawah",
+    "provinsi": "Kalimantan Barat"
+  },
+  {
+    "kode": 6103,
+    "nama": "Kabupaten Sanggau",
+    "provinsi": "Kalimantan Barat"
+  },
+  {
+    "kode": 6104,
+    "nama": "Kabupaten Ketapang",
+    "provinsi": "Kalimantan Barat"
+  },
+  {
+    "kode": 6105,
+    "nama": "Kabupaten Sintang",
+    "provinsi": "Kalimantan Barat"
+  },
+  {
+    "kode": 6106,
+    "nama": "Kabupaten Kapuas Hulu",
+    "provinsi": "Kalimantan Barat"
+  },
+  {
+    "kode": 6107,
+    "nama": "Kabupaten Bengkayang",
+    "provinsi": "Kalimantan Barat"
+  },
+  {
+    "kode": 6108,
+    "nama": "Kabupaten Landak",
+    "provinsi": "Kalimantan Barat"
+  },
+  {
+    "kode": 6109,
+    "nama": "Kabupaten Sekadau",
+    "provinsi": "Kalimantan Barat"
+  },
+  {
+    "kode": 6110,
+    "nama": "Kabupaten Melawi",
+    "provinsi": "Kalimantan Barat"
+  },
+  {
+    "kode": 6111,
+    "nama": "Kabupaten Kayong Utara",
+    "provinsi": "Kalimantan Barat"
+  },
+  {
+    "kode": 6112,
+    "nama": "Kabupaten Kubu Raya",
+    "provinsi": "Kalimantan Barat"
+  },
+  {
+    "kode": 6171,
+    "nama": "Kota Pontianak",
+    "provinsi": "Kalimantan Barat"
+  },
+  {
+    "kode": 6172,
+    "nama": "Kota Singkawang",
+    "provinsi": "Kalimantan Barat"
+  },
+  {
+    "kode": 6201,
+    "nama": "Kabupaten Kotawaringin Barat",
+    "provinsi": "Kalimantan Tengah"
+  },
+  {
+    "kode": 6202,
+    "nama": "Kabupaten Kotawaringin Timur",
+    "provinsi": "Kalimantan Tengah"
+  },
+  {
+    "kode": 6203,
+    "nama": "Kabupaten Kapuas",
+    "provinsi": "Kalimantan Tengah"
+  },
+  {
+    "kode": 6204,
+    "nama": "Kabupaten Barito Selatan",
+    "provinsi": "Kalimantan Tengah"
+  },
+  {
+    "kode": 6205,
+    "nama": "Kabupaten Barito Utara",
+    "provinsi": "Kalimantan Tengah"
+  },
+  {
+    "kode": 6206,
+    "nama": "Kabupaten Katingan",
+    "provinsi": "Kalimantan Tengah"
+  },
+  {
+    "kode": 6207,
+    "nama": "Kabupaten Seruyan",
+    "provinsi": "Kalimantan Tengah"
+  },
+  {
+    "kode": 6208,
+    "nama": "Kabupaten Sukamara",
+    "provinsi": "Kalimantan Tengah"
+  },
+  {
+    "kode": 6209,
+    "nama": "Kabupaten Lamandau",
+    "provinsi": "Kalimantan Tengah"
+  },
+  {
+    "kode": 6210,
+    "nama": "Kabupaten Gunung Mas",
+    "provinsi": "Kalimantan Tengah"
+  },
+  {
+    "kode": 6211,
+    "nama": "Kabupaten Pulang Pisau",
+    "provinsi": "Kalimantan Tengah"
+  },
+  {
+    "kode": 6212,
+    "nama": "Kabupaten Murung Raya",
+    "provinsi": "Kalimantan Tengah"
+  },
+  {
+    "kode": 6213,
+    "nama": "Kabupaten Barito Timur",
+    "provinsi": "Kalimantan Tengah"
+  },
+  {
+    "kode": 6271,
+    "nama": "Kota Palangkaraya",
+    "provinsi": "Kalimantan Tengah"
+  },
+  {
+    "kode": 6301,
+    "nama": "Kabupaten Tanah Laut",
+    "provinsi": "Kalimantan Selatan"
+  },
+  {
+    "kode": 6302,
+    "nama": "Kabupaten Kotabaru",
+    "provinsi": "Kalimantan Selatan"
+  },
+  {
+    "kode": 6303,
+    "nama": "Kabupaten Banjar",
+    "provinsi": "Kalimantan Selatan"
+  },
+  {
+    "kode": 6304,
+    "nama": "Kabupaten Barito Kuala",
+    "provinsi": "Kalimantan Selatan"
+  },
+  {
+    "kode": 6305,
+    "nama": "Kabupaten Tapin",
+    "provinsi": "Kalimantan Selatan"
+  },
+  {
+    "kode": 6306,
+    "nama": "Kabupaten Hulu Sungai Selatan",
+    "provinsi": "Kalimantan Selatan"
+  },
+  {
+    "kode": 6307,
+    "nama": "Kabupaten Hulu Sungai Tengah",
+    "provinsi": "Kalimantan Selatan"
+  },
+  {
+    "kode": 6308,
+    "nama": "Kabupaten Hulu Sungai Utara",
+    "provinsi": "Kalimantan Selatan"
+  },
+  {
+    "kode": 6309,
+    "nama": "Kabupaten Tabalong",
+    "provinsi": "Kalimantan Selatan"
+  },
+  {
+    "kode": 6310,
+    "nama": "Kabupaten Tanah Bumbu",
+    "provinsi": "Kalimantan Selatan"
+  },
+  {
+    "kode": 6311,
+    "nama": "Kabupaten Balangan",
+    "provinsi": "Kalimantan Selatan"
+  },
+  {
+    "kode": 6371,
+    "nama": "Kota Banjarmasin",
+    "provinsi": "Kalimantan Selatan"
+  },
+  {
+    "kode": 6372,
+    "nama": "Kota Banjarbaru",
+    "provinsi": "Kalimantan Selatan"
+  },
+  {
+    "kode": 6401,
+    "nama": "Kabupaten Paser",
+    "provinsi": "Kalimantan Timur"
+  },
+  {
+    "kode": 6402,
+    "nama": "Kabupaten Kutai Kartanegara",
+    "provinsi": "Kalimantan Timur"
+  },
+  {
+    "kode": 6403,
+    "nama": "Kabupaten Berau",
+    "provinsi": "Kalimantan Timur"
+  },
+  {
+    "kode": 6407,
+    "nama": "Kabupaten Kutai Barat",
+    "provinsi": "Kalimantan Timur"
+  },
+  {
+    "kode": 6408,
+    "nama": "Kabupaten Kutai Timur",
+    "provinsi": "Kalimantan Timur"
+  },
+  {
+    "kode": 6409,
+    "nama": "Kabupaten Penajam Paser Utara",
+    "provinsi": "Kalimantan Timur"
+  },
+  {
+    "kode": 6411,
+    "nama": "Kabupaten Mahakam Ulu",
+    "provinsi": "Kalimantan Timur"
+  },
+  {
+    "kode": 6471,
+    "nama": "Kota Balikpapan",
+    "provinsi": "Kalimantan Timur"
+  },
+  {
+    "kode": 6472,
+    "nama": "Kota Samarinda",
+    "provinsi": "Kalimantan Timur"
+  },
+  {
+    "kode": 6474,
+    "nama": "Kota Bontang",
+    "provinsi": "Kalimantan Timur"
+  },
+  {
+    "kode": 6501,
+    "nama": "Kabupaten Bulungan",
+    "provinsi": "Kalimantan Utara"
+  },
+  {
+    "kode": 6502,
+    "nama": "Kabupaten Malinau",
+    "provinsi": "Kalimantan Utara"
+  },
+  {
+    "kode": 6503,
+    "nama": "Kabupaten Nunukan",
+    "provinsi": "Kalimantan Utara"
+  },
+  {
+    "kode": 6504,
+    "nama": "Kabupaten Tana Tidung",
+    "provinsi": "Kalimantan Utara"
+  },
+  {
+    "kode": 6571,
+    "nama": "Kota Tarakan",
+    "provinsi": "Kalimantan Utara"
+  },
+  {
+    "kode": 7101,
+    "nama": "Kabupaten Bolaang Mongondow",
+    "provinsi": "Sulawesi Utara"
+  },
+  {
+    "kode": 7102,
+    "nama": "Kabupaten Minahasa",
+    "provinsi": "Sulawesi Utara"
+  },
+  {
+    "kode": 7103,
+    "nama": "Kabupaten Kepulauan Sangihe",
+    "provinsi": "Sulawesi Utara"
+  },
+  {
+    "kode": 7104,
+    "nama": "Kabupaten Kepulauan Talaud",
+    "provinsi": "Sulawesi Utara"
+  },
+  {
+    "kode": 7105,
+    "nama": "Kabupaten Minahasa Selatan",
+    "provinsi": "Sulawesi Utara"
+  },
+  {
+    "kode": 7106,
+    "nama": "Kabupaten Minahasa Utara",
+    "provinsi": "Sulawesi Utara"
+  },
+  {
+    "kode": 7107,
+    "nama": "Kabupaten Minahasa Tenggara",
+    "provinsi": "Sulawesi Utara"
+  },
+  {
+    "kode": 7108,
+    "nama": "Kabupaten Bolaang Mongondow Utara",
+    "provinsi": "Sulawesi Utara"
+  },
+  {
+    "kode": 7109,
+    "nama": "Kabupaten Kep. Siau Tagulandang Biaro",
+    "provinsi": "Sulawesi Utara"
+  },
+  {
+    "kode": 7110,
+    "nama": "Kabupaten Bolaang Mongondow Timur",
+    "provinsi": "Sulawesi Utara"
+  },
+  {
+    "kode": 7111,
+    "nama": "Kabupaten Bolaang Mongondow Selatan",
+    "provinsi": "Sulawesi Utara"
+  },
+  {
+    "kode": 7171,
+    "nama": "Kota Manado",
+    "provinsi": "Sulawesi Utara"
+  },
+  {
+    "kode": 7172,
+    "nama": "Kota Bitung",
+    "provinsi": "Sulawesi Utara"
+  },
+  {
+    "kode": 7173,
+    "nama": "Kota Tomohon",
+    "provinsi": "Sulawesi Utara"
+  },
+  {
+    "kode": 7174,
+    "nama": "Kota Kotamobagu",
+    "provinsi": "Sulawesi Utara"
+  },
+  {
+    "kode": 7201,
+    "nama": "Kabupaten Banggai",
+    "provinsi": "Sulawesi Tengah"
+  },
+  {
+    "kode": 7202,
+    "nama": "Kabupaten Poso",
+    "provinsi": "Sulawesi Tengah"
+  },
+  {
+    "kode": 7203,
+    "nama": "Kabupaten Donggala",
+    "provinsi": "Sulawesi Tengah"
+  },
+  {
+    "kode": 7204,
+    "nama": "Kabupaten Toli-Toli",
+    "provinsi": "Sulawesi Tengah"
+  },
+  {
+    "kode": 7205,
+    "nama": "Kabupaten Buol",
+    "provinsi": "Sulawesi Tengah"
+  },
+  {
+    "kode": 7206,
+    "nama": "Kabupaten Morowali",
+    "provinsi": "Sulawesi Tengah"
+  },
+  {
+    "kode": 7207,
+    "nama": "Kabupaten Banggai Kepulauan",
+    "provinsi": "Sulawesi Tengah"
+  },
+  {
+    "kode": 7208,
+    "nama": "Kabupaten Parigi Moutong",
+    "provinsi": "Sulawesi Tengah"
+  },
+  {
+    "kode": 7209,
+    "nama": "Kabupaten Tojo Una Una",
+    "provinsi": "Sulawesi Tengah"
+  },
+  {
+    "kode": 7210,
+    "nama": "Kabupaten Sigi",
+    "provinsi": "Sulawesi Tengah"
+  },
+  {
+    "kode": 7211,
+    "nama": "Kabupaten Banggai Laut",
+    "provinsi": "Sulawesi Tengah"
+  },
+  {
+    "kode": 7212,
+    "nama": "Kabupaten Morowali Utara",
+    "provinsi": "Sulawesi Tengah"
+  },
+  {
+    "kode": 7271,
+    "nama": "Kota Palu",
+    "provinsi": "Sulawesi Tengah"
+  },
+  {
+    "kode": 7301,
+    "nama": "Kabupaten Kepulauan Selayar",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7302,
+    "nama": "Kabupaten Bulukumba",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7303,
+    "nama": "Kabupaten Bantaeng",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7304,
+    "nama": "Kabupaten Jeneponto",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7305,
+    "nama": "Kabupaten Takalar",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7306,
+    "nama": "Kabupaten Gowa",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7307,
+    "nama": "Kabupaten Sinjai",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7308,
+    "nama": "Kabupaten Bone",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7309,
+    "nama": "Kabupaten Maros",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7310,
+    "nama": "Kabupaten Pangkajene dan Kepulauan",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7311,
+    "nama": "Kabupaten Barru",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7312,
+    "nama": "Kabupaten Soppeng",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7313,
+    "nama": "Kabupaten Wajo",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7314,
+    "nama": "Kabupaten Sidenreng Rappang",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7315,
+    "nama": "Kabupaten Pinrang",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7316,
+    "nama": "Kabupaten Enrekang",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7317,
+    "nama": "Kabupaten Luwu",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7318,
+    "nama": "Kabupaten Tana Toraja",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7322,
+    "nama": "Kabupaten Luwu Utara",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7324,
+    "nama": "Kabupaten Luwu Timur",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7326,
+    "nama": "Kabupaten Toraja Utara",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7371,
+    "nama": "Kota Makassar",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7372,
+    "nama": "Kota Parepare",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7373,
+    "nama": "Kota Palopo",
+    "provinsi": "Sulawesi Selatan"
+  },
+  {
+    "kode": 7401,
+    "nama": "Kabupaten Kolaka",
+    "provinsi": "Sulawesi Tenggara"
+  },
+  {
+    "kode": 7402,
+    "nama": "Kabupaten Konawe",
+    "provinsi": "Sulawesi Tenggara"
+  },
+  {
+    "kode": 7403,
+    "nama": "Kabupaten Muna",
+    "provinsi": "Sulawesi Tenggara"
+  },
+  {
+    "kode": 7404,
+    "nama": "Kabupaten Buton",
+    "provinsi": "Sulawesi Tenggara"
+  },
+  {
+    "kode": 7405,
+    "nama": "Kabupaten Konawe Selatan",
+    "provinsi": "Sulawesi Tenggara"
+  },
+  {
+    "kode": 7406,
+    "nama": "Kabupaten Bombana",
+    "provinsi": "Sulawesi Tenggara"
+  },
+  {
+    "kode": 7407,
+    "nama": "Kabupaten Wakatobi",
+    "provinsi": "Sulawesi Tenggara"
+  },
+  {
+    "kode": 7408,
+    "nama": "Kabupaten Kolaka Utara",
+    "provinsi": "Sulawesi Tenggara"
+  },
+  {
+    "kode": 7409,
+    "nama": "Kabupaten Konawe Utara",
+    "provinsi": "Sulawesi Tenggara"
+  },
+  {
+    "kode": 7410,
+    "nama": "Kabupaten Buton Utara",
+    "provinsi": "Sulawesi Tenggara"
+  },
+  {
+    "kode": 7411,
+    "nama": "Kabupaten Kolaka Timur",
+    "provinsi": "Sulawesi Tenggara"
+  },
+  {
+    "kode": 7412,
+    "nama": "Kabupaten Konawe Kepulauan",
+    "provinsi": "Sulawesi Tenggara"
+  },
+  {
+    "kode": 7413,
+    "nama": "Kabupaten Muna Barat",
+    "provinsi": "Sulawesi Tenggara"
+  },
+  {
+    "kode": 7414,
+    "nama": "Kabupaten Buton Tengah",
+    "provinsi": "Sulawesi Tenggara"
+  },
+  {
+    "kode": 7415,
+    "nama": "Kabupaten Buton Selatan",
+    "provinsi": "Sulawesi Tenggara"
+  },
+  {
+    "kode": 7471,
+    "nama": "Kota Kendari",
+    "provinsi": "Sulawesi Tenggara"
+  },
+  {
+    "kode": 7472,
+    "nama": "Kota Bau Bau",
+    "provinsi": "Sulawesi Tenggara"
+  },
+  {
+    "kode": 7501,
+    "nama": "Kabupaten Gorontalo",
+    "provinsi": "Gorontalo"
+  },
+  {
+    "kode": 7502,
+    "nama": "Kabupaten Boalemo",
+    "provinsi": "Gorontalo"
+  },
+  {
+    "kode": 7503,
+    "nama": "Kabupaten Bone Bolango",
+    "provinsi": "Gorontalo"
+  },
+  {
+    "kode": 7504,
+    "nama": "Kabupaten Pohuwato",
+    "provinsi": "Gorontalo"
+  },
+  {
+    "kode": 7505,
+    "nama": "Kabupaten Gorontalo Utara",
+    "provinsi": "Gorontalo"
+  },
+  {
+    "kode": 7571,
+    "nama": "Kota Gorontalo",
+    "provinsi": "Gorontalo"
+  },
+  {
+    "kode": 7601,
+    "nama": "Kabupaten Pasangkayu",
+    "provinsi": "Sulawesi Barat"
+  },
+  {
+    "kode": 7602,
+    "nama": "Kabupaten Mamuju",
+    "provinsi": "Sulawesi Barat"
+  },
+  {
+    "kode": 7603,
+    "nama": "Kabupaten Mamasa",
+    "provinsi": "Sulawesi Barat"
+  },
+  {
+    "kode": 7604,
+    "nama": "Kabupaten Polewali Mandar",
+    "provinsi": "Sulawesi Barat"
+  },
+  {
+    "kode": 7605,
+    "nama": "Kabupaten Majene",
+    "provinsi": "Sulawesi Barat"
+  },
+  {
+    "kode": 7606,
+    "nama": "Kabupaten Mamuju Tengah",
+    "provinsi": "Sulawesi Barat"
+  },
+  {
+    "kode": 8101,
+    "nama": "Kabupaten Maluku Tengah",
+    "provinsi": "Maluku"
+  },
+  {
+    "kode": 8102,
+    "nama": "Kabupaten Maluku Tenggara",
+    "provinsi": "Maluku"
+  },
+  {
+    "kode": 8103,
+    "nama": "Kabupaten Kepulauan Tanimbar",
+    "provinsi": "Maluku"
+  },
+  {
+    "kode": 8104,
+    "nama": "Kabupaten Buru",
+    "provinsi": "Maluku"
+  },
+  {
+    "kode": 8105,
+    "nama": "Kabupaten Seram Bagian Timur",
+    "provinsi": "Maluku"
+  },
+  {
+    "kode": 8106,
+    "nama": "Kabupaten Seram Bagian Barat",
+    "provinsi": "Maluku"
+  },
+  {
+    "kode": 8107,
+    "nama": "Kabupaten Kepulauan Aru",
+    "provinsi": "Maluku"
+  },
+  {
+    "kode": 8108,
+    "nama": "Kabupaten Maluku Barat Daya",
+    "provinsi": "Maluku"
+  },
+  {
+    "kode": 8109,
+    "nama": "Kabupaten Buru Selatan",
+    "provinsi": "Maluku"
+  },
+  {
+    "kode": 8171,
+    "nama": "Kota Ambon",
+    "provinsi": "Maluku"
+  },
+  {
+    "kode": 8172,
+    "nama": "Kota Tual",
+    "provinsi": "Maluku"
+  },
+  {
+    "kode": 8201,
+    "nama": "Kabupaten Halmahera Barat",
+    "provinsi": "Maluku Utara"
+  },
+  {
+    "kode": 8202,
+    "nama": "Kabupaten Halmahera Tengah",
+    "provinsi": "Maluku Utara"
+  },
+  {
+    "kode": 8203,
+    "nama": "Kabupaten Halmahera Utara",
+    "provinsi": "Maluku Utara"
+  },
+  {
+    "kode": 8204,
+    "nama": "Kabupaten Halmahera Selatan",
+    "provinsi": "Maluku Utara"
+  },
+  {
+    "kode": 8205,
+    "nama": "Kabupaten Kepulauan Sula",
+    "provinsi": "Maluku Utara"
+  },
+  {
+    "kode": 8206,
+    "nama": "Kabupaten Halmahera Timur",
+    "provinsi": "Maluku Utara"
+  },
+  {
+    "kode": 8207,
+    "nama": "Kabupaten Pulau Morotai",
+    "provinsi": "Maluku Utara"
+  },
+  {
+    "kode": 8208,
+    "nama": "Kabupaten Pulau Taliabu",
+    "provinsi": "Maluku Utara"
+  },
+  {
+    "kode": 8271,
+    "nama": "Kota Ternate",
+    "provinsi": "Maluku Utara"
+  },
+  {
+    "kode": 8272,
+    "nama": "Kota Tidore Kepulauan",
+    "provinsi": "Maluku Utara"
+  },
+  {
+    "kode": 9103,
+    "nama": "Kabupaten Jayapura",
+    "provinsi": "Papua"
+  },
+  {
+    "kode": 9105,
+    "nama": "Kabupaten Kepulauan Yapen",
+    "provinsi": "Papua"
+  },
+  {
+    "kode": 9106,
+    "nama": "Kabupaten Biak Numfor",
+    "provinsi": "Papua"
+  },
+  {
+    "kode": 9110,
+    "nama": "Kabupaten Sarmi",
+    "provinsi": "Papua"
+  },
+  {
+    "kode": 9111,
+    "nama": "Kabupaten Keerom",
+    "provinsi": "Papua"
+  },
+  {
+    "kode": 9115,
+    "nama": "Kabupaten Waropen",
+    "provinsi": "Papua"
+  },
+  {
+    "kode": 9119,
+    "nama": "Kabupaten Supiori",
+    "provinsi": "Papua"
+  },
+  {
+    "kode": 9120,
+    "nama": "Kabupaten Mamberamo Raya",
+    "provinsi": "Papua"
+  },
+  {
+    "kode": 9171,
+    "nama": "Kota Jayapura",
+    "provinsi": "Papua"
+  },
+  {
+    "kode": 9202,
+    "nama": "Kabupaten Manokwari",
+    "provinsi": "Papua Barat"
+  },
+  {
+    "kode": 9203,
+    "nama": "Kabupaten Fak Fak",
+    "provinsi": "Papua Barat"
+  },
+  {
+    "kode": 9206,
+    "nama": "Kabupaten Teluk Bintuni",
+    "provinsi": "Papua Barat"
+  },
+  {
+    "kode": 9207,
+    "nama": "Kabupaten Teluk Wondama",
+    "provinsi": "Papua Barat"
+  },
+  {
+    "kode": 9208,
+    "nama": "Kabupaten Kaimana",
+    "provinsi": "Papua Barat"
+  },
+  {
+    "kode": 9211,
+    "nama": "Kabupaten Manokwari Selatan",
+    "provinsi": "Papua Barat"
+  },
+  {
+    "kode": 9212,
+    "nama": "Kabupaten Pegunungan Arfak",
+    "provinsi": "Papua Barat"
+  },
+  {
+    "kode": 9301,
+    "nama": "Kabupaten Merauke",
+    "provinsi": "Papua Selatan"
+  },
+  {
+    "kode": 9302,
+    "nama": "Kabupaten Boven Digoel",
+    "provinsi": "Papua Selatan"
+  },
+  {
+    "kode": 9303,
+    "nama": "Kabupaten Mappi",
+    "provinsi": "Papua Selatan"
+  },
+  {
+    "kode": 9304,
+    "nama": "Kabupaten Asmat",
+    "provinsi": "Papua Selatan"
+  },
+  {
+    "kode": 9401,
+    "nama": "Kabupaten Nabire",
+    "provinsi": "Papua Tengah"
+  },
+  {
+    "kode": 9402,
+    "nama": "Kabupaten Puncak Jaya",
+    "provinsi": "Papua Tengah"
+  },
+  {
+    "kode": 9403,
+    "nama": "Kabupaten Paniai",
+    "provinsi": "Papua Tengah"
+  },
+  {
+    "kode": 9404,
+    "nama": "Kabupaten Mimika",
+    "provinsi": "Papua Tengah"
+  },
+  {
+    "kode": 9405,
+    "nama": "Kabupaten Puncak",
+    "provinsi": "Papua Tengah"
+  },
+  {
+    "kode": 9406,
+    "nama": "Kabupaten Dogiyai",
+    "provinsi": "Papua Tengah"
+  },
+  {
+    "kode": 9407,
+    "nama": "Kabupaten Intan Jaya",
+    "provinsi": "Papua Tengah"
+  },
+  {
+    "kode": 9408,
+    "nama": "Kabupaten Deiyai",
+    "provinsi": "Papua Tengah"
+  },
+  {
+    "kode": 9501,
+    "nama": "Kabupaten Jayawijaya",
+    "provinsi": "Papua Pegunungan"
+  },
+  {
+    "kode": 9502,
+    "nama": "Kabupaten Pegunungan Bintang",
+    "provinsi": "Papua Pegunungan"
+  },
+  {
+    "kode": 9503,
+    "nama": "Kabupaten Yahukimo",
+    "provinsi": "Papua Pegunungan"
+  },
+  {
+    "kode": 9504,
+    "nama": "Kabupaten Tolikara",
+    "provinsi": "Papua Pegunungan"
+  },
+  {
+    "kode": 9505,
+    "nama": "Kabupaten Mamberamo Tengah",
+    "provinsi": "Papua Pegunungan"
+  },
+  {
+    "kode": 9506,
+    "nama": "Kabupaten Yalimo",
+    "provinsi": "Papua Pegunungan"
+  },
+  {
+    "kode": 9507,
+    "nama": "Kabupaten Lanny Jaya",
+    "provinsi": "Papua Pegunungan"
+  },
+  {
+    "kode": 9508,
+    "nama": "Kabupaten Nduga",
+    "provinsi": "Papua Pegunungan"
+  },
+  {
+    "kode": 9601,
+    "nama": "Kabupaten Sorong",
+    "provinsi": "Papua Barat Daya"
+  },
+  {
+    "kode": 9602,
+    "nama": "Kabupaten Sorong Selatan",
+    "provinsi": "Papua Barat Daya"
+  },
+  {
+    "kode": 9603,
+    "nama": "Kabupaten Raja Ampat",
+    "provinsi": "Papua Barat Daya"
+  },
+  {
+    "kode": 9604,
+    "nama": "Kabupaten Tambrauw",
+    "provinsi": "Papua Barat Daya"
+  },
+  {
+    "kode": 9605,
+    "nama": "Kabupaten Maybrat",
+    "provinsi": "Papua Barat Daya"
+  },
+  {
+    "kode": 9671,
+    "nama": "Kota Sorong",
+    "provinsi": "Papua Barat Daya"
+  }
+]

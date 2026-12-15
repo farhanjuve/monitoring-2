@@ -83,6 +83,8 @@ export interface KabView {
 const KABUPATEN_ALIAS: Record<string, string> = {
   "kab:TOBASAMOSIR": "kab:TOBA",
   "kab:POHUWATU": "kab:POHUWATO",
+  "kab:PANGKAJENEDANKEPULAUAN": "kab:PANGKAJENEKEPULAUAN",
+  "kota:PADANGSIDIMPUAN": "kota:PADANGSIDEMPUAN",
 };
 
 /** Kunci gabungan tipe + nama, mis. "kab:BANDUNG" / "kota:BANDUNG". */

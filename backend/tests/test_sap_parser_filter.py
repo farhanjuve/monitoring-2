@@ -13,7 +13,7 @@ from io import BytesIO
 
 import pandas as pd
 
-from app.services.sap_parser import parse_mb52, parse_zsd_sodo
+from app.services.sap_parser import parse_kecamatan_so, parse_mb52, parse_zsd_sodo
 
 
 def buat_mb52(baris) -> bytes:
@@ -125,6 +125,45 @@ class ZsdMaterialCodeTest(unittest.TestCase):
         self.assertEqual(rows[0]["material_code"], "1000031")
         self.assertEqual(rows[0]["jenis_pupuk"], "Urea")
         self.assertAlmostEqual(rows[0]["outstanding_qty"], 12.5)
+
+
+class ZsdDestinationTest(unittest.TestCase):
+    """Tujuan SO dan supply point harus tersimpan untuk analisis cakupan."""
+
+    def test_kode_kecamatan_format_internal_sap(self):
+        self.assertEqual(parse_kecamatan_so("00003573B0"), ("00003573B0", 3573))
+        self.assertEqual(parse_kecamatan_so("170216"), ("170216", 1702))
+
+    def test_tujuan_dan_supply_point_disimpan(self):
+        df = pd.DataFrame([
+            {
+                "Plant SO": "F3BK",
+                "Nomor Material": "1000036",
+                "Deskripsi Material": "Urea SUB @50 KG",
+                "Nomor Sales Order": "3820455100",
+                "Outstanding SO": 1.85,
+                "Status SO": "PARTIALLY PROCESSED",
+                "Kecamatan SO": "160222",
+                "Kode Gudang": "F3BK",
+                "Gudang SO Deskripsi": "GUDANG OKI",
+                "Tanggal SO Dibuat": date(2026, 12, 5),
+                "Quantity SO": 72.0,
+                "Unit of Measure": "TO",
+            }
+        ])
+        buf = BytesIO()
+        df.to_excel(buf, index=False)
+        rows = parse_zsd_sodo(buf.getvalue(), date(2026, 12, 14))
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        self.assertEqual(row["kode_plant"], "F3BK")
+        self.assertEqual(row["kode_kab_tujuan"], 1602)
+        self.assertEqual(row["kecamatan_tujuan"], "160222")
+        self.assertEqual(row["kode_supply_point"], "F3BK")
+        self.assertEqual(row["nama_supply_point"], "GUDANG OKI")
+        self.assertEqual(row["tanggal_so"], date(2026, 12, 5))
+        self.assertAlmostEqual(row["qty_so"], 72.0)
+        self.assertAlmostEqual(row["outstanding_qty"], 1.85)
 
 
 class KolomMaterialWajibTest(unittest.TestCase):

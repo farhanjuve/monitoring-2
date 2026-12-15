@@ -1,0 +1,6497 @@
+{
+  "snapshot": "2026-05-12",
+  "generatedAt": "2026-12-14T08:06:33.133523+00:00",
+  "source": "SO Outstanding Urea 12 Mei 2026.XLSX + master gudang aplikasi; referensi wilayah Kemendagri via wilayah.id",
+  "warehouseCount": 560,
+  "warehouseKabupaten": 262,
+  "kpi": {
+    "totalOutstanding": 45428.4,
+    "totalRows": 3335,
+    "totalSo": 2064,
+    "totalKabupaten": 329,
+    "noWarehouseKabupaten": 116,
+    "noWarehouseOutstanding": 7185.1,
+    "noWarehouseRows": 631,
+    "crossOutstanding": 10862.9,
+    "crossRows": 849,
+    "crossKabupaten": 167,
+    "crossKabupatenWithWarehouse": 51
+  },
+  "provinces": [
+    {
+      "nama": "Jawa Timur",
+      "outstanding": 11399.9,
+      "no_warehouse": 31.0,
+      "no_warehouse_kabupaten": 3,
+      "rows": 687,
+      "kabupaten": 33,
+      "share_no_warehouse": 0.3
+    },
+    {
+      "nama": "Lampung",
+      "outstanding": 5646.8,
+      "no_warehouse": 1363.3,
+      "no_warehouse_kabupaten": 6,
+      "rows": 243,
+      "kabupaten": 14,
+      "share_no_warehouse": 24.1
+    },
+    {
+      "nama": "Jawa Tengah",
+      "outstanding": 5635.4,
+      "no_warehouse": 114.0,
+      "no_warehouse_kabupaten": 1,
+      "rows": 530,
+      "kabupaten": 31,
+      "share_no_warehouse": 2.0
+    },
+    {
+      "nama": "Sulawesi Selatan",
+      "outstanding": 4988.5,
+      "no_warehouse": 153.5,
+      "no_warehouse_kabupaten": 3,
+      "rows": 292,
+      "kabupaten": 22,
+      "share_no_warehouse": 3.1
+    },
+    {
+      "nama": "Jawa Barat",
+      "outstanding": 2741.9,
+      "no_warehouse": 38.0,
+      "no_warehouse_kabupaten": 3,
+      "rows": 333,
+      "kabupaten": 21,
+      "share_no_warehouse": 1.4
+    },
+    {
+      "nama": "Sumatera Selatan",
+      "outstanding": 2636.9,
+      "no_warehouse": 1178.5,
+      "no_warehouse_kabupaten": 7,
+      "rows": 138,
+      "kabupaten": 12,
+      "share_no_warehouse": 44.7
+    },
+    {
+      "nama": "Nusa Tenggara Barat",
+      "outstanding": 2476.1,
+      "no_warehouse": 125.0,
+      "no_warehouse_kabupaten": 3,
+      "rows": 128,
+      "kabupaten": 10,
+      "share_no_warehouse": 5.0
+    },
+    {
+      "nama": "Sumatera Utara",
+      "outstanding": 2010.7,
+      "no_warehouse": 725.7,
+      "no_warehouse_kabupaten": 11,
+      "rows": 146,
+      "kabupaten": 25,
+      "share_no_warehouse": 36.1
+    },
+    {
+      "nama": "Aceh",
+      "outstanding": 1310.8,
+      "no_warehouse": 639.0,
+      "no_warehouse_kabupaten": 7,
+      "rows": 81,
+      "kabupaten": 15,
+      "share_no_warehouse": 48.7
+    },
+    {
+      "nama": "Sulawesi Tengah",
+      "outstanding": 907.7,
+      "no_warehouse": 461.9,
+      "no_warehouse_kabupaten": 5,
+      "rows": 49,
+      "kabupaten": 10,
+      "share_no_warehouse": 50.9
+    },
+    {
+      "nama": "Sumatera Barat",
+      "outstanding": 882.5,
+      "no_warehouse": 217.5,
+      "no_warehouse_kabupaten": 5,
+      "rows": 83,
+      "kabupaten": 15,
+      "share_no_warehouse": 24.6
+    },
+    {
+      "nama": "Bengkulu",
+      "outstanding": 704.0,
+      "no_warehouse": 704.0,
+      "no_warehouse_kabupaten": 8,
+      "rows": 66,
+      "kabupaten": 8,
+      "share_no_warehouse": 100.0
+    },
+    {
+      "nama": "Kalimantan Barat",
+      "outstanding": 591.6,
+      "no_warehouse": 316.6,
+      "no_warehouse_kabupaten": 7,
+      "rows": 82,
+      "kabupaten": 11,
+      "share_no_warehouse": 53.5
+    },
+    {
+      "nama": "Kalimantan Selatan",
+      "outstanding": 453.3,
+      "no_warehouse": 34.0,
+      "no_warehouse_kabupaten": 2,
+      "rows": 69,
+      "kabupaten": 10,
+      "share_no_warehouse": 7.5
+    },
+    {
+      "nama": "Bali",
+      "outstanding": 433.9,
+      "no_warehouse": 92.8,
+      "no_warehouse_kabupaten": 3,
+      "rows": 34,
+      "kabupaten": 8,
+      "share_no_warehouse": 21.4
+    },
+    {
+      "nama": "Sulawesi Tenggara",
+      "outstanding": 423.8,
+      "no_warehouse": 172.0,
+      "no_warehouse_kabupaten": 6,
+      "rows": 55,
+      "kabupaten": 9,
+      "share_no_warehouse": 40.6
+    },
+    {
+      "nama": "Banten",
+      "outstanding": 422.0,
+      "no_warehouse": 163.0,
+      "no_warehouse_kabupaten": 1,
+      "rows": 53,
+      "kabupaten": 5,
+      "share_no_warehouse": 38.6
+    },
+    {
+      "nama": "Jambi",
+      "outstanding": 282.9,
+      "no_warehouse": 169.4,
+      "no_warehouse_kabupaten": 7,
+      "rows": 30,
+      "kabupaten": 9,
+      "share_no_warehouse": 59.9
+    },
+    {
+      "nama": "Kalimantan Timur",
+      "outstanding": 257.9,
+      "no_warehouse": 110.4,
+      "no_warehouse_kabupaten": 2,
+      "rows": 43,
+      "kabupaten": 7,
+      "share_no_warehouse": 42.8
+    },
+    {
+      "nama": "Sulawesi Barat",
+      "outstanding": 239.0,
+      "no_warehouse": 118.0,
+      "no_warehouse_kabupaten": 1,
+      "rows": 30,
+      "kabupaten": 4,
+      "share_no_warehouse": 49.4
+    },
+    {
+      "nama": "Daerah Istimewa Yogyakarta",
+      "outstanding": 208.0,
+      "no_warehouse": 0.0,
+      "no_warehouse_kabupaten": 0,
+      "rows": 29,
+      "kabupaten": 3,
+      "share_no_warehouse": 0.0
+    },
+    {
+      "nama": "Nusa Tenggara Timur",
+      "outstanding": 190.4,
+      "no_warehouse": 51.4,
+      "no_warehouse_kabupaten": 4,
+      "rows": 43,
+      "kabupaten": 10,
+      "share_no_warehouse": 27.0
+    },
+    {
+      "nama": "Kalimantan Tengah",
+      "outstanding": 184.4,
+      "no_warehouse": 8.1,
+      "no_warehouse_kabupaten": 3,
+      "rows": 18,
+      "kabupaten": 6,
+      "share_no_warehouse": 4.4
+    },
+    {
+      "nama": "Sulawesi Utara",
+      "outstanding": 135.7,
+      "no_warehouse": 33.2,
+      "no_warehouse_kabupaten": 6,
+      "rows": 30,
+      "kabupaten": 11,
+      "share_no_warehouse": 24.5
+    },
+    {
+      "nama": "Riau",
+      "outstanding": 67.0,
+      "no_warehouse": 67.0,
+      "no_warehouse_kabupaten": 3,
+      "rows": 8,
+      "kabupaten": 3,
+      "share_no_warehouse": 100.0
+    },
+    {
+      "nama": "Gorontalo",
+      "outstanding": 50.8,
+      "no_warehouse": 0.0,
+      "no_warehouse_kabupaten": 0,
+      "rows": 5,
+      "kabupaten": 1,
+      "share_no_warehouse": 0.0
+    },
+    {
+      "nama": "Kepulauan Bangka Belitung",
+      "outstanding": 38.7,
+      "no_warehouse": 38.7,
+      "no_warehouse_kabupaten": 1,
+      "rows": 2,
+      "kabupaten": 1,
+      "share_no_warehouse": 100.0
+    },
+    {
+      "nama": "Papua",
+      "outstanding": 27.1,
+      "no_warehouse": 20.5,
+      "no_warehouse_kabupaten": 2,
+      "rows": 4,
+      "kabupaten": 3,
+      "share_no_warehouse": 75.6
+    },
+    {
+      "nama": "Papua Selatan",
+      "outstanding": 27.0,
+      "no_warehouse": 10.0,
+      "no_warehouse_kabupaten": 1,
+      "rows": 7,
+      "kabupaten": 2,
+      "share_no_warehouse": 37.0
+    },
+    {
+      "nama": "Papua Barat",
+      "outstanding": 13.3,
+      "no_warehouse": 13.3,
+      "no_warehouse_kabupaten": 2,
+      "rows": 4,
+      "kabupaten": 2,
+      "share_no_warehouse": 100.0
+    },
+    {
+      "nama": "Papua Barat Daya",
+      "outstanding": 13.0,
+      "no_warehouse": 0.0,
+      "no_warehouse_kabupaten": 0,
+      "rows": 4,
+      "kabupaten": 1,
+      "share_no_warehouse": 0.0
+    },
+    {
+      "nama": "Maluku",
+      "outstanding": 10.0,
+      "no_warehouse": 2.0,
+      "no_warehouse_kabupaten": 1,
+      "rows": 3,
+      "kabupaten": 3,
+      "share_no_warehouse": 20.0
+    },
+    {
+      "nama": "Maluku Utara",
+      "outstanding": 8.0,
+      "no_warehouse": 8.0,
+      "no_warehouse_kabupaten": 1,
+      "rows": 1,
+      "kabupaten": 1,
+      "share_no_warehouse": 100.0
+    },
+    {
+      "nama": "Kepulauan Riau",
+      "outstanding": 5.3,
+      "no_warehouse": 5.3,
+      "no_warehouse_kabupaten": 1,
+      "rows": 2,
+      "kabupaten": 1,
+      "share_no_warehouse": 100.0
+    },
+    {
+      "nama": "Kalimantan Utara",
+      "outstanding": 3.0,
+      "no_warehouse": 0.0,
+      "no_warehouse_kabupaten": 0,
+      "rows": 2,
+      "kabupaten": 1,
+      "share_no_warehouse": 0.0
+    },
+    {
+      "nama": "Papua Tengah",
+      "outstanding": 1.0,
+      "no_warehouse": 0.0,
+      "no_warehouse_kabupaten": 0,
+      "rows": 1,
+      "kabupaten": 1,
+      "share_no_warehouse": 0.0
+    }
+  ],
+  "kabupaten": [
+    {
+      "kode": 7308,
+      "nama": "Bone",
+      "provinsi": "Sulawesi Selatan",
+      "status": "cross_region",
+      "outstanding": 1476.0,
+      "rows": 55,
+      "so": 34,
+      "distributor": 6,
+      "end_user": 37,
+      "origins": [
+        {
+          "nama": "GD Bone I",
+          "ton": 958.0
+        },
+        {
+          "nama": "GD Bone III",
+          "ton": 343.0
+        },
+        {
+          "nama": "GD Sinjai I",
+          "ton": 133.0
+        }
+      ]
+    },
+    {
+      "kode": 1802,
+      "nama": "Lampung Tengah",
+      "provinsi": "Lampung",
+      "status": "cross_region",
+      "outstanding": 1434.5,
+      "rows": 63,
+      "so": 58,
+      "distributor": 13,
+      "end_user": 25,
+      "origins": [
+        {
+          "nama": "GD BANDAR JAYA 2",
+          "ton": 666.0
+        },
+        {
+          "nama": "LAMPUNG TENGAH PSP",
+          "ton": 654.5
+        },
+        {
+          "nama": "GPP KALIBALANGAN",
+          "ton": 50.0
+        }
+      ]
+    },
+    {
+      "kode": 1807,
+      "nama": "Lampung Timur",
+      "provinsi": "Lampung",
+      "status": "cross_region",
+      "outstanding": 1175.0,
+      "rows": 36,
+      "so": 33,
+      "distributor": 12,
+      "end_user": 18,
+      "origins": [
+        {
+          "nama": "Lampung Timur",
+          "ton": 539.0
+        },
+        {
+          "nama": "GD WAY JEPARA",
+          "ton": 418.0
+        },
+        {
+          "nama": "GD PADI MAS",
+          "ton": 198.0
+        }
+      ]
+    },
+    {
+      "kode": 3509,
+      "nama": "Jember",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 950.0,
+      "rows": 45,
+      "so": 27,
+      "distributor": 14,
+      "end_user": 26,
+      "origins": [
+        {
+          "nama": "Jember - Puger",
+          "ton": 329.0
+        },
+        {
+          "nama": "GPP Jember - Rambipuji",
+          "ton": 297.0
+        },
+        {
+          "nama": "PI Jember - Langkap",
+          "ton": 174.0
+        }
+      ]
+    },
+    {
+      "kode": 3518,
+      "nama": "Nganjuk",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 851.0,
+      "rows": 32,
+      "so": 19,
+      "distributor": 8,
+      "end_user": 25,
+      "origins": [
+        {
+          "nama": "PI Nganjuk - Loceret",
+          "ton": 481.0
+        },
+        {
+          "nama": "GPP Nganjuk - Pehserut",
+          "ton": 370.0
+        }
+      ]
+    },
+    {
+      "kode": 1801,
+      "nama": "Lampung Selatan",
+      "provinsi": "Lampung",
+      "status": "cross_region",
+      "outstanding": 838.0,
+      "rows": 26,
+      "so": 23,
+      "distributor": 10,
+      "end_user": 15,
+      "origins": [
+        {
+          "nama": "GUDANG PADIMAS 2",
+          "ton": 517.0
+        },
+        {
+          "nama": "GD BRANTI TEGINENENG",
+          "ton": 200.0
+        },
+        {
+          "nama": "GD PADI MAS",
+          "ton": 121.0
+        }
+      ]
+    },
+    {
+      "kode": 3523,
+      "nama": "Tuban",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 714.0,
+      "rows": 22,
+      "so": 18,
+      "distributor": 6,
+      "end_user": 17,
+      "origins": [
+        {
+          "nama": "GPP Tuban - Palang",
+          "ton": 510.0
+        },
+        {
+          "nama": "Tuban - Jenu",
+          "ton": 204.0
+        }
+      ]
+    },
+    {
+      "kode": 3510,
+      "nama": "Banyuwangi",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 711.0,
+      "rows": 32,
+      "so": 13,
+      "distributor": 6,
+      "end_user": 18,
+      "origins": [
+        {
+          "nama": "Banyuwangi - Singojuruh",
+          "ton": 330.0
+        },
+        {
+          "nama": "Banyuwangi - Bubuk",
+          "ton": 202.0
+        },
+        {
+          "nama": "GPP Banyuwangi - Kabat",
+          "ton": 129.0
+        }
+      ]
+    },
+    {
+      "kode": 3508,
+      "nama": "Lumajang",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 706.0,
+      "rows": 39,
+      "so": 14,
+      "distributor": 7,
+      "end_user": 19,
+      "origins": [
+        {
+          "nama": "Lumajang - Rowokangkung",
+          "ton": 390.0
+        },
+        {
+          "nama": "Lumajang - Sukodono",
+          "ton": 316.0
+        }
+      ]
+    },
+    {
+      "kode": 3524,
+      "nama": "Lamongan",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 695.2,
+      "rows": 52,
+      "so": 29,
+      "distributor": 6,
+      "end_user": 26,
+      "origins": [
+        {
+          "nama": "GPP Lamongan - Kota",
+          "ton": 368.2
+        },
+        {
+          "nama": "Lamongan - Waruwetan",
+          "ton": 327.0
+        }
+      ]
+    },
+    {
+      "kode": 3522,
+      "nama": "Bojonegoro",
+      "provinsi": "Jawa Timur",
+      "status": "cross_region",
+      "outstanding": 680.5,
+      "rows": 39,
+      "so": 32,
+      "distributor": 10,
+      "end_user": 30,
+      "origins": [
+        {
+          "nama": "Bojonegoro - Talok",
+          "ton": 379.5
+        },
+        {
+          "nama": "Bojonegoro - Padangan",
+          "ton": 161.0
+        },
+        {
+          "nama": "Bojonegoro - Sumberejo",
+          "ton": 108.0
+        }
+      ]
+    },
+    {
+      "kode": 1609,
+      "nama": "Ogan Komering Ulu Selatan",
+      "provinsi": "Sumatera Selatan",
+      "status": "no_warehouse",
+      "outstanding": 672.0,
+      "rows": 28,
+      "so": 14,
+      "distributor": 8,
+      "end_user": 18,
+      "origins": [
+        {
+          "nama": "GD BELITANG MTP",
+          "ton": 433.0
+        },
+        {
+          "nama": "GPP MARTAPURA",
+          "ton": 239.0
+        }
+      ]
+    },
+    {
+      "kode": 3519,
+      "nama": "Madiun",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 661.4,
+      "rows": 26,
+      "so": 21,
+      "distributor": 8,
+      "end_user": 14,
+      "origins": [
+        {
+          "nama": "GPP Madiun - Kaligunting",
+          "ton": 450.4
+        },
+        {
+          "nama": "Madiun - Kota",
+          "ton": 211.0
+        }
+      ]
+    },
+    {
+      "kode": 1808,
+      "nama": "Way Kanan",
+      "provinsi": "Lampung",
+      "status": "no_warehouse",
+      "outstanding": 657.0,
+      "rows": 25,
+      "so": 19,
+      "distributor": 7,
+      "end_user": 14,
+      "origins": [
+        {
+          "nama": "GPP KALIBALANGAN",
+          "ton": 657.0
+        }
+      ]
+    },
+    {
+      "kode": 1608,
+      "nama": "Ogan Komering Ulu Timur",
+      "provinsi": "Sumatera Selatan",
+      "status": "cross_region",
+      "outstanding": 646.0,
+      "rows": 22,
+      "so": 20,
+      "distributor": 10,
+      "end_user": 15,
+      "origins": [
+        {
+          "nama": "GD BELITANG MTP",
+          "ton": 549.0
+        },
+        {
+          "nama": "GPP MARTAPURA",
+          "ton": 57.0
+        },
+        {
+          "nama": "GUDANG OKI",
+          "ton": 40.0
+        }
+      ]
+    },
+    {
+      "kode": 3511,
+      "nama": "Bondowoso",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 605.0,
+      "rows": 32,
+      "so": 22,
+      "distributor": 10,
+      "end_user": 21,
+      "origins": [
+        {
+          "nama": "GPP Bondowoso - Wonosari",
+          "ton": 338.0
+        },
+        {
+          "nama": "Bondowoso - Curahdami",
+          "ton": 267.0
+        }
+      ]
+    },
+    {
+      "kode": 5205,
+      "nama": "Dompu",
+      "provinsi": "Nusa Tenggara Barat",
+      "status": "cross_region",
+      "outstanding": 570.0,
+      "rows": 11,
+      "so": 8,
+      "distributor": 4,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "GD Dompu - Kempo",
+          "ton": 380.0
+        },
+        {
+          "nama": "GD Bima Bolo",
+          "ton": 190.0
+        }
+      ]
+    },
+    {
+      "kode": 1207,
+      "nama": "Deli Serdang",
+      "provinsi": "Sumatera Utara",
+      "status": "cross_region",
+      "outstanding": 495.0,
+      "rows": 19,
+      "so": 13,
+      "distributor": 7,
+      "end_user": 17,
+      "origins": [
+        {
+          "nama": "PAYA PASIR",
+          "ton": 235.0
+        },
+        {
+          "nama": "GD PKT MEDAN",
+          "ton": 170.0
+        },
+        {
+          "nama": "DC Medan II",
+          "ton": 90.0
+        }
+      ]
+    },
+    {
+      "kode": 7306,
+      "nama": "Gowa",
+      "provinsi": "Sulawesi Selatan",
+      "status": "cross_region",
+      "outstanding": 461.5,
+      "rows": 26,
+      "so": 19,
+      "distributor": 5,
+      "end_user": 21,
+      "origins": [
+        {
+          "nama": "GD Takalar II",
+          "ton": 339.0
+        },
+        {
+          "nama": "GD Takalar I",
+          "ton": 102.5
+        },
+        {
+          "nama": "GD Jeneponto I",
+          "ton": 20.0
+        }
+      ]
+    },
+    {
+      "kode": 1607,
+      "nama": "Banyuasin",
+      "provinsi": "Sumatera Selatan",
+      "status": "local",
+      "outstanding": 458.6,
+      "rows": 21,
+      "so": 19,
+      "distributor": 5,
+      "end_user": 12,
+      "origins": [
+        {
+          "nama": "GD TANJUNG API-API",
+          "ton": 195.5
+        },
+        {
+          "nama": "GD TAA 2",
+          "ton": 139.0
+        },
+        {
+          "nama": "GD TANJUNG API-API 3",
+          "ton": 124.0
+        }
+      ]
+    },
+    {
+      "kode": 5202,
+      "nama": "Lombok Tengah",
+      "provinsi": "Nusa Tenggara Barat",
+      "status": "local",
+      "outstanding": 457.0,
+      "rows": 19,
+      "so": 10,
+      "distributor": 5,
+      "end_user": 11,
+      "origins": [
+        {
+          "nama": "GD Lombok Tengah Kawo",
+          "ton": 310.0
+        },
+        {
+          "nama": "GD Lombok Tengah Batukliang",
+          "ton": 147.0
+        }
+      ]
+    },
+    {
+      "kode": 3517,
+      "nama": "Jombang",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 453.5,
+      "rows": 28,
+      "so": 14,
+      "distributor": 4,
+      "end_user": 23,
+      "origins": [
+        {
+          "nama": "Jombang - Jatipelem",
+          "ton": 299.5
+        },
+        {
+          "nama": "Jombang - Gatsu",
+          "ton": 154.0
+        }
+      ]
+    },
+    {
+      "kode": 3316,
+      "nama": "Blora",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 450.0,
+      "rows": 31,
+      "so": 24,
+      "distributor": 9,
+      "end_user": 14,
+      "origins": [
+        {
+          "nama": "BLORA 4 - NGAWEN",
+          "ton": 281.0
+        },
+        {
+          "nama": "GPP BLORA - CEPU",
+          "ton": 169.0
+        }
+      ]
+    },
+    {
+      "kode": 3505,
+      "nama": "Blitar",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 420.0,
+      "rows": 23,
+      "so": 18,
+      "distributor": 10,
+      "end_user": 20,
+      "origins": [
+        {
+          "nama": "GPP Blitar - Garum",
+          "ton": 317.0
+        },
+        {
+          "nama": "Blitar - Sukorejo",
+          "ton": 103.0
+        }
+      ]
+    },
+    {
+      "kode": 3514,
+      "nama": "Pasuruan",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 420.0,
+      "rows": 23,
+      "so": 11,
+      "distributor": 7,
+      "end_user": 19,
+      "origins": [
+        {
+          "nama": "Pasuruan - Kejayan",
+          "ton": 420.0
+        }
+      ]
+    },
+    {
+      "kode": 3502,
+      "nama": "Ponorogo",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 418.0,
+      "rows": 37,
+      "so": 15,
+      "distributor": 5,
+      "end_user": 20,
+      "origins": [
+        {
+          "nama": "Ponorogo - Cokro",
+          "ton": 250.0
+        },
+        {
+          "nama": "Ponorogo - Kota",
+          "ton": 168.0
+        }
+      ]
+    },
+    {
+      "kode": 3215,
+      "nama": "Karawang",
+      "provinsi": "Jawa Barat",
+      "status": "cross_region",
+      "outstanding": 406.5,
+      "rows": 37,
+      "so": 20,
+      "distributor": 11,
+      "end_user": 19,
+      "origins": [
+        {
+          "nama": "GUDANG LINI 1 WIL KARAWANG",
+          "ton": 393.5
+        },
+        {
+          "nama": "BKS CIKARANG",
+          "ton": 13.0
+        }
+      ]
+    },
+    {
+      "kode": 5206,
+      "nama": "Bima",
+      "provinsi": "Nusa Tenggara Barat",
+      "status": "cross_region",
+      "outstanding": 393.0,
+      "rows": 19,
+      "so": 15,
+      "distributor": 8,
+      "end_user": 16,
+      "origins": [
+        {
+          "nama": "GD Bima Bolo",
+          "ton": 177.0
+        },
+        {
+          "nama": "GD Bima Penaraga",
+          "ton": 110.0
+        },
+        {
+          "nama": "GD Kota Bima Asakota",
+          "ton": 66.0
+        }
+      ]
+    },
+    {
+      "kode": 3513,
+      "nama": "Probolinggo",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 381.0,
+      "rows": 28,
+      "so": 11,
+      "distributor": 6,
+      "end_user": 22,
+      "origins": [
+        {
+          "nama": "GPP Probolinggo - Tongas",
+          "ton": 340.0
+        },
+        {
+          "nama": "Probolinggo - Paiton",
+          "ton": 41.0
+        }
+      ]
+    },
+    {
+      "kode": 5204,
+      "nama": "Sumbawa",
+      "provinsi": "Nusa Tenggara Barat",
+      "status": "local",
+      "outstanding": 376.6,
+      "rows": 27,
+      "so": 12,
+      "distributor": 4,
+      "end_user": 15,
+      "origins": [
+        {
+          "nama": "GD Sumbawa B Unteriwis",
+          "ton": 219.7
+        },
+        {
+          "nama": "GD Alas Sumbawa",
+          "ton": 65.0
+        },
+        {
+          "nama": "GD Sumbawa Samapuin",
+          "ton": 52.0
+        }
+      ]
+    },
+    {
+      "kode": 3213,
+      "nama": "Subang",
+      "provinsi": "Jawa Barat",
+      "status": "local",
+      "outstanding": 365.0,
+      "rows": 31,
+      "so": 21,
+      "distributor": 8,
+      "end_user": 20,
+      "origins": [
+        {
+          "nama": "SNG 4KALIJATI",
+          "ton": 211.0
+        },
+        {
+          "nama": "SNG 2BINONG",
+          "ton": 154.0
+        }
+      ]
+    },
+    {
+      "kode": 7312,
+      "nama": "Soppeng",
+      "provinsi": "Sulawesi Selatan",
+      "status": "local",
+      "outstanding": 357.5,
+      "rows": 13,
+      "so": 11,
+      "distributor": 5,
+      "end_user": 11,
+      "origins": [
+        {
+          "nama": "GD Soppeng I",
+          "ton": 357.5
+        }
+      ]
+    },
+    {
+      "kode": 1803,
+      "nama": "Lampung Utara",
+      "provinsi": "Lampung",
+      "status": "local",
+      "outstanding": 351.0,
+      "rows": 23,
+      "so": 19,
+      "distributor": 6,
+      "end_user": 15,
+      "origins": [
+        {
+          "nama": "GPP KALIBALANGAN",
+          "ton": 351.0
+        }
+      ]
+    },
+    {
+      "kode": 7322,
+      "nama": "Luwu Utara",
+      "provinsi": "Sulawesi Selatan",
+      "status": "local",
+      "outstanding": 347.0,
+      "rows": 20,
+      "so": 11,
+      "distributor": 4,
+      "end_user": 16,
+      "origins": [
+        {
+          "nama": "GD Luwu Utara I",
+          "ton": 347.0
+        }
+      ]
+    },
+    {
+      "kode": 3521,
+      "nama": "Ngawi",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 336.0,
+      "rows": 14,
+      "so": 10,
+      "distributor": 8,
+      "end_user": 13,
+      "origins": [
+        {
+          "nama": "Ngawi - Paron",
+          "ton": 304.0
+        },
+        {
+          "nama": "Ngawi - Sidokerto",
+          "ton": 32.0
+        }
+      ]
+    },
+    {
+      "kode": 1704,
+      "nama": "Kaur",
+      "provinsi": "Bengkulu",
+      "status": "no_warehouse",
+      "outstanding": 327.0,
+      "rows": 26,
+      "so": 9,
+      "distributor": 3,
+      "end_user": 14,
+      "origins": [
+        {
+          "nama": "PSP BENGKULU IV",
+          "ton": 197.0
+        },
+        {
+          "nama": "GPP BENGKULU",
+          "ton": 130.0
+        }
+      ]
+    },
+    {
+      "kode": 3310,
+      "nama": "Klaten",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 327.0,
+      "rows": 37,
+      "so": 17,
+      "distributor": 9,
+      "end_user": 26,
+      "origins": [
+        {
+          "nama": "GPP KLATEN",
+          "ton": 327.0
+        }
+      ]
+    },
+    {
+      "kode": 3317,
+      "nama": "Rembang",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 317.0,
+      "rows": 21,
+      "so": 14,
+      "distributor": 6,
+      "end_user": 14,
+      "origins": [
+        {
+          "nama": "GPP LASEM REMBANG",
+          "ton": 317.0
+        }
+      ]
+    },
+    {
+      "kode": 3504,
+      "nama": "Tulungagung",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 313.5,
+      "rows": 20,
+      "so": 10,
+      "distributor": 6,
+      "end_user": 13,
+      "origins": [
+        {
+          "nama": "Tulungagung - Ngantru",
+          "ton": 163.5
+        },
+        {
+          "nama": "Tulungagung - Boyolangu",
+          "ton": 150.0
+        }
+      ]
+    },
+    {
+      "kode": 3327,
+      "nama": "Pemalang",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 312.0,
+      "rows": 16,
+      "so": 11,
+      "distributor": 6,
+      "end_user": 12,
+      "origins": [
+        {
+          "nama": "GUDANG BEJI (PEMALANG)",
+          "ton": 312.0
+        }
+      ]
+    },
+    {
+      "kode": 3329,
+      "nama": "Brebes",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 309.5,
+      "rows": 14,
+      "so": 13,
+      "distributor": 8,
+      "end_user": 9,
+      "origins": [
+        {
+          "nama": "GD BULAKAMBA (BREBES)",
+          "ton": 266.0
+        },
+        {
+          "nama": "GPP BREBES",
+          "ton": 43.5
+        }
+      ]
+    },
+    {
+      "kode": 3506,
+      "nama": "Kediri",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 308.5,
+      "rows": 29,
+      "so": 17,
+      "distributor": 10,
+      "end_user": 25,
+      "origins": [
+        {
+          "nama": "Kediri - Gurah",
+          "ton": 126.0
+        },
+        {
+          "nama": "Kediri - Kayen",
+          "ton": 115.0
+        },
+        {
+          "nama": "GPP Kediri - Ngadiluwih",
+          "ton": 67.5
+        }
+      ]
+    },
+    {
+      "kode": 1208,
+      "nama": "Simalungun",
+      "provinsi": "Sumatera Utara",
+      "status": "no_warehouse",
+      "outstanding": 305.0,
+      "rows": 17,
+      "so": 16,
+      "distributor": 8,
+      "end_user": 11,
+      "origins": [
+        {
+          "nama": "Simalungun",
+          "ton": 174.0
+        },
+        {
+          "nama": "Siantar",
+          "ton": 131.0
+        }
+      ]
+    },
+    {
+      "kode": 7324,
+      "nama": "Luwu Timur",
+      "provinsi": "Sulawesi Selatan",
+      "status": "local",
+      "outstanding": 303.0,
+      "rows": 15,
+      "so": 11,
+      "distributor": 5,
+      "end_user": 12,
+      "origins": [
+        {
+          "nama": "GD Luwu Timur I",
+          "ton": 303.0
+        }
+      ]
+    },
+    {
+      "kode": 7317,
+      "nama": "Luwu",
+      "provinsi": "Sulawesi Selatan",
+      "status": "cross_region",
+      "outstanding": 287.5,
+      "rows": 21,
+      "so": 5,
+      "distributor": 3,
+      "end_user": 12,
+      "origins": [
+        {
+          "nama": "GD Luwu I",
+          "ton": 267.5
+        },
+        {
+          "nama": "GD GPP Palopo",
+          "ton": 20.0
+        }
+      ]
+    },
+    {
+      "kode": 5203,
+      "nama": "Lombok Timur",
+      "provinsi": "Nusa Tenggara Barat",
+      "status": "local",
+      "outstanding": 284.5,
+      "rows": 23,
+      "so": 11,
+      "distributor": 6,
+      "end_user": 17,
+      "origins": [
+        {
+          "nama": "GD Lombok Timur Aikmel",
+          "ton": 209.0
+        },
+        {
+          "nama": "GD Lombok Timur Swangi",
+          "ton": 75.5
+        }
+      ]
+    },
+    {
+      "kode": 1602,
+      "nama": "Ogan Komering Ilir",
+      "provinsi": "Sumatera Selatan",
+      "status": "cross_region",
+      "outstanding": 283.0,
+      "rows": 7,
+      "so": 7,
+      "distributor": 5,
+      "end_user": 6,
+      "origins": [
+        {
+          "nama": "GUDANG OKI",
+          "ton": 193.0
+        },
+        {
+          "nama": "GD TANJUNG API-API",
+          "ton": 60.0
+        },
+        {
+          "nama": "GD TAA 2",
+          "ton": 30.0
+        }
+      ]
+    },
+    {
+      "kode": 1805,
+      "nama": "Tulang Bawang",
+      "provinsi": "Lampung",
+      "status": "local",
+      "outstanding": 282.0,
+      "rows": 13,
+      "so": 13,
+      "distributor": 8,
+      "end_user": 9,
+      "origins": [
+        {
+          "nama": "GD Unit 8 Tulang Bawang",
+          "ton": 282.0
+        }
+      ]
+    },
+    {
+      "kode": 3525,
+      "nama": "Gresik",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 280.1,
+      "rows": 19,
+      "so": 10,
+      "distributor": 3,
+      "end_user": 10,
+      "origins": [
+        {
+          "nama": "GD PFII (BAG)",
+          "ton": 280.1
+        }
+      ]
+    },
+    {
+      "kode": 1811,
+      "nama": "Mesuji",
+      "provinsi": "Lampung",
+      "status": "no_warehouse",
+      "outstanding": 274.0,
+      "rows": 8,
+      "so": 8,
+      "distributor": 4,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "GD Unit 8 Tulang Bawang",
+          "ton": 274.0
+        }
+      ]
+    },
+    {
+      "kode": 7314,
+      "nama": "Sidenreng Rappang",
+      "provinsi": "Sulawesi Selatan",
+      "status": "cross_region",
+      "outstanding": 270.0,
+      "rows": 18,
+      "so": 17,
+      "distributor": 5,
+      "end_user": 9,
+      "origins": [
+        {
+          "nama": "GD Sidrap I",
+          "ton": 150.0
+        },
+        {
+          "nama": "GD Sidrap II",
+          "ton": 110.0
+        },
+        {
+          "nama": "GD GPP Pare Pare",
+          "ton": 10.0
+        }
+      ]
+    },
+    {
+      "kode": 3313,
+      "nama": "Karanganyar",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 265.5,
+      "rows": 31,
+      "so": 18,
+      "distributor": 7,
+      "end_user": 13,
+      "origins": [
+        {
+          "nama": "GPP KARANGANYAR",
+          "ton": 265.5
+        }
+      ]
+    },
+    {
+      "kode": 3315,
+      "nama": "Grobogan",
+      "provinsi": "Jawa Tengah",
+      "status": "cross_region",
+      "outstanding": 265.0,
+      "rows": 11,
+      "so": 7,
+      "distributor": 7,
+      "end_user": 11,
+      "origins": [
+        {
+          "nama": "GPP GROBOGAN",
+          "ton": 151.0
+        },
+        {
+          "nama": "BGR NGLEJOK GROBOGAN",
+          "ton": 82.0
+        },
+        {
+          "nama": "GUDANG DEMAK 2 KARANGAWEN",
+          "ton": 32.0
+        }
+      ]
+    },
+    {
+      "kode": 1101,
+      "nama": "Aceh Selatan",
+      "provinsi": "Aceh",
+      "status": "no_warehouse",
+      "outstanding": 265.0,
+      "rows": 10,
+      "so": 3,
+      "distributor": 2,
+      "end_user": 10,
+      "origins": [
+        {
+          "nama": "Blang Pidie",
+          "ton": 265.0
+        }
+      ]
+    },
+    {
+      "kode": 3314,
+      "nama": "Sragen",
+      "provinsi": "Jawa Tengah",
+      "status": "cross_region",
+      "outstanding": 259.0,
+      "rows": 12,
+      "so": 7,
+      "distributor": 5,
+      "end_user": 10,
+      "origins": [
+        {
+          "nama": "GPP SRAGEN",
+          "ton": 179.0
+        },
+        {
+          "nama": "GPP KARANGANYAR",
+          "ton": 80.0
+        }
+      ]
+    },
+    {
+      "kode": 3319,
+      "nama": "Kudus",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 249.0,
+      "rows": 17,
+      "so": 7,
+      "distributor": 2,
+      "end_user": 6,
+      "origins": [
+        {
+          "nama": "KUDUS - KALIWUNGU",
+          "ton": 249.0
+        }
+      ]
+    },
+    {
+      "kode": 1112,
+      "nama": "Aceh Barat Daya",
+      "provinsi": "Aceh",
+      "status": "cross_region",
+      "outstanding": 235.0,
+      "rows": 7,
+      "so": 4,
+      "distributor": 3,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "Blang Pidie",
+          "ton": 170.0
+        },
+        {
+          "nama": "Nagan Raya",
+          "ton": 65.0
+        }
+      ]
+    },
+    {
+      "kode": 3210,
+      "nama": "Majalengka",
+      "provinsi": "Jawa Barat",
+      "status": "cross_region",
+      "outstanding": 233.0,
+      "rows": 26,
+      "so": 17,
+      "distributor": 8,
+      "end_user": 17,
+      "origins": [
+        {
+          "nama": "MJL 1DAWUAN",
+          "ton": 117.0
+        },
+        {
+          "nama": "KNG 2DARMA",
+          "ton": 116.0
+        }
+      ]
+    },
+    {
+      "kode": 7405,
+      "nama": "Konawe Selatan",
+      "provinsi": "Sulawesi Tenggara",
+      "status": "cross_region",
+      "outstanding": 230.0,
+      "rows": 19,
+      "so": 16,
+      "distributor": 2,
+      "end_user": 16,
+      "origins": [
+        {
+          "nama": "GD Tinanggea Konawe Selatan",
+          "ton": 145.0
+        },
+        {
+          "nama": "GD Kendari II",
+          "ton": 85.0
+        }
+      ]
+    },
+    {
+      "kode": 3515,
+      "nama": "Sidoarjo",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 228.4,
+      "rows": 20,
+      "so": 10,
+      "distributor": 4,
+      "end_user": 17,
+      "origins": [
+        {
+          "nama": "Sidoarjo - Krian",
+          "ton": 228.4
+        }
+      ]
+    },
+    {
+      "kode": 5201,
+      "nama": "Lombok Barat",
+      "provinsi": "Nusa Tenggara Barat",
+      "status": "local",
+      "outstanding": 228.0,
+      "rows": 13,
+      "so": 6,
+      "distributor": 3,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "GD Lombok Barat Serumbung C",
+          "ton": 161.0
+        },
+        {
+          "nama": "GD Lombok Barat Serumbung Cemara",
+          "ton": 67.0
+        }
+      ]
+    },
+    {
+      "kode": 3324,
+      "nama": "Kendal",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 226.0,
+      "rows": 19,
+      "so": 11,
+      "distributor": 7,
+      "end_user": 15,
+      "origins": [
+        {
+          "nama": "BGR JENARSARI",
+          "ton": 226.0
+        }
+      ]
+    },
+    {
+      "kode": 3203,
+      "nama": "Cianjur",
+      "provinsi": "Jawa Barat",
+      "status": "local",
+      "outstanding": 217.0,
+      "rows": 22,
+      "so": 19,
+      "distributor": 8,
+      "end_user": 16,
+      "origins": [
+        {
+          "nama": "CJR 1PASIRHAYAM",
+          "ton": 137.0
+        },
+        {
+          "nama": "CJR 3BOJONG",
+          "ton": 74.0
+        },
+        {
+          "nama": "CJR 4SINDANGBARANG2",
+          "ton": 6.0
+        }
+      ]
+    },
+    {
+      "kode": 3507,
+      "nama": "Malang",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 216.0,
+      "rows": 28,
+      "so": 15,
+      "distributor": 7,
+      "end_user": 27,
+      "origins": [
+        {
+          "nama": "GPP Malang - Pakisaji",
+          "ton": 134.0
+        },
+        {
+          "nama": "Malang - Singosari",
+          "ton": 82.0
+        }
+      ]
+    },
+    {
+      "kode": 1202,
+      "nama": "Tapanuli Utara",
+      "provinsi": "Sumatera Utara",
+      "status": "local",
+      "outstanding": 215.0,
+      "rows": 13,
+      "so": 6,
+      "distributor": 4,
+      "end_user": 10,
+      "origins": [
+        {
+          "nama": "Tapanuli Utara",
+          "ton": 215.0
+        }
+      ]
+    },
+    {
+      "kode": 3520,
+      "nama": "Magetan",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 212.5,
+      "rows": 17,
+      "so": 10,
+      "distributor": 6,
+      "end_user": 14,
+      "origins": [
+        {
+          "nama": "Magetan - Maospati",
+          "ton": 212.5
+        }
+      ]
+    },
+    {
+      "kode": 3322,
+      "nama": "Semarang",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 212.0,
+      "rows": 32,
+      "so": 11,
+      "distributor": 5,
+      "end_user": 17,
+      "origins": [
+        {
+          "nama": "SEMARANG - KALIKUNING",
+          "ton": 212.0
+        }
+      ]
+    },
+    {
+      "kode": 7307,
+      "nama": "Sinjai",
+      "provinsi": "Sulawesi Selatan",
+      "status": "local",
+      "outstanding": 210.0,
+      "rows": 13,
+      "so": 6,
+      "distributor": 3,
+      "end_user": 6,
+      "origins": [
+        {
+          "nama": "GD Sinjai I",
+          "ton": 210.0
+        }
+      ]
+    },
+    {
+      "kode": 3309,
+      "nama": "Boyolali",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 203.0,
+      "rows": 22,
+      "so": 12,
+      "distributor": 8,
+      "end_user": 18,
+      "origins": [
+        {
+          "nama": "BOYOLALI - MOJOSONGO",
+          "ton": 203.0
+        }
+      ]
+    },
+    {
+      "kode": 1812,
+      "nama": "Tulang Bawang Barat",
+      "provinsi": "Lampung",
+      "status": "no_warehouse",
+      "outstanding": 203.0,
+      "rows": 6,
+      "so": 6,
+      "distributor": 2,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GD Unit 8 Tulang Bawang",
+          "ton": 203.0
+        }
+      ]
+    },
+    {
+      "kode": 3503,
+      "nama": "Trenggalek",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 197.3,
+      "rows": 19,
+      "so": 16,
+      "distributor": 6,
+      "end_user": 15,
+      "origins": [
+        {
+          "nama": "Trenggalek - Durenan",
+          "ton": 132.1
+        },
+        {
+          "nama": "Trenggalek - Karangan",
+          "ton": 65.2
+        }
+      ]
+    },
+    {
+      "kode": 3318,
+      "nama": "Pati",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 194.4,
+      "rows": 26,
+      "so": 12,
+      "distributor": 7,
+      "end_user": 15,
+      "origins": [
+        {
+          "nama": "GPP PATI",
+          "ton": 194.4
+        }
+      ]
+    },
+    {
+      "kode": 7208,
+      "nama": "Parigi Moutong",
+      "provinsi": "Sulawesi Tengah",
+      "status": "local",
+      "outstanding": 190.0,
+      "rows": 7,
+      "so": 7,
+      "distributor": 3,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "GD PARIGI PARIMO",
+          "ton": 100.0
+        },
+        {
+          "nama": "GD Kayu Agung Parimo",
+          "ton": 90.0
+        }
+      ]
+    },
+    {
+      "kode": 7313,
+      "nama": "Wajo",
+      "provinsi": "Sulawesi Selatan",
+      "status": "local",
+      "outstanding": 190.0,
+      "rows": 9,
+      "so": 8,
+      "distributor": 5,
+      "end_user": 9,
+      "origins": [
+        {
+          "nama": "GD Tana Sitolo Wajo",
+          "ton": 130.0
+        },
+        {
+          "nama": "GD Pammana Wajo",
+          "ton": 60.0
+        }
+      ]
+    },
+    {
+      "kode": 3321,
+      "nama": "Demak",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 184.0,
+      "rows": 12,
+      "so": 11,
+      "distributor": 6,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "DEMAK 1 - MRANAK",
+          "ton": 164.0
+        },
+        {
+          "nama": "GUDANG DEMAK 2 KARANGAWEN",
+          "ton": 20.0
+        }
+      ]
+    },
+    {
+      "kode": 7210,
+      "nama": "Sigi",
+      "provinsi": "Sulawesi Tengah",
+      "status": "no_warehouse",
+      "outstanding": 184.0,
+      "rows": 8,
+      "so": 8,
+      "distributor": 2,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "GD GPP Taipa Palu",
+          "ton": 184.0
+        }
+      ]
+    },
+    {
+      "kode": 3516,
+      "nama": "Mojokerto",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 184.0,
+      "rows": 4,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "GPP Mojokerto - Sooko",
+          "ton": 184.0
+        }
+      ]
+    },
+    {
+      "kode": 7202,
+      "nama": "Poso",
+      "provinsi": "Sulawesi Tengah",
+      "status": "cross_region",
+      "outstanding": 182.8,
+      "rows": 8,
+      "so": 8,
+      "distributor": 3,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "GD Poso",
+          "ton": 120.0
+        },
+        {
+          "nama": "GD GPP Taipa Palu",
+          "ton": 44.0
+        },
+        {
+          "nama": "GD Palu II",
+          "ton": 18.8
+        }
+      ]
+    },
+    {
+      "kode": 3308,
+      "nama": "Magelang",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 182.0,
+      "rows": 19,
+      "so": 10,
+      "distributor": 8,
+      "end_user": 17,
+      "origins": [
+        {
+          "nama": "GPP MAGELANG",
+          "ton": 182.0
+        }
+      ]
+    },
+    {
+      "kode": 3305,
+      "nama": "Kebumen",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 177.0,
+      "rows": 18,
+      "so": 11,
+      "distributor": 5,
+      "end_user": 12,
+      "origins": [
+        {
+          "nama": "GPP KEBUMEN",
+          "ton": 177.0
+        }
+      ]
+    },
+    {
+      "kode": 3328,
+      "nama": "Tegal",
+      "provinsi": "Jawa Tengah",
+      "status": "cross_region",
+      "outstanding": 176.5,
+      "rows": 20,
+      "so": 16,
+      "distributor": 10,
+      "end_user": 13,
+      "origins": [
+        {
+          "nama": "TEGAL PURWAHAMBA 2",
+          "ton": 114.5
+        },
+        {
+          "nama": "GPP BREBES",
+          "ton": 62.0
+        }
+      ]
+    },
+    {
+      "kode": 6304,
+      "nama": "Barito Kuala",
+      "provinsi": "Kalimantan Selatan",
+      "status": "local",
+      "outstanding": 176.0,
+      "rows": 29,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 29,
+      "origins": [
+        {
+          "nama": "GD Barito Kuala II",
+          "ton": 176.0
+        }
+      ]
+    },
+    {
+      "kode": 3206,
+      "nama": "Tasikmalaya",
+      "provinsi": "Jawa Barat",
+      "status": "local",
+      "outstanding": 174.0,
+      "rows": 14,
+      "so": 13,
+      "distributor": 5,
+      "end_user": 12,
+      "origins": [
+        {
+          "nama": "TSM 1AWIPARI",
+          "ton": 129.0
+        },
+        {
+          "nama": "TSM 2CIPATUJAH",
+          "ton": 45.0
+        }
+      ]
+    },
+    {
+      "kode": 3312,
+      "nama": "Wonogiri",
+      "provinsi": "Jawa Tengah",
+      "status": "cross_region",
+      "outstanding": 173.0,
+      "rows": 16,
+      "so": 16,
+      "distributor": 9,
+      "end_user": 14,
+      "origins": [
+        {
+          "nama": "BGR NGADIROJO, WONOGIRI",
+          "ton": 133.0
+        },
+        {
+          "nama": "GPP SUKOHARJO",
+          "ton": 40.0
+        }
+      ]
+    },
+    {
+      "kode": 3301,
+      "nama": "Cilacap",
+      "provinsi": "Jawa Tengah",
+      "status": "cross_region",
+      "outstanding": 171.0,
+      "rows": 12,
+      "so": 11,
+      "distributor": 5,
+      "end_user": 10,
+      "origins": [
+        {
+          "nama": "GD PSP CILACAP",
+          "ton": 68.0
+        },
+        {
+          "nama": "BANYUMAS WANGON 2",
+          "ton": 60.0
+        },
+        {
+          "nama": "CILACAP - KESUGIHAN",
+          "ton": 43.0
+        }
+      ]
+    },
+    {
+      "kode": 1305,
+      "nama": "Padang Pariaman",
+      "provinsi": "Sumatera Barat",
+      "status": "cross_region",
+      "outstanding": 168.0,
+      "rows": 8,
+      "so": 5,
+      "distributor": 4,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "GPP Rawang",
+          "ton": 120.0
+        },
+        {
+          "nama": "GD PSP Padang Pariaman",
+          "ton": 48.0
+        }
+      ]
+    },
+    {
+      "kode": 3209,
+      "nama": "Cirebon",
+      "provinsi": "Jawa Barat",
+      "status": "local",
+      "outstanding": 167.5,
+      "rows": 14,
+      "so": 7,
+      "distributor": 5,
+      "end_user": 11,
+      "origins": [
+        {
+          "nama": "CBN 3MUNDU2",
+          "ton": 105.5
+        },
+        {
+          "nama": "CBN 1KEDAWUNG",
+          "ton": 40.0
+        },
+        {
+          "nama": "CBN 4PLUMBON",
+          "ton": 22.0
+        }
+      ]
+    },
+    {
+      "kode": 3604,
+      "nama": "Serang",
+      "provinsi": "Banten",
+      "status": "no_warehouse",
+      "outstanding": 163.0,
+      "rows": 15,
+      "so": 5,
+      "distributor": 4,
+      "end_user": 15,
+      "origins": [
+        {
+          "nama": "SRG 1SUMURPECUNG",
+          "ton": 163.0
+        }
+      ]
+    },
+    {
+      "kode": 1301,
+      "nama": "Pesisir Selatan",
+      "provinsi": "Sumatera Barat",
+      "status": "cross_region",
+      "outstanding": 162.0,
+      "rows": 12,
+      "so": 12,
+      "distributor": 5,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "GD Painan",
+          "ton": 152.0
+        },
+        {
+          "nama": "Lini II PIM Padang",
+          "ton": 10.0
+        }
+      ]
+    },
+    {
+      "kode": 1705,
+      "nama": "Seluma",
+      "provinsi": "Bengkulu",
+      "status": "no_warehouse",
+      "outstanding": 160.0,
+      "rows": 7,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "GPP BENGKULU",
+          "ton": 160.0
+        }
+      ]
+    },
+    {
+      "kode": 3306,
+      "nama": "Purworejo",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 158.0,
+      "rows": 25,
+      "so": 13,
+      "distributor": 5,
+      "end_user": 14,
+      "origins": [
+        {
+          "nama": "GPP PURWOREJO",
+          "ton": 158.0
+        }
+      ]
+    },
+    {
+      "kode": 6108,
+      "nama": "Landak",
+      "provinsi": "Kalimantan Barat",
+      "status": "no_warehouse",
+      "outstanding": 153.0,
+      "rows": 18,
+      "so": 15,
+      "distributor": 3,
+      "end_user": 17,
+      "origins": [
+        {
+          "nama": "Pontianak III",
+          "ton": 145.0
+        },
+        {
+          "nama": "Pontianak II",
+          "ton": 8.0
+        }
+      ]
+    },
+    {
+      "kode": 3512,
+      "nama": "Situbondo",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 152.0,
+      "rows": 14,
+      "so": 11,
+      "distributor": 6,
+      "end_user": 9,
+      "origins": [
+        {
+          "nama": "GPP Situbondo - Kalibagor",
+          "ton": 85.0
+        },
+        {
+          "nama": "Situbondo - Panji",
+          "ton": 67.0
+        }
+      ]
+    },
+    {
+      "kode": 7302,
+      "nama": "Bulukumba",
+      "provinsi": "Sulawesi Selatan",
+      "status": "local",
+      "outstanding": 151.0,
+      "rows": 10,
+      "so": 8,
+      "distributor": 7,
+      "end_user": 9,
+      "origins": [
+        {
+          "nama": "GD Bulukumba I",
+          "ton": 151.0
+        }
+      ]
+    },
+    {
+      "kode": 3603,
+      "nama": "Tangerang",
+      "provinsi": "Banten",
+      "status": "local",
+      "outstanding": 150.0,
+      "rows": 17,
+      "so": 3,
+      "distributor": 2,
+      "end_user": 14,
+      "origins": [
+        {
+          "nama": "MAUK 2",
+          "ton": 150.0
+        }
+      ]
+    },
+    {
+      "kode": 7315,
+      "nama": "Pinrang",
+      "provinsi": "Sulawesi Selatan",
+      "status": "local",
+      "outstanding": 149.0,
+      "rows": 11,
+      "so": 3,
+      "distributor": 2,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "GD Pinrang I",
+          "ton": 149.0
+        }
+      ]
+    },
+    {
+      "kode": 6101,
+      "nama": "Sambas",
+      "provinsi": "Kalimantan Barat",
+      "status": "local",
+      "outstanding": 148.0,
+      "rows": 21,
+      "so": 7,
+      "distributor": 3,
+      "end_user": 14,
+      "origins": [
+        {
+          "nama": "GPP Sintete Sambas",
+          "ton": 128.0
+        },
+        {
+          "nama": "Sintete Sambas II",
+          "ton": 20.0
+        }
+      ]
+    },
+    {
+      "kode": 1218,
+      "nama": "Serdang Bedagai",
+      "provinsi": "Sumatera Utara",
+      "status": "local",
+      "outstanding": 146.3,
+      "rows": 9,
+      "so": 8,
+      "distributor": 2,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "Serdang Bedagai",
+          "ton": 146.3
+        }
+      ]
+    },
+    {
+      "kode": 5108,
+      "nama": "Buleleng",
+      "provinsi": "Bali",
+      "status": "local",
+      "outstanding": 144.5,
+      "rows": 5,
+      "so": 4,
+      "distributor": 2,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "GD TEMUKUS BULELENG",
+          "ton": 144.5
+        }
+      ]
+    },
+    {
+      "kode": 1605,
+      "nama": "Musi Rawas",
+      "provinsi": "Sumatera Selatan",
+      "status": "no_warehouse",
+      "outstanding": 140.0,
+      "rows": 8,
+      "so": 6,
+      "distributor": 4,
+      "end_user": 6,
+      "origins": [
+        {
+          "nama": "GD Lubuk Linggau",
+          "ton": 140.0
+        }
+      ]
+    },
+    {
+      "kode": 1105,
+      "nama": "Aceh Barat",
+      "provinsi": "Aceh",
+      "status": "local",
+      "outstanding": 140.0,
+      "rows": 6,
+      "so": 3,
+      "distributor": 2,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "Meulaboh",
+          "ton": 140.0
+        }
+      ]
+    },
+    {
+      "kode": 1111,
+      "nama": "Bireuen",
+      "provinsi": "Aceh",
+      "status": "no_warehouse",
+      "outstanding": 140.0,
+      "rows": 10,
+      "so": 3,
+      "distributor": 2,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "Lhokseumawe",
+          "ton": 140.0
+        }
+      ]
+    },
+    {
+      "kode": 7309,
+      "nama": "Maros",
+      "provinsi": "Sulawesi Selatan",
+      "status": "no_warehouse",
+      "outstanding": 130.0,
+      "rows": 10,
+      "so": 7,
+      "distributor": 4,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "GD Makassar III",
+          "ton": 130.0
+        }
+      ]
+    },
+    {
+      "kode": 3204,
+      "nama": "Bandung",
+      "provinsi": "Jawa Barat",
+      "status": "local",
+      "outstanding": 130.0,
+      "rows": 19,
+      "so": 6,
+      "distributor": 3,
+      "end_user": 11,
+      "origins": [
+        {
+          "nama": "BANDUNG - CIPARAY",
+          "ton": 115.0
+        },
+        {
+          "nama": "BDG 1NAGREG",
+          "ton": 15.0
+        }
+      ]
+    },
+    {
+      "kode": 3201,
+      "nama": "Bogor",
+      "provinsi": "Jawa Barat",
+      "status": "cross_region",
+      "outstanding": 130.0,
+      "rows": 18,
+      "so": 15,
+      "distributor": 5,
+      "end_user": 17,
+      "origins": [
+        {
+          "nama": "BGR 4PARUNG",
+          "ton": 94.0
+        },
+        {
+          "nama": "BKS 2CIBARUSAH",
+          "ton": 36.0
+        }
+      ]
+    },
+    {
+      "kode": 3216,
+      "nama": "Bekasi",
+      "provinsi": "Jawa Barat",
+      "status": "local",
+      "outstanding": 129.0,
+      "rows": 14,
+      "so": 12,
+      "distributor": 5,
+      "end_user": 11,
+      "origins": [
+        {
+          "nama": "BKS CIKARANG",
+          "ton": 129.0
+        }
+      ]
+    },
+    {
+      "kode": 3211,
+      "nama": "Sumedang",
+      "provinsi": "Jawa Barat",
+      "status": "local",
+      "outstanding": 121.0,
+      "rows": 34,
+      "so": 6,
+      "distributor": 2,
+      "end_user": 19,
+      "origins": [
+        {
+          "nama": "SMD 1PASEH",
+          "ton": 121.0
+        }
+      ]
+    },
+    {
+      "kode": 7305,
+      "nama": "Takalar",
+      "provinsi": "Sulawesi Selatan",
+      "status": "cross_region",
+      "outstanding": 120.0,
+      "rows": 17,
+      "so": 7,
+      "distributor": 4,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "GD Takalar II",
+          "ton": 60.0
+        },
+        {
+          "nama": "GD Takalar I",
+          "ton": 60.0
+        }
+      ]
+    },
+    {
+      "kode": 1611,
+      "nama": "Empat Lawang",
+      "provinsi": "Sumatera Selatan",
+      "status": "no_warehouse",
+      "outstanding": 118.0,
+      "rows": 18,
+      "so": 6,
+      "distributor": 1,
+      "end_user": 9,
+      "origins": [
+        {
+          "nama": "GD LAHAT",
+          "ton": 118.0
+        }
+      ]
+    },
+    {
+      "kode": 7606,
+      "nama": "Mamuju Tengah",
+      "provinsi": "Sulawesi Barat",
+      "status": "no_warehouse",
+      "outstanding": 118.0,
+      "rows": 8,
+      "so": 6,
+      "distributor": 2,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "GD Mamuju",
+          "ton": 78.0
+        },
+        {
+          "nama": "GD Mamuju Utara",
+          "ton": 40.0
+        }
+      ]
+    },
+    {
+      "kode": 6107,
+      "nama": "Bengkayang",
+      "provinsi": "Kalimantan Barat",
+      "status": "no_warehouse",
+      "outstanding": 117.5,
+      "rows": 9,
+      "so": 8,
+      "distributor": 3,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "Pontianak III",
+          "ton": 65.0
+        },
+        {
+          "nama": "Sintete Sambas II",
+          "ton": 32.0
+        },
+        {
+          "nama": "GPP Sintete Sambas",
+          "ton": 20.5
+        }
+      ]
+    },
+    {
+      "kode": 3311,
+      "nama": "Sukoharjo",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 115.0,
+      "rows": 15,
+      "so": 10,
+      "distributor": 5,
+      "end_user": 9,
+      "origins": [
+        {
+          "nama": "GPP SUKOHARJO",
+          "ton": 115.0
+        }
+      ]
+    },
+    {
+      "kode": 3326,
+      "nama": "Pekalongan",
+      "provinsi": "Jawa Tengah",
+      "status": "no_warehouse",
+      "outstanding": 114.0,
+      "rows": 25,
+      "so": 10,
+      "distributor": 3,
+      "end_user": 13,
+      "origins": [
+        {
+          "nama": "GPP PEKALONGAN",
+          "ton": 114.0
+        }
+      ]
+    },
+    {
+      "kode": 1606,
+      "nama": "Musi Banyuasin",
+      "provinsi": "Sumatera Selatan",
+      "status": "no_warehouse",
+      "outstanding": 112.0,
+      "rows": 2,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GD TAA 2",
+          "ton": 112.0
+        }
+      ]
+    },
+    {
+      "kode": 1306,
+      "nama": "Agam",
+      "provinsi": "Sumatera Barat",
+      "status": "no_warehouse",
+      "outstanding": 111.0,
+      "rows": 12,
+      "so": 12,
+      "distributor": 5,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "GPP Bukit Tinggi",
+          "ton": 46.0
+        },
+        {
+          "nama": "GD PSP Padang Pariaman",
+          "ton": 45.0
+        },
+        {
+          "nama": "Pasaman Barat",
+          "ton": 20.0
+        }
+      ]
+    },
+    {
+      "kode": 3212,
+      "nama": "Indramayu",
+      "provinsi": "Jawa Barat",
+      "status": "local",
+      "outstanding": 111.0,
+      "rows": 11,
+      "so": 10,
+      "distributor": 7,
+      "end_user": 9,
+      "origins": [
+        {
+          "nama": "IDM 2JATIBARANG1",
+          "ton": 65.0
+        },
+        {
+          "nama": "IDM 1SUKRA",
+          "ton": 46.0
+        }
+      ]
+    },
+    {
+      "kode": 3325,
+      "nama": "Batang",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 110.0,
+      "rows": 12,
+      "so": 5,
+      "distributor": 5,
+      "end_user": 12,
+      "origins": [
+        {
+          "nama": "BATANG - KASEPUHAN",
+          "ton": 110.0
+        }
+      ]
+    },
+    {
+      "kode": 7310,
+      "nama": "Pangkajene Dan Kepulauan",
+      "provinsi": "Sulawesi Selatan",
+      "status": "local",
+      "outstanding": 110.0,
+      "rows": 7,
+      "so": 2,
+      "distributor": 2,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "GD Pangkep I",
+          "ton": 110.0
+        }
+      ]
+    },
+    {
+      "kode": 7304,
+      "nama": "Jeneponto",
+      "provinsi": "Sulawesi Selatan",
+      "status": "local",
+      "outstanding": 107.0,
+      "rows": 8,
+      "so": 5,
+      "distributor": 3,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "GD Jeneponto I",
+          "ton": 107.0
+        }
+      ]
+    },
+    {
+      "kode": 1206,
+      "nama": "Karo",
+      "provinsi": "Sumatera Utara",
+      "status": "local",
+      "outstanding": 102.0,
+      "rows": 7,
+      "so": 6,
+      "distributor": 3,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "Tanah Karo",
+          "ton": 102.0
+        }
+      ]
+    },
+    {
+      "kode": 1809,
+      "nama": "Pesawaran",
+      "provinsi": "Lampung",
+      "status": "cross_region",
+      "outstanding": 101.0,
+      "rows": 9,
+      "so": 9,
+      "distributor": 4,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "Gd Pesawaran",
+          "ton": 80.0
+        },
+        {
+          "nama": "GD BRANTI TEGINENENG",
+          "ton": 12.0
+        },
+        {
+          "nama": "GD PADI MAS",
+          "ton": 9.0
+        }
+      ]
+    },
+    {
+      "kode": 3302,
+      "nama": "Banyumas",
+      "provinsi": "Jawa Tengah",
+      "status": "cross_region",
+      "outstanding": 101.0,
+      "rows": 14,
+      "so": 8,
+      "distributor": 6,
+      "end_user": 14,
+      "origins": [
+        {
+          "nama": "BANYUMAS WANGON 2",
+          "ton": 89.0
+        },
+        {
+          "nama": "GPP KEBUMEN",
+          "ton": 12.0
+        }
+      ]
+    },
+    {
+      "kode": 6301,
+      "nama": "Tanah Laut",
+      "provinsi": "Kalimantan Selatan",
+      "status": "local",
+      "outstanding": 100.8,
+      "rows": 15,
+      "so": 3,
+      "distributor": 1,
+      "end_user": 14,
+      "origins": [
+        {
+          "nama": "GD Tanah Laut I",
+          "ton": 100.8
+        }
+      ]
+    },
+    {
+      "kode": 3202,
+      "nama": "Sukabumi",
+      "provinsi": "Jawa Barat",
+      "status": "cross_region",
+      "outstanding": 100.5,
+      "rows": 20,
+      "so": 17,
+      "distributor": 4,
+      "end_user": 17,
+      "origins": [
+        {
+          "nama": "SBM 1CIBOLANG",
+          "ton": 45.0
+        },
+        {
+          "nama": "SBM 4CIBADAK",
+          "ton": 39.5
+        },
+        {
+          "nama": "SBM 3SURADE",
+          "ton": 16.0
+        }
+      ]
+    },
+    {
+      "kode": 3217,
+      "nama": "Bandung Barat",
+      "provinsi": "Jawa Barat",
+      "status": "local",
+      "outstanding": 100.0,
+      "rows": 13,
+      "so": 9,
+      "distributor": 5,
+      "end_user": 10,
+      "origins": [
+        {
+          "nama": "BANDUNG BARAT",
+          "ton": 100.0
+        }
+      ]
+    },
+    {
+      "kode": 7311,
+      "nama": "Barru",
+      "provinsi": "Sulawesi Selatan",
+      "status": "local",
+      "outstanding": 99.5,
+      "rows": 5,
+      "so": 2,
+      "distributor": 2,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "GD Barru I",
+          "ton": 99.5
+        }
+      ]
+    },
+    {
+      "kode": 1211,
+      "nama": "Dairi",
+      "provinsi": "Sumatera Utara",
+      "status": "local",
+      "outstanding": 98.0,
+      "rows": 11,
+      "so": 9,
+      "distributor": 5,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "Sidikalang",
+          "ton": 76.0
+        },
+        {
+          "nama": "Sidikalang II",
+          "ton": 15.0
+        },
+        {
+          "nama": "Dairi",
+          "ton": 7.0
+        }
+      ]
+    },
+    {
+      "kode": 1501,
+      "nama": "Kerinci",
+      "provinsi": "Jambi",
+      "status": "no_warehouse",
+      "outstanding": 95.5,
+      "rows": 13,
+      "so": 3,
+      "distributor": 2,
+      "end_user": 11,
+      "origins": [
+        {
+          "nama": "Gd Kerinci",
+          "ton": 95.5
+        }
+      ]
+    },
+    {
+      "kode": 3402,
+      "nama": "Bantul",
+      "provinsi": "Daerah Istimewa Yogyakarta",
+      "status": "cross_region",
+      "outstanding": 94.0,
+      "rows": 12,
+      "so": 7,
+      "distributor": 3,
+      "end_user": 10,
+      "origins": [
+        {
+          "nama": "GPP SLEMAN",
+          "ton": 94.0
+        }
+      ]
+    },
+    {
+      "kode": 6203,
+      "nama": "Kapuas",
+      "provinsi": "Kalimantan Tengah",
+      "status": "cross_region",
+      "outstanding": 92.2,
+      "rows": 10,
+      "so": 4,
+      "distributor": 2,
+      "end_user": 10,
+      "origins": [
+        {
+          "nama": "Kapuas",
+          "ton": 64.0
+        },
+        {
+          "nama": "Pulang Pisau II",
+          "ton": 28.1
+        }
+      ]
+    },
+    {
+      "kode": 3208,
+      "nama": "Kuningan",
+      "provinsi": "Jawa Barat",
+      "status": "local",
+      "outstanding": 91.0,
+      "rows": 14,
+      "so": 9,
+      "distributor": 3,
+      "end_user": 12,
+      "origins": [
+        {
+          "nama": "KNG 1LEBAKWANGI",
+          "ton": 58.0
+        },
+        {
+          "nama": "KNG 2DARMA",
+          "ton": 33.0
+        }
+      ]
+    },
+    {
+      "kode": 6402,
+      "nama": "Kutai Kartanegara",
+      "provinsi": "Kalimantan Timur",
+      "status": "no_warehouse",
+      "outstanding": 90.4,
+      "rows": 11,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 11,
+      "origins": [
+        {
+          "nama": "GD Samarinda II",
+          "ton": 90.4
+        }
+      ]
+    },
+    {
+      "kode": 1813,
+      "nama": "Pesisir Barat",
+      "provinsi": "Lampung",
+      "status": "no_warehouse",
+      "outstanding": 90.0,
+      "rows": 6,
+      "so": 5,
+      "distributor": 3,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GPP SEKINCAU",
+          "ton": 63.0
+        },
+        {
+          "nama": "GPP PRINGSEWU",
+          "ton": 27.0
+        }
+      ]
+    },
+    {
+      "kode": 1205,
+      "nama": "Langkat",
+      "provinsi": "Sumatera Utara",
+      "status": "no_warehouse",
+      "outstanding": 90.0,
+      "rows": 11,
+      "so": 8,
+      "distributor": 3,
+      "end_user": 11,
+      "origins": [
+        {
+          "nama": "Binjai",
+          "ton": 90.0
+        }
+      ]
+    },
+    {
+      "kode": 3207,
+      "nama": "Ciamis",
+      "provinsi": "Jawa Barat",
+      "status": "cross_region",
+      "outstanding": 89.0,
+      "rows": 17,
+      "so": 14,
+      "distributor": 7,
+      "end_user": 16,
+      "origins": [
+        {
+          "nama": "Ciamis - Cimaragas",
+          "ton": 74.0
+        },
+        {
+          "nama": "GPP Banjar",
+          "ton": 15.0
+        }
+      ]
+    },
+    {
+      "kode": 7203,
+      "nama": "Donggala",
+      "provinsi": "Sulawesi Tengah",
+      "status": "no_warehouse",
+      "outstanding": 88.9,
+      "rows": 8,
+      "so": 8,
+      "distributor": 3,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "GD GPP Taipa Palu",
+          "ton": 58.4
+        },
+        {
+          "nama": "GD Palu II",
+          "ton": 30.6
+        }
+      ]
+    },
+    {
+      "kode": 1502,
+      "nama": "Merangin",
+      "provinsi": "Jambi",
+      "status": "local",
+      "outstanding": 88.0,
+      "rows": 6,
+      "so": 5,
+      "distributor": 3,
+      "end_user": 6,
+      "origins": [
+        {
+          "nama": "GUDANG MERANGIN",
+          "ton": 88.0
+        }
+      ]
+    },
+    {
+      "kode": 3528,
+      "nama": "Pamekasan",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 87.0,
+      "rows": 14,
+      "so": 9,
+      "distributor": 6,
+      "end_user": 10,
+      "origins": [
+        {
+          "nama": "Pamekasan - Larangan",
+          "ton": 47.0
+        },
+        {
+          "nama": "GPP Pamekasan - Nyalaran",
+          "ton": 27.0
+        },
+        {
+          "nama": "Pamekasan - Galis",
+          "ton": 13.0
+        }
+      ]
+    },
+    {
+      "kode": 3303,
+      "nama": "Purbalingga",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 86.0,
+      "rows": 12,
+      "so": 6,
+      "distributor": 5,
+      "end_user": 11,
+      "origins": [
+        {
+          "nama": "BGR BOJONG, PURBALINGGA",
+          "ton": 86.0
+        }
+      ]
+    },
+    {
+      "kode": 7406,
+      "nama": "Bombana",
+      "provinsi": "Sulawesi Tenggara",
+      "status": "no_warehouse",
+      "outstanding": 85.0,
+      "rows": 8,
+      "so": 3,
+      "distributor": 2,
+      "end_user": 6,
+      "origins": [
+        {
+          "nama": "GD Tinanggea Konawe Selatan",
+          "ton": 85.0
+        }
+      ]
+    },
+    {
+      "kode": 7212,
+      "nama": "Morowali Utara",
+      "provinsi": "Sulawesi Tengah",
+      "status": "no_warehouse",
+      "outstanding": 85.0,
+      "rows": 5,
+      "so": 5,
+      "distributor": 1,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "GD Palu II",
+          "ton": 50.0
+        },
+        {
+          "nama": "GD Morowali I",
+          "ton": 20.0
+        },
+        {
+          "nama": "GD Luwuk Banggai I",
+          "ton": 15.0
+        }
+      ]
+    },
+    {
+      "kode": 3529,
+      "nama": "Sumenep",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 85.0,
+      "rows": 8,
+      "so": 4,
+      "distributor": 4,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "Sumenep - Bluto",
+          "ton": 48.0
+        },
+        {
+          "nama": "GPP Sumenep - Kalianget",
+          "ton": 30.0
+        },
+        {
+          "nama": "Sumenep - Saronggi",
+          "ton": 7.0
+        }
+      ]
+    },
+    {
+      "kode": 1220,
+      "nama": "Padang Lawas Utara",
+      "provinsi": "Sumatera Utara",
+      "status": "no_warehouse",
+      "outstanding": 84.0,
+      "rows": 7,
+      "so": 4,
+      "distributor": 3,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "Padang Lawas",
+          "ton": 40.0
+        },
+        {
+          "nama": "Padang Sidempuan",
+          "ton": 34.0
+        },
+        {
+          "nama": "Padang Sidempuan II",
+          "ton": 10.0
+        }
+      ]
+    },
+    {
+      "kode": 1311,
+      "nama": "Solok Selatan",
+      "provinsi": "Sumatera Barat",
+      "status": "local",
+      "outstanding": 83.5,
+      "rows": 7,
+      "so": 7,
+      "distributor": 5,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "Solok Selatan",
+          "ton": 83.5
+        }
+      ]
+    },
+    {
+      "kode": 1302,
+      "nama": "Solok",
+      "provinsi": "Sumatera Barat",
+      "status": "local",
+      "outstanding": 80.0,
+      "rows": 5,
+      "so": 5,
+      "distributor": 4,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "SOLOK PSP",
+          "ton": 80.0
+        }
+      ]
+    },
+    {
+      "kode": 1102,
+      "nama": "Aceh Tenggara",
+      "provinsi": "Aceh",
+      "status": "local",
+      "outstanding": 80.0,
+      "rows": 8,
+      "so": 6,
+      "distributor": 4,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "Kutacane",
+          "ton": 80.0
+        }
+      ]
+    },
+    {
+      "kode": 1106,
+      "nama": "Aceh Besar",
+      "provinsi": "Aceh",
+      "status": "local",
+      "outstanding": 80.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Aceh Besar",
+          "ton": 80.0
+        }
+      ]
+    },
+    {
+      "kode": 3307,
+      "nama": "Wonosobo",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 79.0,
+      "rows": 7,
+      "so": 4,
+      "distributor": 3,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "WONOSOBO SAPURAN",
+          "ton": 79.0
+        }
+      ]
+    },
+    {
+      "kode": 1601,
+      "nama": "Ogan Komering Ulu",
+      "provinsi": "Sumatera Selatan",
+      "status": "no_warehouse",
+      "outstanding": 79.0,
+      "rows": 4,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GPP MARTAPURA",
+          "ton": 79.0
+        }
+      ]
+    },
+    {
+      "kode": 6211,
+      "nama": "Pulang Pisau",
+      "provinsi": "Kalimantan Tengah",
+      "status": "local",
+      "outstanding": 79.0,
+      "rows": 4,
+      "so": 4,
+      "distributor": 2,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "Pulang Pisau II",
+          "ton": 79.0
+        }
+      ]
+    },
+    {
+      "kode": 3601,
+      "nama": "Pandeglang",
+      "provinsi": "Banten",
+      "status": "cross_region",
+      "outstanding": 79.0,
+      "rows": 13,
+      "so": 4,
+      "distributor": 4,
+      "end_user": 13,
+      "origins": [
+        {
+          "nama": "RKB 1MALINGPING",
+          "ton": 41.0
+        },
+        {
+          "nama": "BLENDUNG PKC",
+          "ton": 38.0
+        }
+      ]
+    },
+    {
+      "kode": 3323,
+      "nama": "Temanggung",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 77.5,
+      "rows": 11,
+      "so": 6,
+      "distributor": 4,
+      "end_user": 10,
+      "origins": [
+        {
+          "nama": "BGR TEMANGGUNG",
+          "ton": 77.5
+        }
+      ]
+    },
+    {
+      "kode": 7303,
+      "nama": "Bantaeng",
+      "provinsi": "Sulawesi Selatan",
+      "status": "cross_region",
+      "outstanding": 77.0,
+      "rows": 10,
+      "so": 6,
+      "distributor": 4,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "GD Bantaeng",
+          "ton": 63.0
+        },
+        {
+          "nama": "GD Jeneponto I",
+          "ton": 14.0
+        }
+      ]
+    },
+    {
+      "kode": 1114,
+      "nama": "Aceh Jaya",
+      "provinsi": "Aceh",
+      "status": "no_warehouse",
+      "outstanding": 76.0,
+      "rows": 4,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "Meulaboh",
+          "ton": 76.0
+        }
+      ]
+    },
+    {
+      "kode": 7316,
+      "nama": "Enrekang",
+      "provinsi": "Sulawesi Selatan",
+      "status": "local",
+      "outstanding": 74.0,
+      "rows": 5,
+      "so": 5,
+      "distributor": 3,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GD Enrekang I",
+          "ton": 74.0
+        }
+      ]
+    },
+    {
+      "kode": 5104,
+      "nama": "Gianyar",
+      "provinsi": "Bali",
+      "status": "local",
+      "outstanding": 73.0,
+      "rows": 8,
+      "so": 6,
+      "distributor": 3,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "GD Bitera Gianyar",
+          "ton": 73.0
+        }
+      ]
+    },
+    {
+      "kode": 1213,
+      "nama": "Mandailing Natal",
+      "provinsi": "Sumatera Utara",
+      "status": "no_warehouse",
+      "outstanding": 72.5,
+      "rows": 7,
+      "so": 7,
+      "distributor": 2,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "Padang Sidempuan II",
+          "ton": 72.5
+        }
+      ]
+    },
+    {
+      "kode": 1872,
+      "nama": "Kota Metro",
+      "provinsi": "Lampung",
+      "status": "no_warehouse",
+      "outstanding": 72.3,
+      "rows": 8,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "BGR BANDAR JAYA",
+          "ton": 70.3
+        },
+        {
+          "nama": "GD BANDAR JAYA 2",
+          "ton": 2.0
+        }
+      ]
+    },
+    {
+      "kode": 1219,
+      "nama": "Batu Bara",
+      "provinsi": "Sumatera Utara",
+      "status": "no_warehouse",
+      "outstanding": 72.2,
+      "rows": 4,
+      "so": 4,
+      "distributor": 2,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "Asahan",
+          "ton": 72.2
+        }
+      ]
+    },
+    {
+      "kode": 3501,
+      "nama": "Pacitan",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 71.0,
+      "rows": 13,
+      "so": 7,
+      "distributor": 4,
+      "end_user": 13,
+      "origins": [
+        {
+          "nama": "Pacitan - Menadi",
+          "ton": 61.0
+        },
+        {
+          "nama": "Pacitan - Pringkuku",
+          "ton": 10.0
+        }
+      ]
+    },
+    {
+      "kode": 1312,
+      "nama": "Pasaman Barat",
+      "provinsi": "Sumatera Barat",
+      "status": "cross_region",
+      "outstanding": 70.0,
+      "rows": 6,
+      "so": 6,
+      "distributor": 3,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "Pasaman Barat",
+          "ton": 70.0
+        }
+      ]
+    },
+    {
+      "kode": 3304,
+      "nama": "Banjarnegara",
+      "provinsi": "Jawa Tengah",
+      "status": "cross_region",
+      "outstanding": 70.0,
+      "rows": 7,
+      "so": 7,
+      "distributor": 6,
+      "end_user": 6,
+      "origins": [
+        {
+          "nama": "GPP BANJARNEGARA",
+          "ton": 40.0
+        },
+        {
+          "nama": "BGR BOJONG, PURBALINGGA",
+          "ton": 30.0
+        }
+      ]
+    },
+    {
+      "kode": 1806,
+      "nama": "Tanggamus",
+      "provinsi": "Lampung",
+      "status": "no_warehouse",
+      "outstanding": 67.0,
+      "rows": 7,
+      "so": 3,
+      "distributor": 2,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "GPP PRINGSEWU",
+          "ton": 67.0
+        }
+      ]
+    },
+    {
+      "kode": 1810,
+      "nama": "Pringsewu",
+      "provinsi": "Lampung",
+      "status": "local",
+      "outstanding": 67.0,
+      "rows": 9,
+      "so": 4,
+      "distributor": 2,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "GPP PRINGSEWU",
+          "ton": 67.0
+        }
+      ]
+    },
+    {
+      "kode": 6403,
+      "nama": "Berau",
+      "provinsi": "Kalimantan Timur",
+      "status": "local",
+      "outstanding": 67.0,
+      "rows": 10,
+      "so": 3,
+      "distributor": 1,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "GD Berau",
+          "ton": 67.0
+        }
+      ]
+    },
+    {
+      "kode": 7205,
+      "nama": "Buol",
+      "provinsi": "Sulawesi Tengah",
+      "status": "no_warehouse",
+      "outstanding": 64.0,
+      "rows": 5,
+      "so": 5,
+      "distributor": 2,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "GD Toli Toli I",
+          "ton": 64.0
+        }
+      ]
+    },
+    {
+      "kode": 5312,
+      "nama": "Sumba Barat",
+      "provinsi": "Nusa Tenggara Timur",
+      "status": "cross_region",
+      "outstanding": 62.0,
+      "rows": 4,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Waikabubak II",
+          "ton": 62.0
+        }
+      ]
+    },
+    {
+      "kode": 5103,
+      "nama": "Badung",
+      "provinsi": "Bali",
+      "status": "no_warehouse",
+      "outstanding": 61.5,
+      "rows": 5,
+      "so": 5,
+      "distributor": 2,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "GD Kediri Tabanan",
+          "ton": 61.5
+        }
+      ]
+    },
+    {
+      "kode": 5207,
+      "nama": "Sumbawa Barat",
+      "provinsi": "Nusa Tenggara Barat",
+      "status": "no_warehouse",
+      "outstanding": 60.0,
+      "rows": 7,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "GD Alas Sumbawa",
+          "ton": 60.0
+        }
+      ]
+    },
+    {
+      "kode": 1118,
+      "nama": "Pidie Jaya",
+      "provinsi": "Aceh",
+      "status": "no_warehouse",
+      "outstanding": 60.0,
+      "rows": 5,
+      "so": 3,
+      "distributor": 3,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "Sigli",
+          "ton": 60.0
+        }
+      ]
+    },
+    {
+      "kode": 3401,
+      "nama": "Kulon Progo",
+      "provinsi": "Daerah Istimewa Yogyakarta",
+      "status": "cross_region",
+      "outstanding": 59.0,
+      "rows": 10,
+      "so": 8,
+      "distributor": 4,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "WATES - SENTOLO",
+          "ton": 49.0
+        },
+        {
+          "nama": "GPP SLEMAN",
+          "ton": 10.0
+        }
+      ]
+    },
+    {
+      "kode": 3320,
+      "nama": "Jepara",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 59.0,
+      "rows": 13,
+      "so": 6,
+      "distributor": 3,
+      "end_user": 10,
+      "origins": [
+        {
+          "nama": "JEPARA PSP PKG",
+          "ton": 59.0
+        }
+      ]
+    },
+    {
+      "kode": 5101,
+      "nama": "Jembrana",
+      "provinsi": "Bali",
+      "status": "local",
+      "outstanding": 57.7,
+      "rows": 4,
+      "so": 4,
+      "distributor": 1,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "GD PSP Yeh Embang Jembrana",
+          "ton": 57.7
+        }
+      ]
+    },
+    {
+      "kode": 6303,
+      "nama": "Banjar",
+      "provinsi": "Kalimantan Selatan",
+      "status": "cross_region",
+      "outstanding": 57.5,
+      "rows": 7,
+      "so": 4,
+      "distributor": 1,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "GD Indonusa Kong Ex 6",
+          "ton": 57.5
+        }
+      ]
+    },
+    {
+      "kode": 3205,
+      "nama": "Garut",
+      "provinsi": "Jawa Barat",
+      "status": "cross_region",
+      "outstanding": 57.4,
+      "rows": 11,
+      "so": 8,
+      "distributor": 5,
+      "end_user": 10,
+      "origins": [
+        {
+          "nama": "GD BANYURESMI",
+          "ton": 39.0
+        },
+        {
+          "nama": "BDG 1NAGREG",
+          "ton": 18.0
+        },
+        {
+          "nama": "GRT 3CISURUPAN",
+          "ton": 0.4
+        }
+      ]
+    },
+    {
+      "kode": 1703,
+      "nama": "Bengkulu Utara",
+      "provinsi": "Bengkulu",
+      "status": "no_warehouse",
+      "outstanding": 57.0,
+      "rows": 9,
+      "so": 4,
+      "distributor": 3,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "GPP BENGKULU",
+          "ton": 47.0
+        },
+        {
+          "nama": "PSP BENGKULU IV",
+          "ton": 10.0
+        }
+      ]
+    },
+    {
+      "kode": 7604,
+      "nama": "Polewali Mandar",
+      "provinsi": "Sulawesi Barat",
+      "status": "local",
+      "outstanding": 57.0,
+      "rows": 13,
+      "so": 5,
+      "distributor": 2,
+      "end_user": 9,
+      "origins": [
+        {
+          "nama": "GD Polman I",
+          "ton": 57.0
+        }
+      ]
+    },
+    {
+      "kode": 1103,
+      "nama": "Aceh Timur",
+      "provinsi": "Aceh",
+      "status": "no_warehouse",
+      "outstanding": 57.0,
+      "rows": 11,
+      "so": 5,
+      "distributor": 4,
+      "end_user": 10,
+      "origins": [
+        {
+          "nama": "Langsa",
+          "ton": 30.0
+        },
+        {
+          "nama": "Lhokseumawe",
+          "ton": 27.0
+        }
+      ]
+    },
+    {
+      "kode": 3214,
+      "nama": "Purwakarta",
+      "provinsi": "Jawa Barat",
+      "status": "local",
+      "outstanding": 57.0,
+      "rows": 8,
+      "so": 5,
+      "distributor": 4,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "PWK 1SUKATANI",
+          "ton": 57.0
+        }
+      ]
+    },
+    {
+      "kode": 6103,
+      "nama": "Sanggau",
+      "provinsi": "Kalimantan Barat",
+      "status": "local",
+      "outstanding": 56.0,
+      "rows": 5,
+      "so": 5,
+      "distributor": 3,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "Sanggau",
+          "ton": 56.0
+        }
+      ]
+    },
+    {
+      "kode": 1701,
+      "nama": "Bengkulu Selatan",
+      "provinsi": "Bengkulu",
+      "status": "no_warehouse",
+      "outstanding": 55.0,
+      "rows": 9,
+      "so": 4,
+      "distributor": 2,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "PSP BENGKULU IV",
+          "ton": 40.0
+        },
+        {
+          "nama": "GPP BENGKULU",
+          "ton": 15.0
+        }
+      ]
+    },
+    {
+      "kode": 1308,
+      "nama": "Pasaman",
+      "provinsi": "Sumatera Barat",
+      "status": "local",
+      "outstanding": 55.0,
+      "rows": 6,
+      "so": 6,
+      "distributor": 3,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "Panti pasaman",
+          "ton": 30.0
+        },
+        {
+          "nama": "Panti Pasaman II",
+          "ton": 20.0
+        },
+        {
+          "nama": "Pasaman",
+          "ton": 5.0
+        }
+      ]
+    },
+    {
+      "kode": 3404,
+      "nama": "Sleman",
+      "provinsi": "Daerah Istimewa Yogyakarta",
+      "status": "local",
+      "outstanding": 55.0,
+      "rows": 7,
+      "so": 5,
+      "distributor": 3,
+      "end_user": 6,
+      "origins": [
+        {
+          "nama": "GPP SLEMAN",
+          "ton": 55.0
+        }
+      ]
+    },
+    {
+      "kode": 1107,
+      "nama": "Pidie",
+      "provinsi": "Aceh",
+      "status": "local",
+      "outstanding": 55.0,
+      "rows": 3,
+      "so": 3,
+      "distributor": 2,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "Sigli",
+          "ton": 55.0
+        }
+      ]
+    },
+    {
+      "kode": 7602,
+      "nama": "Mamuju",
+      "provinsi": "Sulawesi Barat",
+      "status": "local",
+      "outstanding": 54.0,
+      "rows": 6,
+      "so": 4,
+      "distributor": 3,
+      "end_user": 6,
+      "origins": [
+        {
+          "nama": "GD Mamuju",
+          "ton": 54.0
+        }
+      ]
+    },
+    {
+      "kode": 5102,
+      "nama": "Tabanan",
+      "provinsi": "Bali",
+      "status": "local",
+      "outstanding": 53.9,
+      "rows": 7,
+      "so": 4,
+      "distributor": 3,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "GD Kediri Tabanan",
+          "ton": 53.9
+        }
+      ]
+    },
+    {
+      "kode": 6104,
+      "nama": "Ketapang",
+      "provinsi": "Kalimantan Barat",
+      "status": "local",
+      "outstanding": 53.0,
+      "rows": 10,
+      "so": 4,
+      "distributor": 1,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "Ketapang",
+          "ton": 53.0
+        }
+      ]
+    },
+    {
+      "kode": 7505,
+      "nama": "Gorontalo Utara",
+      "provinsi": "Gorontalo",
+      "status": "cross_region",
+      "outstanding": 50.8,
+      "rows": 5,
+      "so": 5,
+      "distributor": 2,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GD GPP TELAGA GORONTALO",
+          "ton": 30.8
+        },
+        {
+          "nama": "GD GORONTALO UTARA",
+          "ton": 20.0
+        }
+      ]
+    },
+    {
+      "kode": 1212,
+      "nama": "Toba",
+      "provinsi": "Sumatera Utara",
+      "status": "local",
+      "outstanding": 50.0,
+      "rows": 7,
+      "so": 4,
+      "distributor": 3,
+      "end_user": 6,
+      "origins": [
+        {
+          "nama": "Balige",
+          "ton": 50.0
+        }
+      ]
+    },
+    {
+      "kode": 1204,
+      "nama": "Nias",
+      "provinsi": "Sumatera Utara",
+      "status": "no_warehouse",
+      "outstanding": 49.5,
+      "rows": 3,
+      "so": 3,
+      "distributor": 2,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "Nias",
+          "ton": 49.5
+        }
+      ]
+    },
+    {
+      "kode": 1307,
+      "nama": "Lima Puluh Kota",
+      "provinsi": "Sumatera Barat",
+      "status": "no_warehouse",
+      "outstanding": 48.0,
+      "rows": 7,
+      "so": 5,
+      "distributor": 5,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "GD PSP Payakumbuh",
+          "ton": 48.0
+        }
+      ]
+    },
+    {
+      "kode": 1201,
+      "nama": "Tapanuli Tengah",
+      "provinsi": "Sumatera Utara",
+      "status": "local",
+      "outstanding": 48.0,
+      "rows": 4,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "Sibolga II",
+          "ton": 48.0
+        }
+      ]
+    },
+    {
+      "kode": 7204,
+      "nama": "Toli-Toli",
+      "provinsi": "Sulawesi Tengah",
+      "status": "cross_region",
+      "outstanding": 46.0,
+      "rows": 3,
+      "so": 3,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "GD Toli Toli I",
+          "ton": 28.0
+        },
+        {
+          "nama": "GD Palu II",
+          "ton": 18.0
+        }
+      ]
+    },
+    {
+      "kode": 5272,
+      "nama": "Kota Bima",
+      "provinsi": "Nusa Tenggara Barat",
+      "status": "no_warehouse",
+      "outstanding": 45.0,
+      "rows": 4,
+      "so": 3,
+      "distributor": 3,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GD Bima Penaraga",
+          "ton": 38.0
+        },
+        {
+          "nama": "GD Kota Bima Asakota",
+          "ton": 7.0
+        }
+      ]
+    },
+    {
+      "kode": 1175,
+      "nama": "Kota Subulussalam",
+      "provinsi": "Aceh",
+      "status": "local",
+      "outstanding": 45.0,
+      "rows": 3,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "Subulussalam",
+          "ton": 45.0
+        }
+      ]
+    },
+    {
+      "kode": 1507,
+      "nama": "Tanjung Jabung Timur",
+      "provinsi": "Jambi",
+      "status": "no_warehouse",
+      "outstanding": 42.0,
+      "rows": 3,
+      "so": 2,
+      "distributor": 2,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "Gd Jambi",
+          "ton": 42.0
+        }
+      ]
+    },
+    {
+      "kode": 7101,
+      "nama": "Bolaang Mongondow",
+      "provinsi": "Sulawesi Utara",
+      "status": "local",
+      "outstanding": 42.0,
+      "rows": 5,
+      "so": 4,
+      "distributor": 2,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "GD TUNGOI KOTAMOBAGU",
+          "ton": 42.0
+        }
+      ]
+    },
+    {
+      "kode": 5208,
+      "nama": "Lombok Utara",
+      "provinsi": "Nusa Tenggara Barat",
+      "status": "local",
+      "outstanding": 42.0,
+      "rows": 4,
+      "so": 2,
+      "distributor": 2,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GD PKT LOMBOK UTARA KAYANGAN",
+          "ton": 42.0
+        }
+      ]
+    },
+    {
+      "kode": 7411,
+      "nama": "Kolaka Timur",
+      "provinsi": "Sulawesi Tenggara",
+      "status": "no_warehouse",
+      "outstanding": 42.0,
+      "rows": 10,
+      "so": 4,
+      "distributor": 1,
+      "end_user": 6,
+      "origins": [
+        {
+          "nama": "GD Kolaka I",
+          "ton": 42.0
+        }
+      ]
+    },
+    {
+      "kode": 1604,
+      "nama": "Lahat",
+      "provinsi": "Sumatera Selatan",
+      "status": "local",
+      "outstanding": 40.8,
+      "rows": 13,
+      "so": 7,
+      "distributor": 2,
+      "end_user": 9,
+      "origins": [
+        {
+          "nama": "GD LAHAT",
+          "ton": 40.8
+        }
+      ]
+    },
+    {
+      "kode": 1272,
+      "nama": "Kota Pematangsiantar",
+      "provinsi": "Sumatera Utara",
+      "status": "local",
+      "outstanding": 40.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Siantar",
+          "ton": 40.0
+        }
+      ]
+    },
+    {
+      "kode": 7209,
+      "nama": "Tojo Una Una",
+      "provinsi": "Sulawesi Tengah",
+      "status": "no_warehouse",
+      "outstanding": 40.0,
+      "rows": 2,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "GD Palu II",
+          "ton": 40.0
+        }
+      ]
+    },
+    {
+      "kode": 1903,
+      "nama": "Bangka Selatan",
+      "provinsi": "Kepulauan Bangka Belitung",
+      "status": "no_warehouse",
+      "outstanding": 38.7,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "GD BANGKA",
+          "ton": 38.7
+        }
+      ]
+    },
+    {
+      "kode": 1610,
+      "nama": "Ogan Ilir",
+      "provinsi": "Sumatera Selatan",
+      "status": "no_warehouse",
+      "outstanding": 37.5,
+      "rows": 11,
+      "so": 6,
+      "distributor": 2,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "GD TANJUNG API-API 3",
+          "ton": 35.5
+        },
+        {
+          "nama": "GD TAA 2",
+          "ton": 2.0
+        }
+      ]
+    },
+    {
+      "kode": 1702,
+      "nama": "Rejang Lebong",
+      "provinsi": "Bengkulu",
+      "status": "no_warehouse",
+      "outstanding": 37.0,
+      "rows": 7,
+      "so": 5,
+      "distributor": 1,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GPP BENGKULU",
+          "ton": 37.0
+        }
+      ]
+    },
+    {
+      "kode": 1408,
+      "nama": "Siak",
+      "provinsi": "Riau",
+      "status": "no_warehouse",
+      "outstanding": 37.0,
+      "rows": 4,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "GD PSP Pekanbaru Panam",
+          "ton": 25.0
+        },
+        {
+          "nama": "Pekanbaru Palas",
+          "ton": 12.0
+        }
+      ]
+    },
+    {
+      "kode": 6309,
+      "nama": "Tabalong",
+      "provinsi": "Kalimantan Selatan",
+      "status": "local",
+      "outstanding": 36.5,
+      "rows": 5,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GD Tanjung",
+          "ton": 36.5
+        }
+      ]
+    },
+    {
+      "kode": 1115,
+      "nama": "Nagan Raya",
+      "provinsi": "Aceh",
+      "status": "local",
+      "outstanding": 36.0,
+      "rows": 5,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "Nagan Raya",
+          "ton": 36.0
+        }
+      ]
+    },
+    {
+      "kode": 1804,
+      "nama": "Lampung Barat",
+      "provinsi": "Lampung",
+      "status": "local",
+      "outstanding": 35.0,
+      "rows": 4,
+      "so": 4,
+      "distributor": 4,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GPP SEKINCAU",
+          "ton": 35.0
+        }
+      ]
+    },
+    {
+      "kode": 1706,
+      "nama": "Mukomuko",
+      "provinsi": "Bengkulu",
+      "status": "no_warehouse",
+      "outstanding": 33.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GPP BENGKULU",
+          "ton": 33.0
+        }
+      ]
+    },
+    {
+      "kode": 6311,
+      "nama": "Balangan",
+      "provinsi": "Kalimantan Selatan",
+      "status": "no_warehouse",
+      "outstanding": 32.0,
+      "rows": 3,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "GD Tanjung",
+          "ton": 32.0
+        }
+      ]
+    },
+    {
+      "kode": 6409,
+      "nama": "Penajam Paser Utara",
+      "provinsi": "Kalimantan Timur",
+      "status": "local",
+      "outstanding": 31.0,
+      "rows": 4,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "GD Penajam Paser Utara I",
+          "ton": 31.0
+        }
+      ]
+    },
+    {
+      "kode": 1673,
+      "nama": "Kota Lubuk Linggau",
+      "provinsi": "Sumatera Selatan",
+      "status": "local",
+      "outstanding": 30.0,
+      "rows": 3,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "GD Lubuk Linggau",
+          "ton": 30.0
+        }
+      ]
+    },
+    {
+      "kode": 7372,
+      "nama": "Kota Parepare",
+      "provinsi": "Sulawesi Selatan",
+      "status": "local",
+      "outstanding": 30.0,
+      "rows": 6,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GD GPP Pare Pare",
+          "ton": 30.0
+        }
+      ]
+    },
+    {
+      "kode": 1303,
+      "nama": "Sijunjung",
+      "provinsi": "Sumatera Barat",
+      "status": "no_warehouse",
+      "outstanding": 30.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "DHARMASRAYA",
+          "ton": 30.0
+        }
+      ]
+    },
+    {
+      "kode": 5301,
+      "nama": "Kupang",
+      "provinsi": "Nusa Tenggara Timur",
+      "status": "no_warehouse",
+      "outstanding": 28.9,
+      "rows": 7,
+      "so": 5,
+      "distributor": 1,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "Kupang",
+          "ton": 28.9
+        }
+      ]
+    },
+    {
+      "kode": 6401,
+      "nama": "Paser",
+      "provinsi": "Kalimantan Timur",
+      "status": "local",
+      "outstanding": 28.0,
+      "rows": 4,
+      "so": 3,
+      "distributor": 2,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GD Tanah Grogot Paser",
+          "ton": 28.0
+        }
+      ]
+    },
+    {
+      "kode": 1209,
+      "nama": "Asahan",
+      "provinsi": "Sumatera Utara",
+      "status": "local",
+      "outstanding": 27.5,
+      "rows": 7,
+      "so": 4,
+      "distributor": 4,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "Asahan II",
+          "ton": 19.5
+        },
+        {
+          "nama": "Asahan",
+          "ton": 8.0
+        }
+      ]
+    },
+    {
+      "kode": 5107,
+      "nama": "Karangasem",
+      "provinsi": "Bali",
+      "status": "no_warehouse",
+      "outstanding": 27.0,
+      "rows": 3,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "GD Gelgel Klungkung",
+          "ton": 27.0
+        }
+      ]
+    },
+    {
+      "kode": 1572,
+      "nama": "Kota Sungai Penuh",
+      "provinsi": "Jambi",
+      "status": "local",
+      "outstanding": 25.5,
+      "rows": 3,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "Gd Kerinci",
+          "ton": 25.5
+        }
+      ]
+    },
+    {
+      "kode": 7402,
+      "nama": "Konawe",
+      "provinsi": "Sulawesi Tenggara",
+      "status": "no_warehouse",
+      "outstanding": 25.0,
+      "rows": 7,
+      "so": 3,
+      "distributor": 2,
+      "end_user": 7,
+      "origins": [
+        {
+          "nama": "GD Kendari II",
+          "ton": 25.0
+        }
+      ]
+    },
+    {
+      "kode": 1108,
+      "nama": "Aceh Utara",
+      "provinsi": "Aceh",
+      "status": "no_warehouse",
+      "outstanding": 25.0,
+      "rows": 4,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "Lhokseumawe",
+          "ton": 25.0
+        }
+      ]
+    },
+    {
+      "kode": 3218,
+      "nama": "Pangandaran",
+      "provinsi": "Jawa Barat",
+      "status": "local",
+      "outstanding": 25.0,
+      "rows": 3,
+      "so": 3,
+      "distributor": 2,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "PANGANDARAN",
+          "ton": 25.0
+        }
+      ]
+    },
+    {
+      "kode": 6112,
+      "nama": "Kubu Raya",
+      "provinsi": "Kalimantan Barat",
+      "status": "no_warehouse",
+      "outstanding": 22.8,
+      "rows": 8,
+      "so": 5,
+      "distributor": 2,
+      "end_user": 6,
+      "origins": [
+        {
+          "nama": "Pontianak III",
+          "ton": 15.3
+        },
+        {
+          "nama": "Pontianak II",
+          "ton": 7.5
+        }
+      ]
+    },
+    {
+      "kode": 5315,
+      "nama": "Manggarai Barat",
+      "provinsi": "Nusa Tenggara Timur",
+      "status": "cross_region",
+      "outstanding": 22.0,
+      "rows": 8,
+      "so": 4,
+      "distributor": 2,
+      "end_user": 8,
+      "origins": [
+        {
+          "nama": "LABUHAN BAJO I",
+          "ton": 17.0
+        },
+        {
+          "nama": "Ruteng Manggarai",
+          "ton": 5.0
+        }
+      ]
+    },
+    {
+      "kode": 7201,
+      "nama": "Banggai",
+      "provinsi": "Sulawesi Tengah",
+      "status": "local",
+      "outstanding": 22.0,
+      "rows": 2,
+      "so": 2,
+      "distributor": 2,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "GD Luwuk Banggai I",
+          "ton": 22.0
+        }
+      ]
+    },
+    {
+      "kode": 1376,
+      "nama": "Kota Payakumbuh",
+      "provinsi": "Sumatera Barat",
+      "status": "cross_region",
+      "outstanding": 21.8,
+      "rows": 4,
+      "so": 2,
+      "distributor": 2,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GD PSP Payakumbuh",
+          "ton": 21.8
+        }
+      ]
+    },
+    {
+      "kode": 1707,
+      "nama": "Lebong",
+      "provinsi": "Bengkulu",
+      "status": "no_warehouse",
+      "outstanding": 20.0,
+      "rows": 4,
+      "so": 4,
+      "distributor": 1,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GPP BENGKULU",
+          "ton": 10.0
+        },
+        {
+          "nama": "PSP BENGKULU IV",
+          "ton": 10.0
+        }
+      ]
+    },
+    {
+      "kode": 1672,
+      "nama": "Kota Pagar Alam",
+      "provinsi": "Sumatera Selatan",
+      "status": "no_warehouse",
+      "outstanding": 20.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GD LAHAT",
+          "ton": 20.0
+        }
+      ]
+    },
+    {
+      "kode": 6407,
+      "nama": "Kutai Barat",
+      "provinsi": "Kalimantan Timur",
+      "status": "no_warehouse",
+      "outstanding": 20.0,
+      "rows": 6,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GD Samarinda II",
+          "ton": 20.0
+        }
+      ]
+    },
+    {
+      "kode": 5271,
+      "nama": "Kota Mataram",
+      "provinsi": "Nusa Tenggara Barat",
+      "status": "no_warehouse",
+      "outstanding": 20.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GD Lombok Barat Serumbung Cemara",
+          "ton": 20.0
+        }
+      ]
+    },
+    {
+      "kode": 7108,
+      "nama": "Bolaang Mongondow Utara",
+      "provinsi": "Sulawesi Utara",
+      "status": "local",
+      "outstanding": 20.0,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "GD SANGKUB BOLMUT",
+          "ton": 20.0
+        }
+      ]
+    },
+    {
+      "kode": 1407,
+      "nama": "Rokan Hilir",
+      "provinsi": "Riau",
+      "status": "no_warehouse",
+      "outstanding": 20.0,
+      "rows": 2,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "Dumai PIM",
+          "ton": 20.0
+        }
+      ]
+    },
+    {
+      "kode": 3602,
+      "nama": "Lebak",
+      "provinsi": "Banten",
+      "status": "cross_region",
+      "outstanding": 20.0,
+      "rows": 6,
+      "so": 3,
+      "distributor": 1,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "RKB 1MALINGPING",
+          "ton": 14.0
+        },
+        {
+          "nama": "PDG 1SABI",
+          "ton": 6.0
+        }
+      ]
+    },
+    {
+      "kode": 7105,
+      "nama": "Minahasa Selatan",
+      "provinsi": "Sulawesi Utara",
+      "status": "cross_region",
+      "outstanding": 19.5,
+      "rows": 3,
+      "so": 2,
+      "distributor": 2,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "GD TUNGOI KOTAMOBAGU",
+          "ton": 14.5
+        },
+        {
+          "nama": "GD MINAHASA SELATAN",
+          "ton": 5.0
+        }
+      ]
+    },
+    {
+      "kode": 3272,
+      "nama": "Kota Sukabumi",
+      "provinsi": "Jawa Barat",
+      "status": "no_warehouse",
+      "outstanding": 19.0,
+      "rows": 3,
+      "so": 3,
+      "distributor": 3,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "SBM 1CIBOLANG",
+          "ton": 19.0
+        }
+      ]
+    },
+    {
+      "kode": 1372,
+      "nama": "Kota Solok",
+      "provinsi": "Sumatera Barat",
+      "status": "no_warehouse",
+      "outstanding": 18.5,
+      "rows": 2,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "SOLOK PSP",
+          "ton": 18.5
+        }
+      ]
+    },
+    {
+      "kode": 6305,
+      "nama": "Tapin",
+      "provinsi": "Kalimantan Selatan",
+      "status": "local",
+      "outstanding": 18.5,
+      "rows": 4,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GD Tapin I",
+          "ton": 18.5
+        }
+      ]
+    },
+    {
+      "kode": 6102,
+      "nama": "Mempawah",
+      "provinsi": "Kalimantan Barat",
+      "status": "local",
+      "outstanding": 18.0,
+      "rows": 3,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "Pontianak III",
+          "ton": 18.0
+        }
+      ]
+    },
+    {
+      "kode": 5318,
+      "nama": "Sumba Barat Daya",
+      "provinsi": "Nusa Tenggara Timur",
+      "status": "local",
+      "outstanding": 17.5,
+      "rows": 4,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "Waikabubak II",
+          "ton": 17.5
+        }
+      ]
+    },
+    {
+      "kode": 1216,
+      "nama": "Humbang Hasundutan",
+      "provinsi": "Sumatera Utara",
+      "status": "local",
+      "outstanding": 17.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Humbang Hasunduntan II",
+          "ton": 17.0
+        }
+      ]
+    },
+    {
+      "kode": 9301,
+      "nama": "Merauke",
+      "provinsi": "Papua Selatan",
+      "status": "local",
+      "outstanding": 17.0,
+      "rows": 5,
+      "so": 2,
+      "distributor": 2,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "GP MERAUKE II",
+          "ton": 11.0
+        },
+        {
+          "nama": "GP WIRA USAHA SEJATI MERAUKE",
+          "ton": 6.0
+        }
+      ]
+    },
+    {
+      "kode": 7401,
+      "nama": "Kolaka",
+      "provinsi": "Sulawesi Tenggara",
+      "status": "local",
+      "outstanding": 16.8,
+      "rows": 5,
+      "so": 4,
+      "distributor": 2,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "GD Kolaka I",
+          "ton": 16.8
+        }
+      ]
+    },
+    {
+      "kode": 7102,
+      "nama": "Minahasa",
+      "provinsi": "Sulawesi Utara",
+      "status": "local",
+      "outstanding": 16.0,
+      "rows": 3,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "GD MINAHASA",
+          "ton": 16.0
+        }
+      ]
+    },
+    {
+      "kode": 1116,
+      "nama": "Aceh Tamiang",
+      "provinsi": "Aceh",
+      "status": "no_warehouse",
+      "outstanding": 16.0,
+      "rows": 3,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "Langsa",
+          "ton": 16.0
+        }
+      ]
+    },
+    {
+      "kode": 7318,
+      "nama": "Tana Toraja",
+      "provinsi": "Sulawesi Selatan",
+      "status": "no_warehouse",
+      "outstanding": 16.0,
+      "rows": 6,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GD Toraja Utara II",
+          "ton": 16.0
+        }
+      ]
+    },
+    {
+      "kode": 1223,
+      "nama": "Labuhanbatu Utara",
+      "provinsi": "Sumatera Utara",
+      "status": "no_warehouse",
+      "outstanding": 16.0,
+      "rows": 2,
+      "so": 2,
+      "distributor": 2,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "Asahan II",
+          "ton": 16.0
+        }
+      ]
+    },
+    {
+      "kode": 1709,
+      "nama": "Bengkulu Tengah",
+      "provinsi": "Bengkulu",
+      "status": "no_warehouse",
+      "outstanding": 15.0,
+      "rows": 3,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "PSP BENGKULU IV",
+          "ton": 15.0
+        }
+      ]
+    },
+    {
+      "kode": 6307,
+      "nama": "Hulu Sungai Tengah",
+      "provinsi": "Kalimantan Selatan",
+      "status": "local",
+      "outstanding": 15.0,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "GD Barabai HST",
+          "ton": 15.0
+        }
+      ]
+    },
+    {
+      "kode": 1277,
+      "nama": "Kota Padangsidimpuan",
+      "provinsi": "Sumatera Utara",
+      "status": "local",
+      "outstanding": 15.0,
+      "rows": 2,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "Padang Sidempuan II",
+          "ton": 15.0
+        }
+      ]
+    },
+    {
+      "kode": 5304,
+      "nama": "Belu",
+      "provinsi": "Nusa Tenggara Timur",
+      "status": "local",
+      "outstanding": 15.0,
+      "rows": 5,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Atambua",
+          "ton": 15.0
+        }
+      ]
+    },
+    {
+      "kode": 1271,
+      "nama": "Kota Medan",
+      "provinsi": "Sumatera Utara",
+      "status": "local",
+      "outstanding": 15.0,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "PAYA PASIR",
+          "ton": 15.0
+        }
+      ]
+    },
+    {
+      "kode": 9111,
+      "nama": "Keerom",
+      "provinsi": "Papua",
+      "status": "no_warehouse",
+      "outstanding": 15.0,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "GP KOYA BARAT JAYAPURA",
+          "ton": 15.0
+        }
+      ]
+    },
+    {
+      "kode": 7326,
+      "nama": "Toraja Utara",
+      "provinsi": "Sulawesi Selatan",
+      "status": "local",
+      "outstanding": 15.0,
+      "rows": 2,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GD Toraja Utara II",
+          "ton": 15.0
+        }
+      ]
+    },
+    {
+      "kode": 1304,
+      "nama": "Tanah Datar",
+      "provinsi": "Sumatera Barat",
+      "status": "cross_region",
+      "outstanding": 14.0,
+      "rows": 6,
+      "so": 2,
+      "distributor": 2,
+      "end_user": 6,
+      "origins": [
+        {
+          "nama": "Batu Sangkar",
+          "ton": 9.0
+        },
+        {
+          "nama": "Padang Panjang",
+          "ton": 5.0
+        }
+      ]
+    },
+    {
+      "kode": 1503,
+      "nama": "Sarolangun",
+      "provinsi": "Jambi",
+      "status": "no_warehouse",
+      "outstanding": 13.8,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GUDANG MERANGIN",
+          "ton": 13.8
+        }
+      ]
+    },
+    {
+      "kode": 7110,
+      "nama": "Bolaang Mongondow Timur",
+      "provinsi": "Sulawesi Utara",
+      "status": "no_warehouse",
+      "outstanding": 13.5,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "GD TUNGOI KOTAMOBAGU",
+          "ton": 13.5
+        }
+      ]
+    },
+    {
+      "kode": 6310,
+      "nama": "Tanah Bumbu",
+      "provinsi": "Kalimantan Selatan",
+      "status": "local",
+      "outstanding": 13.0,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "GD Tanah Bumbu",
+          "ton": 13.0
+        }
+      ]
+    },
+    {
+      "kode": 9601,
+      "nama": "Sorong",
+      "provinsi": "Papua Barat Daya",
+      "status": "local",
+      "outstanding": 13.0,
+      "rows": 4,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GP SORONG",
+          "ton": 13.0
+        }
+      ]
+    },
+    {
+      "kode": 3572,
+      "nama": "Kota Blitar",
+      "provinsi": "Jawa Timur",
+      "status": "no_warehouse",
+      "outstanding": 13.0,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "GPP Blitar - Garum",
+          "ton": 13.0
+        }
+      ]
+    },
+    {
+      "kode": 1203,
+      "nama": "Tapanuli Selatan",
+      "provinsi": "Sumatera Utara",
+      "status": "no_warehouse",
+      "outstanding": 12.5,
+      "rows": 2,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Padang Sidempuan II",
+          "ton": 12.5
+        }
+      ]
+    },
+    {
+      "kode": 5105,
+      "nama": "Klungkung",
+      "provinsi": "Bali",
+      "status": "local",
+      "outstanding": 12.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GD Gelgel Klungkung",
+          "ton": 12.0
+        }
+      ]
+    },
+    {
+      "kode": 3574,
+      "nama": "Kota Probolinggo",
+      "provinsi": "Jawa Timur",
+      "status": "cross_region",
+      "outstanding": 12.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GPP Probolinggo - Tongas",
+          "ton": 12.0
+        }
+      ]
+    },
+    {
+      "kode": 5310,
+      "nama": "Manggarai",
+      "provinsi": "Nusa Tenggara Timur",
+      "status": "local",
+      "outstanding": 12.0,
+      "rows": 2,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "Ruteng Manggarai",
+          "ton": 12.0
+        }
+      ]
+    },
+    {
+      "kode": 6408,
+      "nama": "Kutai Timur",
+      "provinsi": "Kalimantan Timur",
+      "status": "local",
+      "outstanding": 11.5,
+      "rows": 4,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GD Kutai Timur I",
+          "ton": 11.5
+        }
+      ]
+    },
+    {
+      "kode": 1210,
+      "nama": "Labuhanbatu",
+      "provinsi": "Sumatera Utara",
+      "status": "local",
+      "outstanding": 11.2,
+      "rows": 2,
+      "so": 2,
+      "distributor": 2,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "Rantau Prapat",
+          "ton": 11.2
+        }
+      ]
+    },
+    {
+      "kode": 1217,
+      "nama": "Samosir",
+      "provinsi": "Sumatera Utara",
+      "status": "no_warehouse",
+      "outstanding": 11.0,
+      "rows": 2,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "Humbang Hasunduntan",
+          "ton": 11.0
+        }
+      ]
+    },
+    {
+      "kode": 3527,
+      "nama": "Sampang",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 11.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GPP Sampang - Kamuning",
+          "ton": 11.0
+        }
+      ]
+    },
+    {
+      "kode": 9202,
+      "nama": "Manokwari",
+      "provinsi": "Papua Barat",
+      "status": "no_warehouse",
+      "outstanding": 10.7,
+      "rows": 3,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "GP MANOKWARI II",
+          "ton": 10.7
+        }
+      ]
+    },
+    {
+      "kode": 5314,
+      "nama": "Rote Ndao",
+      "provinsi": "Nusa Tenggara Timur",
+      "status": "local",
+      "outstanding": 10.5,
+      "rows": 2,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "Rote Ndao II",
+          "ton": 10.5
+        }
+      ]
+    },
+    {
+      "kode": 5303,
+      "nama": "Timor Tengah Utara",
+      "provinsi": "Nusa Tenggara Timur",
+      "status": "no_warehouse",
+      "outstanding": 10.5,
+      "rows": 4,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "Atambua",
+          "ton": 10.5
+        }
+      ]
+    },
+    {
+      "kode": 1373,
+      "nama": "Kota Sawahlunto",
+      "provinsi": "Sumatera Barat",
+      "status": "no_warehouse",
+      "outstanding": 10.0,
+      "rows": 3,
+      "so": 2,
+      "distributor": 2,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "SOLOK PSP",
+          "ton": 10.0
+        }
+      ]
+    },
+    {
+      "kode": 1275,
+      "nama": "Kota Binjai",
+      "provinsi": "Sumatera Utara",
+      "status": "no_warehouse",
+      "outstanding": 10.0,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "Binjai",
+          "ton": 10.0
+        }
+      ]
+    },
+    {
+      "kode": 6472,
+      "nama": "Kota Samarinda",
+      "provinsi": "Kalimantan Timur",
+      "status": "local",
+      "outstanding": 10.0,
+      "rows": 4,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 4,
+      "origins": [
+        {
+          "nama": "GD Samarinda II",
+          "ton": 10.0
+        }
+      ]
+    },
+    {
+      "kode": 7601,
+      "nama": "Pasangkayu",
+      "provinsi": "Sulawesi Barat",
+      "status": "local",
+      "outstanding": 10.0,
+      "rows": 3,
+      "so": 2,
+      "distributor": 2,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "GD Mamuju Utara",
+          "ton": 10.0
+        }
+      ]
+    },
+    {
+      "kode": 7413,
+      "nama": "Muna Barat",
+      "provinsi": "Sulawesi Tenggara",
+      "status": "no_warehouse",
+      "outstanding": 10.0,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GD Bau Bau I",
+          "ton": 10.0
+        }
+      ]
+    },
+    {
+      "kode": 1409,
+      "nama": "Kuantan Singingi",
+      "provinsi": "Riau",
+      "status": "no_warehouse",
+      "outstanding": 10.0,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "Indragiri Hulu",
+          "ton": 10.0
+        }
+      ]
+    },
+    {
+      "kode": 3579,
+      "nama": "Kota Batu",
+      "provinsi": "Jawa Timur",
+      "status": "no_warehouse",
+      "outstanding": 10.0,
+      "rows": 2,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "Malang - Singosari",
+          "ton": 10.0
+        }
+      ]
+    },
+    {
+      "kode": 9302,
+      "nama": "Boven Digoel",
+      "provinsi": "Papua Selatan",
+      "status": "no_warehouse",
+      "outstanding": 10.0,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GP MERAUKE II",
+          "ton": 10.0
+        }
+      ]
+    },
+    {
+      "kode": 3673,
+      "nama": "Kota Serang",
+      "provinsi": "Banten",
+      "status": "local",
+      "outstanding": 10.0,
+      "rows": 2,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "SRG 1SUMURPECUNG",
+          "ton": 10.0
+        }
+      ]
+    },
+    {
+      "kode": 3279,
+      "nama": "Kota Banjar",
+      "provinsi": "Jawa Barat",
+      "status": "no_warehouse",
+      "outstanding": 10.0,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "GPP Banjar",
+          "ton": 10.0
+        }
+      ]
+    },
+    {
+      "kode": 6111,
+      "nama": "Kayong Utara",
+      "provinsi": "Kalimantan Barat",
+      "status": "no_warehouse",
+      "outstanding": 9.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Ketapang",
+          "ton": 9.0
+        }
+      ]
+    },
+    {
+      "kode": 3278,
+      "nama": "Kota Tasikmalaya",
+      "provinsi": "Jawa Barat",
+      "status": "no_warehouse",
+      "outstanding": 9.0,
+      "rows": 2,
+      "so": 2,
+      "distributor": 2,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "TSM 1AWIPARI",
+          "ton": 9.0
+        }
+      ]
+    },
+    {
+      "kode": 6172,
+      "nama": "Kota Singkawang",
+      "provinsi": "Kalimantan Barat",
+      "status": "no_warehouse",
+      "outstanding": 8.3,
+      "rows": 4,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "Sintete Sambas II",
+          "ton": 8.3
+        }
+      ]
+    },
+    {
+      "kode": 1504,
+      "nama": "Batanghari",
+      "provinsi": "Jambi",
+      "status": "no_warehouse",
+      "outstanding": 8.2,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Gd Jambi",
+          "ton": 8.2
+        }
+      ]
+    },
+    {
+      "kode": 3375,
+      "nama": "Kota Pekalongan",
+      "provinsi": "Jawa Tengah",
+      "status": "local",
+      "outstanding": 8.0,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "GPP PEKALONGAN",
+          "ton": 8.0
+        }
+      ]
+    },
+    {
+      "kode": 1375,
+      "nama": "Kota Bukittinggi",
+      "provinsi": "Sumatera Barat",
+      "status": "local",
+      "outstanding": 8.0,
+      "rows": 3,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "GPP Bukit Tinggi",
+          "ton": 8.0
+        }
+      ]
+    },
+    {
+      "kode": 7107,
+      "nama": "Minahasa Tenggara",
+      "provinsi": "Sulawesi Utara",
+      "status": "no_warehouse",
+      "outstanding": 8.0,
+      "rows": 3,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "GD MINAHASA",
+          "ton": 8.0
+        }
+      ]
+    },
+    {
+      "kode": 3577,
+      "nama": "Kota Madiun",
+      "provinsi": "Jawa Timur",
+      "status": "no_warehouse",
+      "outstanding": 8.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Madiun - Kota",
+          "ton": 8.0
+        }
+      ]
+    },
+    {
+      "kode": 3526,
+      "nama": "Bangkalan",
+      "provinsi": "Jawa Timur",
+      "status": "local",
+      "outstanding": 8.0,
+      "rows": 3,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 3,
+      "origins": [
+        {
+          "nama": "Bangkalan - Bilaporah",
+          "ton": 8.0
+        }
+      ]
+    },
+    {
+      "kode": 8202,
+      "nama": "Halmahera Tengah",
+      "provinsi": "Maluku Utara",
+      "status": "no_warehouse",
+      "outstanding": 8.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GP TERNATE",
+          "ton": 8.0
+        }
+      ]
+    },
+    {
+      "kode": 7301,
+      "nama": "Kepulauan Selayar",
+      "provinsi": "Sulawesi Selatan",
+      "status": "no_warehouse",
+      "outstanding": 7.5,
+      "rows": 5,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 5,
+      "origins": [
+        {
+          "nama": "GD Bulukumba I",
+          "ton": 7.5
+        }
+      ]
+    },
+    {
+      "kode": 5302,
+      "nama": "Timor Tengah Selatan",
+      "provinsi": "Nusa Tenggara Timur",
+      "status": "no_warehouse",
+      "outstanding": 7.0,
+      "rows": 6,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "GPP Kupang",
+          "ton": 4.5
+        },
+        {
+          "nama": "Kupang",
+          "ton": 2.5
+        }
+      ]
+    },
+    {
+      "kode": 9171,
+      "nama": "Kota Jayapura",
+      "provinsi": "Papua",
+      "status": "local",
+      "outstanding": 6.6,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GP KOYA BARAT JAYAPURA",
+          "ton": 6.6
+        }
+      ]
+    },
+    {
+      "kode": 7403,
+      "nama": "Muna",
+      "provinsi": "Sulawesi Tenggara",
+      "status": "no_warehouse",
+      "outstanding": 6.0,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GD Bau Bau I",
+          "ton": 6.0
+        }
+      ]
+    },
+    {
+      "kode": 9103,
+      "nama": "Jayapura",
+      "provinsi": "Papua",
+      "status": "no_warehouse",
+      "outstanding": 5.5,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GP KEEROM",
+          "ton": 5.5
+        }
+      ]
+    },
+    {
+      "kode": 2103,
+      "nama": "Natuna",
+      "provinsi": "Kepulauan Riau",
+      "status": "no_warehouse",
+      "outstanding": 5.3,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Tanjung Pinang",
+          "ton": 5.3
+        }
+      ]
+    },
+    {
+      "kode": 6202,
+      "nama": "Kotawaringin Timur",
+      "provinsi": "Kalimantan Tengah",
+      "status": "local",
+      "outstanding": 5.1,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Trijaya Kotim",
+          "ton": 5.1
+        }
+      ]
+    },
+    {
+      "kode": 3374,
+      "nama": "Kota Semarang",
+      "provinsi": "Jawa Tengah",
+      "status": "cross_region",
+      "outstanding": 5.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "SEMARANG - KALIKUNING",
+          "ton": 5.0
+        }
+      ]
+    },
+    {
+      "kode": 5319,
+      "nama": "Manggarai Timur",
+      "provinsi": "Nusa Tenggara Timur",
+      "status": "no_warehouse",
+      "outstanding": 5.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Reo Flores Manggarai B",
+          "ton": 5.0
+        }
+      ]
+    },
+    {
+      "kode": 7206,
+      "nama": "Morowali",
+      "provinsi": "Sulawesi Tengah",
+      "status": "local",
+      "outstanding": 5.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GD Morowali I",
+          "ton": 5.0
+        }
+      ]
+    },
+    {
+      "kode": 7408,
+      "nama": "Kolaka Utara",
+      "provinsi": "Sulawesi Tenggara",
+      "status": "cross_region",
+      "outstanding": 5.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GD Kolaka I",
+          "ton": 5.0
+        }
+      ]
+    },
+    {
+      "kode": 7106,
+      "nama": "Minahasa Utara",
+      "provinsi": "Sulawesi Utara",
+      "status": "no_warehouse",
+      "outstanding": 5.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GD SAGERAT BITUNG",
+          "ton": 5.0
+        }
+      ]
+    },
+    {
+      "kode": 7172,
+      "nama": "Kota Bitung",
+      "provinsi": "Sulawesi Utara",
+      "status": "local",
+      "outstanding": 5.0,
+      "rows": 4,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GD SAGERAT BITUNG",
+          "ton": 5.0
+        }
+      ]
+    },
+    {
+      "kode": 8104,
+      "nama": "Buru",
+      "provinsi": "Maluku",
+      "status": "local",
+      "outstanding": 5.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GP NAMLEA BURU",
+          "ton": 5.0
+        }
+      ]
+    },
+    {
+      "kode": 1221,
+      "nama": "Padang Lawas",
+      "provinsi": "Sumatera Utara",
+      "status": "local",
+      "outstanding": 5.0,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "Padang Lawas",
+          "ton": 5.0
+        }
+      ]
+    },
+    {
+      "kode": 1508,
+      "nama": "Bungo",
+      "provinsi": "Jambi",
+      "status": "no_warehouse",
+      "outstanding": 4.9,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GUDANG MERANGIN",
+          "ton": 4.9
+        }
+      ]
+    },
+    {
+      "kode": 1509,
+      "nama": "Tebo",
+      "provinsi": "Jambi",
+      "status": "no_warehouse",
+      "outstanding": 4.3,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Gd Jambi",
+          "ton": 4.3
+        }
+      ]
+    },
+    {
+      "kode": 5171,
+      "nama": "Kota Denpasar",
+      "provinsi": "Bali",
+      "status": "no_warehouse",
+      "outstanding": 4.3,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GD Kediri Tabanan",
+          "ton": 4.3
+        }
+      ]
+    },
+    {
+      "kode": 6204,
+      "nama": "Barito Selatan",
+      "provinsi": "Kalimantan Tengah",
+      "status": "no_warehouse",
+      "outstanding": 4.1,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Ampah",
+          "ton": 4.1
+        }
+      ]
+    },
+    {
+      "kode": 7414,
+      "nama": "Buton Tengah",
+      "provinsi": "Sulawesi Tenggara",
+      "status": "no_warehouse",
+      "outstanding": 4.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GD Bau Bau I",
+          "ton": 4.0
+        }
+      ]
+    },
+    {
+      "kode": 6106,
+      "nama": "Kapuas Hulu",
+      "provinsi": "Kalimantan Barat",
+      "status": "no_warehouse",
+      "outstanding": 4.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Sekadau",
+          "ton": 4.0
+        }
+      ]
+    },
+    {
+      "kode": 7171,
+      "nama": "Kota Manado",
+      "provinsi": "Sulawesi Utara",
+      "status": "no_warehouse",
+      "outstanding": 3.7,
+      "rows": 4,
+      "so": 4,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "GD GPP BITUNG",
+          "ton": 3.7
+        }
+      ]
+    },
+    {
+      "kode": 1224,
+      "nama": "Nias Utara",
+      "provinsi": "Sumatera Utara",
+      "status": "no_warehouse",
+      "outstanding": 3.0,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "Gunung Sitoli",
+          "ton": 3.0
+        }
+      ]
+    },
+    {
+      "kode": 6209,
+      "nama": "Lamandau",
+      "provinsi": "Kalimantan Tengah",
+      "status": "no_warehouse",
+      "outstanding": 3.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Kumai Padat Karya",
+          "ton": 3.0
+        }
+      ]
+    },
+    {
+      "kode": 6571,
+      "nama": "Kota Tarakan",
+      "provinsi": "Kalimantan Utara",
+      "status": "local",
+      "outstanding": 3.0,
+      "rows": 2,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "GD Tarakan I",
+          "ton": 3.0
+        }
+      ]
+    },
+    {
+      "kode": 8101,
+      "nama": "Maluku Tengah",
+      "provinsi": "Maluku",
+      "status": "local",
+      "outstanding": 3.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GP KOBISONTA",
+          "ton": 3.0
+        }
+      ]
+    },
+    {
+      "kode": 1310,
+      "nama": "Dharmasraya",
+      "provinsi": "Sumatera Barat",
+      "status": "local",
+      "outstanding": 2.7,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "DHARMASRAYA",
+          "ton": 2.7
+        }
+      ]
+    },
+    {
+      "kode": 9206,
+      "nama": "Teluk Bintuni",
+      "provinsi": "Papua Barat",
+      "status": "no_warehouse",
+      "outstanding": 2.6,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GP MANOKWARI II",
+          "ton": 2.6
+        }
+      ]
+    },
+    {
+      "kode": 7173,
+      "nama": "Kota Tomohon",
+      "provinsi": "Sulawesi Utara",
+      "status": "no_warehouse",
+      "outstanding": 2.0,
+      "rows": 2,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GD MINAHASA",
+          "ton": 2.0
+        }
+      ]
+    },
+    {
+      "kode": 6302,
+      "nama": "Kotabaru",
+      "provinsi": "Kalimantan Selatan",
+      "status": "no_warehouse",
+      "outstanding": 2.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GD Tanah Bumbu",
+          "ton": 2.0
+        }
+      ]
+    },
+    {
+      "kode": 6105,
+      "nama": "Sintang",
+      "provinsi": "Kalimantan Barat",
+      "status": "no_warehouse",
+      "outstanding": 2.0,
+      "rows": 2,
+      "so": 2,
+      "distributor": 1,
+      "end_user": 2,
+      "origins": [
+        {
+          "nama": "Sekadau",
+          "ton": 2.0
+        }
+      ]
+    },
+    {
+      "kode": 6306,
+      "nama": "Hulu Sungai Selatan",
+      "provinsi": "Kalimantan Selatan",
+      "status": "local",
+      "outstanding": 2.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GD GPP Kandangan",
+          "ton": 2.0
+        }
+      ]
+    },
+    {
+      "kode": 8105,
+      "nama": "Seram Bagian Timur",
+      "provinsi": "Maluku",
+      "status": "no_warehouse",
+      "outstanding": 2.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GP KOBISONTA",
+          "ton": 2.0
+        }
+      ]
+    },
+    {
+      "kode": 7174,
+      "nama": "Kota Kotamobagu",
+      "provinsi": "Sulawesi Utara",
+      "status": "no_warehouse",
+      "outstanding": 1.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GD TUNGOI KOTAMOBAGU",
+          "ton": 1.0
+        }
+      ]
+    },
+    {
+      "kode": 9401,
+      "nama": "Nabire",
+      "provinsi": "Papua Tengah",
+      "status": "local",
+      "outstanding": 1.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "GP NABIRE",
+          "ton": 1.0
+        }
+      ]
+    },
+    {
+      "kode": 6206,
+      "nama": "Katingan",
+      "provinsi": "Kalimantan Tengah",
+      "status": "no_warehouse",
+      "outstanding": 1.0,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Trijaya Kotim",
+          "ton": 1.0
+        }
+      ]
+    },
+    {
+      "kode": 1104,
+      "nama": "Aceh Tengah",
+      "provinsi": "Aceh",
+      "status": "local",
+      "outstanding": 0.8,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Takengon",
+          "ton": 0.8
+        }
+      ]
+    },
+    {
+      "kode": 1505,
+      "nama": "Muaro Jambi",
+      "provinsi": "Jambi",
+      "status": "no_warehouse",
+      "outstanding": 0.7,
+      "rows": 1,
+      "so": 1,
+      "distributor": 1,
+      "end_user": 1,
+      "origins": [
+        {
+          "nama": "Gd Jambi",
+          "ton": 0.7
+        }
+      ]
+    }
+  ]
+}

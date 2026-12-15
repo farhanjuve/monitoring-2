@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, Upload, History, Truck, Presentation, Warehouse, Radar, Map as MapIcon, MapPin, Globe2, LogOut, X } from "lucide-react";
+import { LayoutDashboard, Upload, History, Truck, Presentation, Warehouse, Radar, Map as MapIcon, MapPin, Globe2, LogOut, Route, X } from "lucide-react";
 import { clearToken } from "@/lib/auth";
 
 interface SidebarProps {
@@ -23,6 +23,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
     { name: "Upload Data SAP", icon: Upload, href: "/upload" },
     { name: "Data Gudang", icon: Warehouse, href: "/data-gudang" },
     { name: "Peta Kapasitas", icon: MapIcon, href: "/peta-kabupaten" },
+    { name: "Cakupan Wilayah", icon: Route, href: "/cakupan-wilayah" },
     { name: "Lingkup Nasional", icon: Globe2, href: "/lingkup-nasional" },
     { name: "INDIGO Tracker", icon: Radar, href: "/indigo" },
     { name: "Peta Manual", icon: MapPin, href: "/peta-38" },
