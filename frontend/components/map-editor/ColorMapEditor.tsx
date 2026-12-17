@@ -8,7 +8,18 @@ import {
   Marker,
   ZoomableGroup,
 } from "react-simple-maps";
-import { Crosshair, Download, Eraser, ImageDown, Minus, Plus, RotateCcw, Upload } from "lucide-react";
+import {
+  Crosshair,
+  Download,
+  Eraser,
+  ImageDown,
+  Maximize2,
+  Minimize2,
+  Minus,
+  Plus,
+  RotateCcw,
+  Upload,
+} from "lucide-react";
 import {
   type BBox,
   centerOfBBox,
@@ -123,7 +134,9 @@ const EXPORT_SVG_PROPS = [
 ] as const;
 
 export function ColorMapEditor() {
+  const editorRef = useRef<HTMLDivElement | null>(null);
   const mapWrapRef = useRef<HTMLDivElement | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [exporting, setExporting] = useState<"png" | "jpeg" | null>(null);
   const [geo, setGeo] = useState<MapCollection | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -282,6 +295,26 @@ export function ColorMapEditor() {
     setPosisi({ coordinates: MAP_CENTER, zoom: 1 });
   }, []);
 
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(document.fullscreenElement === editorRef.current);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
+  const toggleFullscreen = useCallback(async () => {
+    const el = editorRef.current;
+    if (!el) return;
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await el.requestFullscreen();
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  }, []);
+
   /**
    * Font label dibagi skala zoom supaya ukuran di layar tetap sama saat
    * diperbesar — kalau tidak, label ikut membesar dan menutupi peta.
@@ -425,13 +458,17 @@ export function ColorMapEditor() {
       const ctx = canvas.getContext("2d");
       if (!ctx) throw new Error("Canvas tidak didukung");
       ctx.scale(scale, scale);
-      const bg =
-        window
-          .getComputedStyle(document.documentElement)
-          .getPropertyValue("--map-bg")
-          .trim() || "#f1f5f9";
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, width, height);
+      // PNG dibiarkan transparan di luar daratan; JPEG tetap diberi latar
+      // karena format JPEG tidak mendukung transparansi.
+      if (format === "jpeg") {
+        const bg =
+          window
+            .getComputedStyle(document.documentElement)
+            .getPropertyValue("--map-bg")
+            .trim() || "#f1f5f9";
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, width, height);
+      }
       ctx.drawImage(image, 0, 0, width, height);
 
       const mime = format === "png" ? "image/png" : "image/jpeg";
@@ -473,8 +510,19 @@ export function ColorMapEditor() {
   };
 
   return (
-    <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
-      <section className="min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white">
+    <div
+      ref={editorRef}
+      className={`grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_320px] ${
+        isFullscreen
+          ? "h-screen w-screen overflow-auto bg-slate-50 p-4 xl:grid-rows-[minmax(0,1fr)]"
+          : ""
+      }`}
+    >
+      <section
+        className={`min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white ${
+          isFullscreen ? "flex h-[calc(100vh-2rem)] min-h-0 flex-col xl:h-auto" : ""
+        }`}
+      >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
           <div>
             <h2 className="text-sm font-semibold text-slate-800">Peta:Warna Manual</h2>
@@ -539,7 +587,9 @@ export function ColorMapEditor() {
 
         <div
           ref={mapWrapRef}
-          className="relative h-[420px] w-full bg-map-bg sm:h-[520px] md:h-[620px]"
+          className={`relative w-full bg-map-bg ${
+            isFullscreen ? "min-h-[320px] flex-1" : "h-[420px] sm:h-[520px] md:h-[620px]"
+          }`}
         >
           {geo ? (
             <>
@@ -657,6 +707,19 @@ export function ColorMapEditor() {
               <span className="px-0.5 text-[10px] tabular-nums text-slate-400">
                 {posisi.zoom.toFixed(1)}×
               </span>
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                aria-label={isFullscreen ? "Keluar layar penuh" : "Layar penuh"}
+                title={isFullscreen ? "Keluar layar penuh (Esc)" : "Layar penuh"}
+                className="rounded p-1 text-slate-600 transition-colors hover:bg-slate-100 hover:text-pupuk-darkBlue"
+              >
+                {isFullscreen ? (
+                  <Minimize2 className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Maximize2 className="h-4 w-4" aria-hidden="true" />
+                )}
+              </button>
             </div>
             </>
           ) : (
