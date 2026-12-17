@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ComposableMap,
   Geographies,
@@ -8,10 +8,11 @@ import {
   Marker,
   ZoomableGroup,
 } from "react-simple-maps";
-import { Crosshair, Download, Eraser, Minus, Plus, RotateCcw, Upload } from "lucide-react";
+import { Crosshair, Download, Eraser, ImageDown, Minus, Plus, RotateCcw, Upload } from "lucide-react";
 import {
   type BBox,
   centerOfBBox,
+  displayKabupaten,
   featureBBox,
   titleCaseName,
   unionBBox,
@@ -84,8 +85,7 @@ interface TitikLabel {
 const namaKota = (kab: string) =>
   titleCaseName(
     kab
-      .replace(/^KAB\.\s*/i, "")
-      .replace(/^KABUPATEN\s*/i, "")
+      .replace(/^(KAB\.|KABUPATEN)\s*(ADM\.\s*|ADMINISTRASI\s*)?/i, "")
       .replace(/^KOTA\s+(ADM\.\s*|ADMINISTRASI\s*)?/i, "")
   );
 
@@ -101,7 +101,30 @@ const unitKey = (mode: Mode, prov: string, kab: string) => {
   return `regional|${getRegionalLabel(prov)}`;
 };
 
+/** Properti yang perlu disalin ke SVG kloning agar hasil raster sama dengan layar. */
+const EXPORT_SVG_PROPS = [
+  "fill",
+  "stroke",
+  "stroke-width",
+  "stroke-dasharray",
+  "stroke-linecap",
+  "stroke-linejoin",
+  "stroke-opacity",
+  "fill-opacity",
+  "opacity",
+  "font-family",
+  "font-size",
+  "font-weight",
+  "font-style",
+  "text-anchor",
+  "dominant-baseline",
+  "paint-order",
+  "letter-spacing",
+] as const;
+
 export function ColorMapEditor() {
+  const mapWrapRef = useRef<HTMLDivElement | null>(null);
+  const [exporting, setExporting] = useState<"png" | "jpeg" | null>(null);
   const [geo, setGeo] = useState<MapCollection | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode>("kota");
@@ -186,11 +209,35 @@ export function ColorMapEditor() {
     ).sort();
   }, [geo]);
 
+  /**
+   * Nama pendek kota/kabupaten bisa kembar (mis. Mojokerto, Malang, Kediri).
+   * Hanya saat kembar, label diberi prefiks "Kota" / "Kab." agar bisa dibedakan.
+   */
+  const namaPendekWilayah = useMemo(() => {
+    const map = new Map<string, string>();
+    if (!geo) return map;
+    const counts = new Map<string, number>();
+    geo.features.forEach((f) => {
+      const nama = namaKota(String(f.properties.WADMKK ?? ""));
+      if (nama) counts.set(nama, (counts.get(nama) ?? 0) + 1);
+    });
+    geo.features.forEach((f) => {
+      const raw = String(f.properties.WADMKK ?? "").trim();
+      if (!raw) return;
+      const pendek = namaKota(raw);
+      map.set(raw, (counts.get(pendek) ?? 0) > 1 ? displayKabupaten(raw) : pendek);
+    });
+    return map;
+  }, [geo]);
+
   const unitOptions = useMemo(() => {
     if (mode === "kota") {
       return cities.map((c) => {
         const [prov, kab] = c.split("|");
-        return { value: unitKey(mode, prov, kab), label: `${kab} — ${prov}` };
+        return {
+          value: unitKey(mode, prov, kab),
+          label: `${displayKabupaten(kab)} — ${prov}`,
+        };
       });
     }
     if (mode === "provinsi") {
@@ -260,7 +307,7 @@ export function ColorMapEditor() {
           {
             key: `kota-${index}-${nama}`,
             coordinates: centerOfBBox(box),
-            teks: namaKota(nama),
+            teks: namaPendekWilayah.get(nama) ?? namaKota(nama),
           },
         ];
       });
@@ -287,7 +334,7 @@ export function ColorMapEditor() {
         },
       ];
     });
-  }, [geo, mode]);
+  }, [geo, mode, namaPendekWilayah]);
 
   const applyColor = useCallback(
     (key: string, color: string | null) => {
@@ -325,6 +372,89 @@ export function ColorMapEditor() {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
+  };
+
+  const handleExportImage = async (format: "png" | "jpeg") => {
+    const svg = mapWrapRef.current?.querySelector("svg");
+    if (!svg || exporting) return;
+    setExporting(format);
+    try {
+      const clone = svg.cloneNode(true) as SVGSVGElement;
+      const originals = [svg, ...Array.from(svg.querySelectorAll("*"))];
+      const clones = [clone, ...Array.from(clone.querySelectorAll("*"))];
+
+      // Canvas merasterisasi SVG sebagai gambar mandiri, jadi gaya hasil
+      // komputasi (termasuk var(--map-*)) harus ditulis inline ke kloning.
+      originals.forEach((el, index) => {
+        const target = clones[index] as SVGElement | undefined;
+        if (!target) return;
+        target.removeAttribute("class");
+        const computed = window.getComputedStyle(el);
+        EXPORT_SVG_PROPS.forEach((prop) => {
+          const value = computed.getPropertyValue(prop);
+          if (value) target.style.setProperty(prop, value);
+        });
+      });
+
+      const viewBox = svg.getAttribute("viewBox") ?? "0 0 800 600";
+      const [, , vbWidth, vbHeight] = viewBox.split(/\s+/).map(Number);
+      const width = vbWidth || 800;
+      const height = vbHeight || 600;
+      const scale = 2;
+      clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      clone.setAttribute("width", String(width));
+      clone.setAttribute("height", String(height));
+      clone.removeAttribute("style");
+
+      const markup = new XMLSerializer().serializeToString(clone);
+      const svgUrl = URL.createObjectURL(
+        new Blob([markup], { type: "image/svg+xml;charset=utf-8" })
+      );
+
+      const image = new Image();
+      await new Promise<void>((resolve, reject) => {
+        image.onload = () => resolve();
+        image.onerror = () => reject(new Error("Gagal memuat gambar peta"));
+        image.src = svgUrl;
+      });
+      URL.revokeObjectURL(svgUrl);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas tidak didukung");
+      ctx.scale(scale, scale);
+      const bg =
+        window
+          .getComputedStyle(document.documentElement)
+          .getPropertyValue("--map-bg")
+          .trim() || "#f1f5f9";
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(image, 0, 0, width, height);
+
+      const mime = format === "png" ? "image/png" : "image/jpeg";
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, mime, format === "jpeg" ? 0.95 : undefined)
+      );
+      if (!blob) throw new Error("Gagal membuat berkas gambar");
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `peta-manual-${new Date().toISOString().slice(0, 10)}.${
+        format === "png" ? "png" : "jpg"
+      }`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setExporting(null);
+    }
   };
 
   const handleImport = (file: File) => {
@@ -407,7 +537,10 @@ export function ColorMapEditor() {
           </div>
         </div>
 
-        <div className="relative h-[420px] w-full bg-map-bg sm:h-[520px] md:h-[620px]">
+        <div
+          ref={mapWrapRef}
+          className="relative h-[420px] w-full bg-map-bg sm:h-[520px] md:h-[620px]"
+        >
           {geo ? (
             <>
             <ComposableMap
@@ -431,7 +564,11 @@ export function ColorMapEditor() {
                     const kab = String(g.properties.WADMKK ?? "");
                     const color = colorOf(prov, kab);
                     const nama =
-                      mode === "kota" ? `${kab}, ${prov}` : mode === "provinsi" ? prov : getRegionalLabel(prov);
+                      mode === "kota"
+                        ? `${namaPendekWilayah.get(kab) ?? kab}, ${prov}`
+                        : mode === "provinsi"
+                          ? prov
+                          : getRegionalLabel(prov);
                     return (
                       <Geography
                         key={g.rsmKey}
@@ -644,6 +781,24 @@ export function ColorMapEditor() {
             <p className="mt-0.5 text-xs text-slate-400">Otomatis tersimpan di browser ini.</p>
           </div>
           <div className="flex flex-wrap gap-2 px-5 py-4">
+            <button
+              type="button"
+              onClick={() => handleExportImage("png")}
+              disabled={!geo || exporting !== null}
+              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-pupuk-darkBlue hover:text-pupuk-darkBlue disabled:opacity-40"
+            >
+              <ImageDown className="h-3.5 w-3.5" />
+              {exporting === "png" ? "Menyiapkan..." : "Ekspor PNG"}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleExportImage("jpeg")}
+              disabled={!geo || exporting !== null}
+              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-pupuk-darkBlue hover:text-pupuk-darkBlue disabled:opacity-40"
+            >
+              <ImageDown className="h-3.5 w-3.5" />
+              {exporting === "jpeg" ? "Menyiapkan..." : "Ekspor JPEG"}
+            </button>
             <button
               type="button"
               onClick={handleExport}
