@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import {
   ComposableMap,
   Geographies,
@@ -68,6 +75,112 @@ const NO_COLOR = "#e2e8f0";
 
 const STORAGE_KEY = "pupuk-monitor-peta-manual-v1";
 const LABEL_STORAGE_KEY = "pupuk-monitor-peta-label-v1";
+const LEGEND_STORAGE_KEY = "pupuk-monitor-peta-legend-v1";
+
+interface LegendState {
+  labels: Record<string, string>;
+  title: string;
+  pos: { xPct: number; yPct: number } | null;
+  includeInExport: boolean;
+}
+
+const LEGEND_DEFAULT: LegendState = {
+  labels: {},
+  title: "Keterangan",
+  pos: null,
+  includeInExport: true,
+};
+
+interface LegendEntry {
+  color: string;
+  label: string;
+}
+
+function roundedRectPath(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  radius: number
+) {
+  const r = Math.min(radius, width / 2, height / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + width, y, x + width, y + height, r);
+  ctx.arcTo(x + width, y + height, x, y + height, r);
+  ctx.arcTo(x, y + height, x, y, r);
+  ctx.arcTo(x, y, x + width, y, r);
+  ctx.closePath();
+}
+
+/** Menggambar kartu legenda di kanvas ekspor (satuan koordinat viewBox peta). */
+function drawLegendOnCanvas(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  title: string,
+  entries: LegendEntry[],
+  pos: { xPct: number; yPct: number } | null
+) {
+  if (entries.length === 0) return;
+  const padding = 10;
+  const titleFont = '600 8.5px system-ui, -apple-system, "Segoe UI", sans-serif';
+  const rowFont = '500 9px system-ui, -apple-system, "Segoe UI", sans-serif';
+  const titleHeight = 11;
+  const rowHeight = 14;
+  const swatch = 7;
+  const gap = 6;
+  const titleText = (title.trim() || "Keterangan").toUpperCase();
+
+  ctx.save();
+  ctx.font = titleFont;
+  const titleWidth = ctx.measureText(titleText).width;
+  ctx.font = rowFont;
+  const labelWidths = entries.map((entry) => ctx.measureText(entry.label).width);
+  const contentWidth = Math.max(
+    titleWidth,
+    swatch + gap + Math.max(0, ...labelWidths)
+  );
+  const legendWidth = padding * 2 + contentWidth;
+  const legendHeight = padding * 2 + titleHeight + 4 + entries.length * rowHeight;
+  const margin = 12;
+
+  let x = margin;
+  let y = height - legendHeight - margin;
+  if (pos) {
+    x = Math.min(Math.max(pos.xPct * width, 0), Math.max(0, width - legendWidth));
+    y = Math.min(Math.max(pos.yPct * height, 0), Math.max(0, height - legendHeight));
+  }
+
+  roundedRectPath(ctx, x, y, legendWidth, legendHeight, 5);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+  ctx.fill();
+  ctx.strokeStyle = "#e2e8f0";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "left";
+  ctx.font = titleFont;
+  ctx.fillStyle = "#64748b";
+  ctx.fillText(titleText, x + padding, y + padding + titleHeight / 2);
+
+  ctx.font = rowFont;
+  const rowTop = y + padding + titleHeight + 4;
+  entries.forEach((entry, index) => {
+    const centerY = rowTop + index * rowHeight + rowHeight / 2;
+    roundedRectPath(ctx, x + padding, centerY - swatch / 2, swatch, swatch, 1.5);
+    ctx.fillStyle = entry.color;
+    ctx.fill();
+    ctx.strokeStyle = "rgba(15, 23, 42, 0.15)";
+    ctx.lineWidth = 0.5;
+    ctx.stroke();
+    ctx.fillStyle = "#334155";
+    ctx.fillText(entry.label, x + padding + swatch + gap, centerY);
+  });
+  ctx.restore();
+}
 
 /** Ukuran font label dalam satuan SVG (ikut menyesuaikan lebar kanvas). */
 const LABEL_SIZES = [
@@ -136,6 +249,14 @@ const EXPORT_SVG_PROPS = [
 export function ColorMapEditor() {
   const editorRef = useRef<HTMLDivElement | null>(null);
   const mapWrapRef = useRef<HTMLDivElement | null>(null);
+  const legendRef = useRef<HTMLDivElement | null>(null);
+  const legendDragRef = useRef<{
+    offsetX: number;
+    offsetY: number;
+    width: number;
+    height: number;
+  } | null>(null);
+  const [legend, setLegend] = useState<LegendState>(LEGEND_DEFAULT);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [exporting, setExporting] = useState<"png" | "jpeg" | null>(null);
   const [geo, setGeo] = useState<MapCollection | null>(null);
@@ -191,6 +312,34 @@ export function ColorMapEditor() {
     }
   }, []);
 
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(LEGEND_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as Partial<LegendState>;
+      setLegend((prev) => ({
+        ...prev,
+        labels:
+          parsed.labels && typeof parsed.labels === "object"
+            ? parsed.labels
+            : prev.labels,
+        title: typeof parsed.title === "string" ? parsed.title : prev.title,
+        pos:
+          parsed.pos &&
+          Number.isFinite(parsed.pos.xPct) &&
+          Number.isFinite(parsed.pos.yPct)
+            ? parsed.pos
+            : prev.pos,
+        includeInExport:
+          typeof parsed.includeInExport === "boolean"
+            ? parsed.includeInExport
+            : prev.includeInExport,
+      }));
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
   const persist = useCallback((next: Record<string, string>) => {
     setAssignments(next);
     try {
@@ -199,6 +348,23 @@ export function ColorMapEditor() {
       /* ignore */
     }
   }, []);
+
+  const updateLegend = useCallback(
+    (updater: (prev: LegendState) => LegendState, persistNow = true) => {
+      setLegend((prev) => {
+        const next = updater(prev);
+        if (persistNow) {
+          try {
+            window.localStorage.setItem(LEGEND_STORAGE_KEY, JSON.stringify(next));
+          } catch {
+            /* ignore */
+          }
+        }
+        return next;
+      });
+    },
+    []
+  );
 
   const provinces = useMemo(() => {
     if (!geo) return [] as string[];
@@ -314,6 +480,55 @@ export function ColorMapEditor() {
       console.error(err);
     }
   }, []);
+
+  const handleLegendPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    const wrap = mapWrapRef.current;
+    const el = legendRef.current;
+    if (!wrap || !el) return;
+    const wrapRect = wrap.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    if (elRect.width > wrapRect.width || elRect.height > wrapRect.height) return;
+    e.preventDefault();
+    legendDragRef.current = {
+      offsetX: e.clientX - elRect.left,
+      offsetY: e.clientY - elRect.top,
+      width: elRect.width,
+      height: elRect.height,
+    };
+    el.setPointerCapture(e.pointerId);
+  };
+
+  const handleLegendPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = legendDragRef.current;
+    const wrap = mapWrapRef.current;
+    if (!drag || !wrap) return;
+    const wrapRect = wrap.getBoundingClientRect();
+    if (!wrapRect.width || !wrapRect.height) return;
+    const left = Math.min(
+      Math.max(0, e.clientX - wrapRect.left - drag.offsetX),
+      Math.max(0, wrapRect.width - drag.width)
+    );
+    const top = Math.min(
+      Math.max(0, e.clientY - wrapRect.top - drag.offsetY),
+      Math.max(0, wrapRect.height - drag.height)
+    );
+    updateLegend(
+      (prev) => ({
+        ...prev,
+        pos: { xPct: left / wrapRect.width, yPct: top / wrapRect.height },
+      }),
+      false
+    );
+  };
+
+  const handleLegendPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!legendDragRef.current) return;
+    legendDragRef.current = null;
+    const el = legendRef.current;
+    if (el?.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+    updateLegend((prev) => ({ ...prev }), true);
+  };
 
   /**
    * Font label dibagi skala zoom supaya ukuran di layar tetap sama saat
@@ -471,6 +686,20 @@ export function ColorMapEditor() {
       }
       ctx.drawImage(image, 0, 0, width, height);
 
+      if (legend.includeInExport && usedColors.length > 0) {
+        drawLegendOnCanvas(
+          ctx,
+          width,
+          height,
+          legend.title,
+          usedColors.map(([color]) => ({
+            color,
+            label: legend.labels[color]?.trim() || color,
+          })),
+          legend.pos
+        );
+      }
+
       const mime = format === "png" ? "image/png" : "image/jpeg";
       const blob = await new Promise<Blob | null>((resolve) =>
         canvas.toBlob(resolve, mime, format === "jpeg" ? 0.95 : undefined)
@@ -594,6 +823,8 @@ export function ColorMapEditor() {
           {geo ? (
             <>
             <ComposableMap
+              width={1000}
+              height={600}
               projection="geoMercator"
               projectionConfig={{ scale: 1200, center: [118, -2] }}
               className="h-full w-full outline-none"
@@ -721,6 +952,45 @@ export function ColorMapEditor() {
                 )}
               </button>
             </div>
+
+            {usedColors.length > 0 && (
+              <div
+                ref={legendRef}
+                onPointerDown={handleLegendPointerDown}
+                onPointerMove={handleLegendPointerMove}
+                onPointerUp={handleLegendPointerUp}
+                onPointerCancel={handleLegendPointerUp}
+                style={
+                  legend.pos
+                    ? {
+                        left: `${legend.pos.xPct * 100}%`,
+                        top: `${legend.pos.yPct * 100}%`,
+                      }
+                    : undefined
+                }
+                title="Geser untuk memindahkan legenda"
+                className={`absolute z-10 cursor-move touch-none select-none rounded-md border border-slate-200 bg-white/95 px-3 py-2 shadow-sm ${
+                  legend.pos ? "" : "bottom-3 left-3"
+                }`}
+              >
+                <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                  {legend.title.trim() || "Keterangan"}
+                </p>
+                <ul className="space-y-1">
+                  {usedColors.map(([color]) => (
+                    <li key={color} className="flex items-center gap-2 text-xs text-slate-700">
+                      <span
+                        className="h-3 w-3 shrink-0 rounded-sm border border-black/10"
+                        style={{ background: color }}
+                      />
+                      <span className="max-w-[200px] truncate">
+                        {legend.labels[color]?.trim() || color}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             </>
           ) : (
             <div className="flex h-full items-center justify-center text-sm text-slate-400">
@@ -807,33 +1077,64 @@ export function ColorMapEditor() {
             <h2 className="text-sm font-semibold text-slate-800">Warna terpakai</h2>
             <span className="text-[11px] text-slate-400">{Object.keys(assignments).length} wilayah</span>
           </div>
-          <div className="px-5 py-4">
+          <div className="space-y-3 px-5 py-4">
             {usedColors.length === 0 ? (
               <p className="text-xs text-slate-400">Belum ada wilayah yang diwarnai.</p>
             ) : (
-              <ul className="space-y-2">
-                {usedColors.map(([color, count]) => (
-                  <li key={color} className="flex items-center justify-between gap-2 text-sm">
-                    <span className="flex items-center gap-2 text-slate-600">
-                      <span className="h-3 w-3 rounded-full" style={{ background: color }} />
-                      <span className="tabular-nums">{count}</span>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        persist(
-                          Object.fromEntries(
-                            Object.entries(assignments).filter(([, v]) => v !== color)
-                          )
-                        )
-                      }
-                      className="text-[11px] text-slate-400 underline underline-offset-2 transition-colors hover:text-slate-700"
-                    >
-                      hapus warna ini
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              <>
+                <label className="block">
+                  <span className="text-[11px] text-slate-400">Judul legenda</span>
+                  <input
+                    type="text"
+                    value={legend.title}
+                    onChange={(e) =>
+                      updateLegend((prev) => ({ ...prev, title: e.target.value }))
+                    }
+                    placeholder="Keterangan"
+                    aria-label="Judul legenda"
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700 transition-colors focus:border-pupuk-darkBlue focus:outline-none focus:ring-2 focus:ring-pupuk-darkBlue/15"
+                  />
+                </label>
+                <ul className="space-y-3">
+                  {usedColors.map(([color, count]) => (
+                    <li key={color} className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 text-sm">
+                        <span className="flex items-center gap-2 text-slate-600">
+                          <span className="h-3 w-3 rounded-full" style={{ background: color }} />
+                          <span className="tabular-nums">{count}</span>
+                          <span className="font-mono text-[10px] text-slate-400">{color}</span>
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            persist(
+                              Object.fromEntries(
+                                Object.entries(assignments).filter(([, v]) => v !== color)
+                              )
+                            )
+                          }
+                          className="text-[11px] text-slate-400 underline underline-offset-2 transition-colors hover:text-slate-700"
+                        >
+                          hapus warna ini
+                        </button>
+                      </div>
+                      <input
+                        type="text"
+                        value={legend.labels[color] ?? ""}
+                        onChange={(e) =>
+                          updateLegend((prev) => ({
+                            ...prev,
+                            labels: { ...prev.labels, [color]: e.target.value },
+                          }))
+                        }
+                        placeholder="Keterangan warna (default: kode warna)"
+                        aria-label={`Keterangan untuk warna ${color}`}
+                        className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700 transition-colors focus:border-pupuk-darkBlue focus:outline-none focus:ring-2 focus:ring-pupuk-darkBlue/15"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </>
             )}
           </div>
         </section>
@@ -844,6 +1145,17 @@ export function ColorMapEditor() {
             <p className="mt-0.5 text-xs text-slate-400">Otomatis tersimpan di browser ini.</p>
           </div>
           <div className="flex flex-wrap gap-2 px-5 py-4">
+            <label className="flex w-full items-center gap-2 text-xs text-slate-600">
+              <input
+                type="checkbox"
+                checked={legend.includeInExport}
+                onChange={(e) =>
+                  updateLegend((prev) => ({ ...prev, includeInExport: e.target.checked }))
+                }
+                className="h-3.5 w-3.5 rounded border-slate-300"
+              />
+              Sertakan legenda saat ekspor gambar
+            </label>
             <button
               type="button"
               onClick={() => handleExportImage("png")}
